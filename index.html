@@ -5346,5 +5346,10 @@ document.addEventListener('visibilitychange',function(){try{if(document.visibili
 <script>/*__saathiNative*/
 (function(){var on=false;setInterval(function(){try{if(!window.SaathiNative||typeof callActive==='undefined')return;if(callActive&&!on){on=true;window.SaathiNative.start();}else if(!callActive&&on){on=false;window.SaathiNative.stop();}}catch(_){}},1000);})();
 </script>
+<script>
+(function(){var b=document.getElementById('newChatBtn');if(!b)return;var BUB=b.innerHTML;var ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><polyline points="3.5 4 3.5 9 8.5 9"/><polyline points="12 8 12 12 15 14"/></svg>';
+function fix(){var e=!!document.querySelector('.empty-state');var w=e?'a':'b';if(b.dataset.ic===w)return;b.dataset.ic=w;b.innerHTML=e?ARR:BUB;}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();})();
+</script>
 </body>
 </html>
