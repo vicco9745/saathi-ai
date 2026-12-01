@@ -5364,6 +5364,45 @@ pg.innerHTML='<div style="position:absolute;top:14px;left:14px;height:40px;displ
 document.body.appendChild(pg);
 
 function close(){pg.style.display='none';}
+(function(){
+var KEY='saathi_social_searches';
+function ld(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(_){return [];}}
+function sv(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(_){}}
+var sp=document.createElement('div');
+sp.id='saathiSearchPg';
+sp.style.cssText='display:none;position:absolute;inset:0;z-index:5;background:var(--bg,#fff);overflow:auto;';
+sp.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:12px 14px"><div id="ssBack" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div><input id="ssInput" type="text" enterkeyhint="search" placeholder="Search" style="flex:1;min-width:0;height:44px;border:0;border-radius:22px;background:var(--icon-circle-bg,#eceef3);padding:0 18px;font-size:16px;outline:none;color:#111"></div><div id="ssList"></div>';
+pg.appendChild(sp);
+var inp=sp.querySelector('#ssInput'),list=sp.querySelector('#ssList');
+var CLK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><polyline points="3.5 4 3.5 9 8.5 9"/><polyline points="12 8 12 12 15 14"/></svg>';
+var ARW='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="17" x2="7" y2="7"/><polyline points="7 17 7 7 17 7"/></svg>';
+function render(){
+list.innerHTML='';
+var a=ld();
+if(!a.length){var e=document.createElement('div');e.style.cssText='padding:40px 16px;text-align:center;color:#888;font-size:14px';e.textContent='Abhi koi khoj nahi hai';list.appendChild(e);return;}
+a.forEach(function(q){
+var r=document.createElement('div');
+r.style.cssText='display:flex;align-items:center;gap:16px;padding:12px 16px;cursor:pointer';
+r.innerHTML=CLK+'<span style="flex:1;font-size:16px;color:#111;word-break:break-word"></span>'+ARW;
+r.querySelector('span').textContent=q;
+r.addEventListener('click',function(){inp.value=q;inp.focus();});
+list.appendChild(r);
+});
+}
+inp.addEventListener('keydown',function(ev){
+if(ev.key!=='Enter')return;
+var q=inp.value.trim();
+if(!q)return;
+var a=ld().filter(function(x){return x!==q;});
+a.unshift(q);
+sv(a.slice(0,15));
+render();
+});
+sp.querySelector('#ssBack').addEventListener('click',function(){sp.style.display='none';});
+var ic=pg.firstElementChild&&pg.firstElementChild.children[1];
+if(ic){ic.style.cursor='pointer';ic.addEventListener('click',function(){inp.value='';render();sp.style.display='block';inp.focus();});}
+new MutationObserver(function(){if(pg.style.display==='none')sp.style.display='none';}).observe(pg,{attributes:true,attributeFilter:['style']});
+})();
 document.getElementById('saathiPage2Back').addEventListener('click',close);
 
 b.addEventListener('click',function(e){if(!document.querySelector('.empty-state'))return;e.stopImmediatePropagation();e.preventDefault();pg.style.display='block';},true);
