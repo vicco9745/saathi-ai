@@ -5368,6 +5368,20 @@ document.getElementById('saathiPage2Back').addEventListener('click',close);
 
 b.addEventListener('click',function(e){if(!document.querySelector('.empty-state'))return;e.stopImmediatePropagation();e.preventDefault();pg.style.display='block';},true);
 })();
+
+(function(){
+  var s=document.createElement('style');
+  s.textContent='.gal-page.open{z-index:90 !important}';
+  document.head.appendChild(s);
+  var b=document.querySelector('.drawer-nav-item[data-route="images"]');
+  if(!b)return;
+  b.addEventListener('click',function(e){
+    e.stopImmediatePropagation();
+    try{closeSection();}catch(_){}
+    try{openGallery();}catch(_){}
+  },true);
+})();
+
 </script>
 </body>
 </html>
