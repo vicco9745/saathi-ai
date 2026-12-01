@@ -3326,7 +3326,7 @@ document.getElementById('ivClose2').onclick=ivClosePanel;}
 function ivRemove(){if(imgViewerCur.src===imgViewerCur.orig){showToast('Koi badlav nahi hai');return;}imgViewerCur.src=imgViewerCur.orig;imgViewerImg.src=imgViewerCur.orig;showToast('Saare badlav hat gaye');}
 
 let activeTypingTimeout=null;let activeTypingMessage=null;
-function typeAIMessage(element,text,message){element.textContent='';let i=0;const speed=35;aiIsTyping=true;activeTypingMessage=message;message.fullText=text;updateActionButton();function typeNext(){if(i<text.length){i++;if(i%3===0||i>=text.length||/\s/.test(text[i-1])){element.innerHTML=renderRichText(text.slice(0,i));}if(message&&message.proc)procTick(message,text.slice(0,i));messagesEl.scrollTop=messagesEl.scrollHeight;activeTypingTimeout=setTimeout(typeNext,speed);}else{message.typing=false;message.interrupted=false;activeTypingTimeout=null;activeTypingMessage=null;aiIsTyping=false;saveChats();updateActionButton();renderMessages();}}typeNext();}
+function typeAIMessage(element,text,message){element.textContent='';let i=0;const speed=35;aiIsTyping=true;activeTypingMessage=message;message.fullText=text;updateActionButton();function typeNext(){if(i<text.length){i++;if(i%3===0||i>=text.length||/\s/.test(text[i-1])){element.innerHTML=renderRichText(text.slice(0,i));}if(message&&message.proc)procTick(message,text.slice(0,i));messagesEl.scrollTop=messagesEl.scrollHeight;activeTypingTimeout=setTimeout(typeNext,speed);}else{message.typing=false;message.interrupted=false;activeTypingTimeout=null;activeTypingMessage=null;aiIsTyping=false;try{window.__saathiPop&&window.__saathiPop();}catch(_){}saveChats();updateActionButton();renderMessages();}}typeNext();}
 function clearTypingState(){if(activeTypingTimeout){clearTimeout(activeTypingTimeout);activeTypingTimeout=null;}activeTypingMessage=null;aiIsTyping=false;}
 function __stopWaiting(){const c=getCurrentChat();if(!c)return false;for(let i=c.messages.length-1;i>=0;i--){const m=c.messages[i];if(m.role==='ai'&&m.typing&&!m.text&&m.__ac){try{m.__ac.abort();}catch(_){}m.typing=false;m.interrupted=true;m.__ac=null;saveChats();renderMessages();updateActionButton();return true;}}return false;}
 function stopAITyping(){if(!aiIsTyping)return;if(activeTypingTimeout){clearTimeout(activeTypingTimeout);activeTypingTimeout=null;}if(activeTypingMessage){activeTypingMessage.typing=false;activeTypingMessage.text='';activeTypingMessage.interrupted=true;activeTypingMessage=null;}aiIsTyping=false;saveChats();renderMessages();updateActionButton();}
@@ -5397,6 +5397,9 @@ b.addEventListener('click',function(e){if(!document.querySelector('.empty-state'
   },true);
 })();
 
+
+window.__saathiPop=function(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=window.__sAC||(window.__sAC=new C());if(c.state==='suspended')c.resume();var t=c.currentTime;var o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(200,t);o.frequency.exponentialRampToValueAtTime(110,t+0.25);f.type='lowpass';f.frequency.value=450;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.4);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.45);}catch(_){}};
+document.addEventListener('click',function(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=window.__sAC||(window.__sAC=new C());if(c.state==='suspended')c.resume();}catch(_){}},true);
 </script>
 </body>
 </html>
