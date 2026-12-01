@@ -5374,6 +5374,14 @@ b.addEventListener('click',function(e){if(!document.querySelector('.empty-state'
   s.textContent='.gal-page.open{z-index:90 !important}';
   document.head.appendChild(s);
   document.addEventListener('click',function(ev){
+    var nc=ev.target.closest&&ev.target.closest('#newChatBtn');
+    if(nc){
+      var g2=document.getElementById('galPage');
+      var o2=document.getElementById('sectionPageOverlay');
+      if(g2&&g2.classList.contains('open')){var gb2=document.getElementById('galBackBtn');if(gb2)gb2.click();}
+      if(o2&&o2.classList.contains('open')){var sb2=document.getElementById('sectionPageBackBtn');if(sb2)sb2.click();}
+      return;
+    }
     var b=ev.target.closest&&ev.target.closest('.drawer-nav-item[data-route]');
     if(!b)return;
     var r=b.getAttribute('data-route');
