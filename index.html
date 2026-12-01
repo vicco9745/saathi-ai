@@ -5374,7 +5374,7 @@ b.addEventListener('click',function(e){if(!document.querySelector('.empty-state'
   s.textContent='.gal-page.open{z-index:90 !important}';
   document.head.appendChild(s);
   document.addEventListener('click',function(ev){
-    var nc=ev.target.closest&&ev.target.closest('#newChatBtn');
+    var nc=ev.target.closest&&ev.target.closest('#newChatBtn,#drawerNewChatBtn');
     if(nc){
       var g2=document.getElementById('galPage');
       var o2=document.getElementById('sectionPageOverlay');
