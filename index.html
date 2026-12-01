@@ -5374,6 +5374,8 @@ b.addEventListener('click',function(e){if(!document.querySelector('.empty-state'
   s.textContent='.gal-page.open{z-index:90 !important}';
   document.head.appendChild(s);
   document.addEventListener('click',function(ev){
+    var sp=document.getElementById('saathiPage2');
+    if(sp&&sp.style.display!=='none'&&ev.target.closest&&ev.target.closest('.drawer-nav-item,.drawer-chat-btn,#drawerNewChatBtn,#chatList li,.chat-item')){sp.style.display='none';}
     var nc=ev.target.closest&&ev.target.closest('#newChatBtn,#drawerNewChatBtn');
     if(nc){
       var g2=document.getElementById('galPage');
