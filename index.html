@@ -5421,14 +5421,14 @@ function stopLevel(){if(aR)cancelAnimationFrame(aR);aR=0;try{aS&&aS.getTracks().
 function startLevel(){try{navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){if(lp.style.display==='none'){s.getTracks().forEach(function(t){t.stop();});return;}aS=s;var C=window.AudioContext||window.webkitAudioContext;aC=new C();var an=aC.createAnalyser();an.fftSize=256;aC.createMediaStreamSource(s).connect(an);var d=new Uint8Array(an.frequencyBinCount);(function loop(){an.getByteFrequencyData(d);var m=0;for(var i=0;i<d.length;i++)m+=d[i];m=m/d.length/255;ring.style.transform='scale('+(1+Math.min(m*2.2,0.5)).toFixed(2)+')';aR=requestAnimationFrame(loop);})();}).catch(function(){});}catch(_){}}
 function closeLp(){lp.style.display='none';on=false;stopLevel();try{rec&&rec.abort();}catch(_){}}
 lp.querySelector('#lpX').addEventListener('click',closeLp);
-lp.querySelector('#lpMic').addEventListener('click',function(){try{rec&&rec.stop();}catch(_){}});
+lp.querySelector('#lpMic').addEventListener('click',function(){try{fin=true;}catch(_){}try{rec&&rec.stop();}catch(_){}});
 function start(){
 tx.textContent='Listening…';lp.style.display='block';
 try{
-rec=new SR();rec.lang='hi-IN';rec.interimResults=true;rec.continuous=false;
-var got='';
-rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;got=t;tx.textContent=t||'Listening…';};
-rec.onend=function(){if(lp.style.display==='none')return;lp.style.display='none';on=false;stopLevel();if(got){inp.value=got;inp.focus();}};
+rec=new SR();rec.lang='hi-IN';rec.interimResults=true;rec.continuous=true;
+var got='';var silT=null,fin=false;function armSil(){if(silT)clearTimeout(silT);silT=setTimeout(function(){fin=true;try{rec.stop();}catch(_){}},2500);}armSil();
+rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;got=t;tx.textContent=t||'Listening…';armSil();};
+rec.onend=function(){if(lp.style.display==='none')return;if(!fin){try{rec.start();return;}catch(_){}}if(silT)clearTimeout(silT);lp.style.display='none';on=false;stopLevel();if(got){inp.value=got;inp.focus();}};
 rec.onerror=function(){lp.style.display='none';on=false;stopLevel();};
 rec.start();on=true;startLevel();
 }catch(_){lp.style.display='none';on=false;}
