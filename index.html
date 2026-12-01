@@ -4829,7 +4829,7 @@ const text=msgInput.value.trim();
 if(!text&&pendingAttachments.length===0)return;
 if(attBusy()){sendQueued=true;updateActionButton();return;}
 if(pendingAttachments.some(a=>a&&a.__vidFail)){try{renderPendingAttachments();}catch(_){}return;}
-try{ analyzeUserMessage(text); }catch(_){}
+try{window.__saathiPop&&window.__saathiPop();}catch(_){}try{ analyzeUserMessage(text); }catch(_){}
 let chat=getCurrentChat();
 if(!chat){chat={id:genId(),title:'New chat',messages:[]};chats.unshift(chat);currentChatId=chat.id;}
 if(chat.messages.length===0){chat.title=text?'New chat':(pendingAttachments[0]?pendingAttachments[0].name:'New chat');chat.__autoTitle=!!text;chat.__firstText=text||'';}
