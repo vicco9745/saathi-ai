@@ -5373,10 +5373,11 @@ b.addEventListener('click',function(e){if(!document.querySelector('.empty-state'
   var s=document.createElement('style');
   s.textContent='.gal-page.open{z-index:90 !important}';
   document.head.appendChild(s);
-  var b=document.querySelector('.drawer-nav-item[data-route="images"]');
-  if(!b)return;
-  b.addEventListener('click',function(e){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.drawer-nav-item[data-route="images"]');
+    if(!b)return;
     e.stopImmediatePropagation();
+    e.preventDefault();
     try{closeSection();}catch(_){}
     try{openGallery();}catch(_){}
   },true);
