@@ -5371,8 +5371,20 @@ b.addEventListener('click',function(e){if(!document.querySelector('.empty-state'
 
 (function(){
   var s=document.createElement('style');
-  s.textContent='.gal-page.open{z-index:90 !important}body:has(.gal-page.open) #sectionPageOverlay{display:none !important}';
+  s.textContent='.gal-page.open{z-index:90 !important}';
   document.head.appendChild(s);
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('.drawer-nav-item[data-route]');
+    if(!b)return;
+    var r=b.getAttribute('data-route');
+    var g=document.getElementById('galPage');
+    var o=document.getElementById('sectionPageOverlay');
+    if(r==='images'){
+      if(o&&o.classList.contains('open')){var sb=document.getElementById('sectionPageBackBtn');if(sb)sb.click();}
+    }else{
+      if(g&&g.classList.contains('open')){var gb=document.getElementById('galBackBtn');if(gb)gb.click();}
+    }
+  },true);
 })();
 
 </script>
