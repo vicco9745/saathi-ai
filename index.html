@@ -5411,12 +5411,15 @@ function stop(){on=false;mic.style.background='var(--icon-circle-bg,#eceef3)';tr
 var lp=document.createElement('div');
 lp.style.cssText='display:none;position:fixed;inset:0;z-index:100000;background:#fff;font-family:sans-serif';
 lp.innerHTML='<div id="lpX" style="position:absolute;top:28px;left:22px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></div>'
-+'<div style="position:absolute;top:26px;left:50%;transform:translateX(-50%);display:flex;background:#e4e4e4;border-radius:30px;overflow:hidden;font-size:17px"><div style="background:#0a0a0a;color:#fff;padding:14px 22px;border-radius:30px;font-weight:600">&#127908; Voice</div><div style="color:#222;padding:14px 22px">&#9835; Song</div></div>'
+
 +'<div id="lpTxt" style="position:absolute;top:34%;left:24px;right:24px;font-size:34px;color:#111;word-break:break-word">Listening…</div>'
-+'<div style="position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:#e0e0e0;display:flex;align-items:center;justify-content:center"><div style="width:230px;height:230px;border-radius:50%;border:1px solid #999;display:flex;align-items:center;justify-content:center"><div id="lpMic" style="width:140px;height:140px;border-radius:50%;background:#e2002d;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg></div></div></div>';
++'<div style="position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;background:#e0e0e0;display:flex;align-items:center;justify-content:center;transition:transform .12s ease-out" id="lpRing"><div style="width:116px;height:116px;border-radius:50%;border:1px solid #999;display:flex;align-items:center;justify-content:center"><div id="lpMic" style="width:76px;height:76px;border-radius:50%;background:#e2002d;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg></div></div></div>';
 document.body.appendChild(lp);
 var tx=lp.querySelector('#lpTxt');
-function closeLp(){lp.style.display='none';on=false;try{rec&&rec.abort();}catch(_){}}
+var ring=lp.querySelector('#lpRing'),aS=null,aC=null,aR=0;
+function stopLevel(){if(aR)cancelAnimationFrame(aR);aR=0;try{aS&&aS.getTracks().forEach(function(t){t.stop();});}catch(_){}try{aC&&aC.close();}catch(_){}aS=null;aC=null;ring.style.transform='scale(1)';}
+function startLevel(){try{navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){if(lp.style.display==='none'){s.getTracks().forEach(function(t){t.stop();});return;}aS=s;var C=window.AudioContext||window.webkitAudioContext;aC=new C();var an=aC.createAnalyser();an.fftSize=256;aC.createMediaStreamSource(s).connect(an);var d=new Uint8Array(an.frequencyBinCount);(function loop(){an.getByteFrequencyData(d);var m=0;for(var i=0;i<d.length;i++)m+=d[i];m=m/d.length/255;ring.style.transform='scale('+(1+Math.min(m*2.2,0.5)).toFixed(2)+')';aR=requestAnimationFrame(loop);})();}).catch(function(){});}catch(_){}}
+function closeLp(){lp.style.display='none';on=false;stopLevel();try{rec&&rec.abort();}catch(_){}}
 lp.querySelector('#lpX').addEventListener('click',closeLp);
 lp.querySelector('#lpMic').addEventListener('click',function(){try{rec&&rec.stop();}catch(_){}});
 function start(){
@@ -5425,9 +5428,9 @@ try{
 rec=new SR();rec.lang='hi-IN';rec.interimResults=true;rec.continuous=false;
 var got='';
 rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;got=t;tx.textContent=t||'Listening…';};
-rec.onend=function(){if(lp.style.display==='none')return;lp.style.display='none';on=false;if(got){inp.value=got;inp.focus();}};
-rec.onerror=function(){lp.style.display='none';on=false;};
-rec.start();on=true;
+rec.onend=function(){if(lp.style.display==='none')return;lp.style.display='none';on=false;stopLevel();if(got){inp.value=got;inp.focus();}};
+rec.onerror=function(){lp.style.display='none';on=false;stopLevel();};
+rec.start();on=true;startLevel();
 }catch(_){lp.style.display='none';on=false;}
 }
 mic.addEventListener('click',function(){if(!on)start();});
