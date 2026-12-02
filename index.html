@@ -5377,10 +5377,15 @@ var vb=document.createElement('div');
 vb.id='saathiVideoBox';
 vb.style.cssText='position:absolute;top:130px;left:14px;right:14px;aspect-ratio:16/9;border:2px solid #7c3aed;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;background:var(--bg,#fff);box-sizing:border-box';
 vb.textContent='Video yahan dikhega';
-pg.appendChild(vb);
+var wrap=document.createElement('div');
+wrap.id='saathiVideoWrap';
+wrap.style.cssText='position:absolute;top:130px;left:14px;right:14px;box-sizing:border-box';
+vb.style.cssText='position:relative;width:100%;aspect-ratio:16/9;border:2px solid #7c3aed;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;background:var(--bg,#fff);box-sizing:border-box';
+wrap.appendChild(vb);
+pg.appendChild(wrap);
 var mb=document.createElement('div');
 mb.id='saathiMuteBtn';
-mb.style.cssText='position:absolute;top:140px;left:24px;width:30px;height:30px;border-radius:50%;background:rgba(60,60,60,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2';
+mb.style.cssText='position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;background:rgba(60,60,60,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2';
 var SPK='<path d="M11 5L6 9H2v6h4l5 4z"/>';
 var OFF=SPK+'<line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/>';
 var ON=SPK+'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>';
@@ -5393,7 +5398,7 @@ drawMute();
 var v=pg.querySelector('video');
 if(v){v.muted=window.saathiMuted;}
 });
-pg.appendChild(mb);
+vb.appendChild(mb);
 var tt=document.createElement('div');
 tt.id='saathiTestBar';
 tt.style.cssText='position:absolute;top:70px;left:14px;right:14px;display:flex;gap:8px;z-index:3;box-sizing:border-box';
@@ -5430,9 +5435,9 @@ io.observe(vb);
 new MutationObserver(function(){if(pg.style.display==='none'){var v=vb.querySelector('video');if(v)v.pause();hideMute();}}).observe(pg,{attributes:true,attributeFilter:['style']});
 var db=document.createElement('div');
 db.id='saathiVideoDur';
-db.style.cssText='position:absolute;top:calc(130px + (100vw - 28px) * 9 / 16 - 36px);right:24px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px;z-index:2';
+db.style.cssText='position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px;z-index:2';
 db.textContent='8:07';
-pg.appendChild(db);
+vb.appendChild(db);
 window.saathiSetDuration=function(sec){
 sec=Math.floor(Number(sec)||0);
 if(sec<=0){db.style.display='none';return;}
@@ -5443,12 +5448,12 @@ db.style.display='block';
 };
 var vi=document.createElement('div');
 vi.id='saathiVideoInfo';
-vi.style.cssText='position:absolute;top:calc(130px + (100vw - 28px) * 9 / 16 + 12px);left:14px;right:14px;display:flex;align-items:flex-start;gap:12px;box-sizing:border-box';
+vi.style.cssText='display:flex;align-items:flex-start;gap:12px;box-sizing:border-box;margin-top:12px';
 vi.innerHTML='<div style="flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444)"></div>'
 +'<div style="flex:1;min-width:0"><div id="svTitle" style="font-size:17px;font-weight:600;color:#111;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Video ka title yahan dikhega</div>'
 +'<div id="svMeta" style="font-size:13px;color:#777;margin-top:4px">Channel &nbsp;&#9655; 0 views &nbsp; abhi</div></div>'
 +'<div style="flex:0 0 auto;font-size:22px;color:#111;line-height:1;padding:0 4px;cursor:pointer">&#8942;</div>';
-pg.appendChild(vi);
+wrap.appendChild(vi);
 var inp=sp.querySelector('#ssInput'),list=sp.querySelector('#ssList');
 var CLK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><polyline points="3.5 4 3.5 9 8.5 9"/><polyline points="12 8 12 12 15 14"/></svg>';
 var ARW='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="17" x2="7" y2="7"/><polyline points="7 17 7 7 17 7"/></svg>';
