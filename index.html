@@ -5378,6 +5378,19 @@ vb.id='saathiVideoBox';
 vb.style.cssText='position:absolute;top:130px;left:14px;right:14px;aspect-ratio:16/9;border:2px solid #7c3aed;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;background:var(--bg,#fff);box-sizing:border-box';
 vb.textContent='Video yahan dikhega';
 pg.appendChild(vb);
+var db=document.createElement('div');
+db.id='saathiVideoDur';
+db.style.cssText='position:absolute;top:calc(130px + (100vw - 28px) * 9 / 16 - 36px);right:24px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px;z-index:2';
+db.textContent='8:07';
+pg.appendChild(db);
+window.saathiSetDuration=function(sec){
+sec=Math.floor(Number(sec)||0);
+if(sec<=0){db.style.display='none';return;}
+var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+function z(n){return n<10?'0'+n:''+n;}
+db.textContent=h>0?(h+':'+z(m)+':'+z(s)):(m+':'+z(s));
+db.style.display='block';
+};
 var vi=document.createElement('div');
 vi.id='saathiVideoInfo';
 vi.style.cssText='position:absolute;top:calc(130px + (100vw - 28px) * 9 / 16 + 12px);left:14px;right:14px;display:flex;align-items:flex-start;gap:12px;box-sizing:border-box';
