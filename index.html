@@ -5394,6 +5394,15 @@ var v=pg.querySelector('video');
 if(v){v.muted=window.saathiMuted;}
 });
 pg.appendChild(mb);
+var tt=document.createElement('div');
+tt.id='saathiTestBar';
+tt.style.cssText='position:absolute;top:70px;left:14px;right:14px;display:flex;gap:8px;z-index:3;box-sizing:border-box';
+tt.innerHTML='<input id="stUrl" type="text" placeholder="MP4 link yahan chipkayen" style="flex:1;min-width:0;height:40px;border:1px solid #ccc;border-radius:10px;padding:0 10px;font-size:14px;color:#111;background:#fff"><div id="stGo" style="flex:0 0 auto;height:40px;padding:0 16px;border-radius:10px;background:#7c3aed;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;cursor:pointer">Test</div>';
+pg.appendChild(tt);
+tt.querySelector('#stGo').addEventListener('click',function(){
+var u=tt.querySelector('#stUrl').value.trim();
+if(u&&window.saathiSetVideo)window.saathiSetVideo(u);
+});
 mb.style.display='none';
 var mT=null;
 function hideMute(){clearTimeout(mT);mb.style.display='none';}
