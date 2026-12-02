@@ -5380,11 +5380,11 @@ vb.textContent='Video yahan dikhega';
 pg.appendChild(vb);
 var mb=document.createElement('div');
 mb.id='saathiMuteBtn';
-mb.style.cssText='position:absolute;top:142px;left:26px;width:40px;height:40px;border-radius:50%;background:rgba(60,60,60,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2';
+mb.style.cssText='position:absolute;top:140px;left:24px;width:30px;height:30px;border-radius:50%;background:rgba(60,60,60,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2';
 var SPK='<path d="M11 5L6 9H2v6h4l5 4z"/>';
 var OFF=SPK+'<line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/>';
 var ON=SPK+'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>';
-function drawMute(){mb.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(window.saathiMuted?OFF:ON)+'</svg>';}
+function drawMute(){mb.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(window.saathiMuted?OFF:ON)+'</svg>';}
 window.saathiMuted=true;
 drawMute();
 mb.addEventListener('click',function(){
