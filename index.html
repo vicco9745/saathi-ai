@@ -5400,14 +5400,23 @@ function hideMute(){clearTimeout(mT);mb.style.display='none';}
 window.saathiSetVideo=function(url){
 vb.textContent='';
 var v=document.createElement('video');
-v.src=url;v.muted=window.saathiMuted;v.playsInline=true;v.preload='metadata';
+v.src=url;v.muted=window.saathiMuted;v.playsInline=true;v.preload='metadata';v.loop=true;
 v.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
 v.addEventListener('loadedmetadata',function(){try{window.saathiSetDuration(v.duration);}catch(_){}});
-v.addEventListener('playing',function(){clearTimeout(mT);mT=setTimeout(function(){if(!v.paused)mb.style.display='flex';},3000);});
+v.addEventListener('playing',function(){mb.style.display='flex';});
 v.addEventListener('pause',hideMute);
 v.addEventListener('ended',hideMute);
 vb.appendChild(v);
-setTimeout(function(){if(pg.style.display!=='none'){v.play().catch(function(){});}},3000);
+var vT=null;
+var io=new IntersectionObserver(function(es){
+es.forEach(function(e){
+clearTimeout(vT);
+if(e.isIntersecting&&e.intersectionRatio>=0.6){
+vT=setTimeout(function(){v.muted=window.saathiMuted;v.play().catch(function(){});},3000);
+}else{v.pause();hideMute();}
+});
+},{threshold:[0,0.6]});
+io.observe(vb);
 };
 new MutationObserver(function(){if(pg.style.display==='none'){var v=vb.querySelector('video');if(v)v.pause();hideMute();}}).observe(pg,{attributes:true,attributeFilter:['style']});
 var db=document.createElement('div');
