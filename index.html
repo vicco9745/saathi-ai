@@ -5394,6 +5394,22 @@ var v=pg.querySelector('video');
 if(v){v.muted=window.saathiMuted;}
 });
 pg.appendChild(mb);
+mb.style.display='none';
+var mT=null;
+function hideMute(){clearTimeout(mT);mb.style.display='none';}
+window.saathiSetVideo=function(url){
+vb.textContent='';
+var v=document.createElement('video');
+v.src=url;v.muted=window.saathiMuted;v.playsInline=true;v.preload='metadata';
+v.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+v.addEventListener('loadedmetadata',function(){try{window.saathiSetDuration(v.duration);}catch(_){}});
+v.addEventListener('playing',function(){clearTimeout(mT);mT=setTimeout(function(){if(!v.paused)mb.style.display='flex';},3000);});
+v.addEventListener('pause',hideMute);
+v.addEventListener('ended',hideMute);
+vb.appendChild(v);
+setTimeout(function(){if(pg.style.display!=='none'){v.play().catch(function(){});}},3000);
+};
+new MutationObserver(function(){if(pg.style.display==='none'){var v=vb.querySelector('video');if(v)v.pause();hideMute();}}).observe(pg,{attributes:true,attributeFilter:['style']});
 var db=document.createElement('div');
 db.id='saathiVideoDur';
 db.style.cssText='position:absolute;top:calc(130px + (100vw - 28px) * 9 / 16 - 36px);right:24px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px;z-index:2';
