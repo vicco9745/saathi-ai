@@ -5378,6 +5378,14 @@ vb.id='saathiVideoBox';
 vb.style.cssText='position:absolute;top:130px;left:14px;right:14px;aspect-ratio:16/9;border:2px solid #7c3aed;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;background:var(--bg,#fff);box-sizing:border-box';
 vb.textContent='Video yahan dikhega';
 pg.appendChild(vb);
+var vi=document.createElement('div');
+vi.id='saathiVideoInfo';
+vi.style.cssText='position:absolute;top:calc(130px + (100vw - 28px) * 9 / 16 + 12px);left:14px;right:14px;display:flex;align-items:flex-start;gap:12px;box-sizing:border-box';
+vi.innerHTML='<div style="flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444)"></div>'
++'<div style="flex:1;min-width:0"><div id="svTitle" style="font-size:17px;font-weight:600;color:#111;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Video ka title yahan dikhega</div>'
++'<div id="svMeta" style="font-size:13px;color:#777;margin-top:4px">Channel &nbsp;&#9655; 0 views &nbsp; abhi</div></div>'
++'<div style="flex:0 0 auto;font-size:22px;color:#111;line-height:1;padding:0 4px;cursor:pointer">&#8942;</div>';
+pg.appendChild(vi);
 var inp=sp.querySelector('#ssInput'),list=sp.querySelector('#ssList');
 var CLK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><polyline points="3.5 4 3.5 9 8.5 9"/><polyline points="12 8 12 12 15 14"/></svg>';
 var ARW='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="17" x2="7" y2="7"/><polyline points="7 17 7 7 17 7"/></svg>';
