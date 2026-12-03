@@ -5479,13 +5479,13 @@ if(w)w.remove();
 w=document.createElement('div');
 w.id='saathiWatchPg';
 w.style.cssText='position:fixed;inset:0;z-index:100001;background:#fff;display:flex;flex-direction:column';
-w.innerHTML='<div style="flex:0 0 auto;display:flex;align-items:center;height:52px;padding:0 10px"><div id="swBack" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div></div><div id="swBox" style="flex:0 0 auto;width:100%;aspect-ratio:16/9;background:#000"></div><div id="swBody" style="flex:1;overflow:auto"></div>';
+w.innerHTML='<div id="swBox" style="position:relative;flex:0 0 auto;width:100%;aspect-ratio:16/9;background:#000"><div id="swBack" style="position:absolute;top:8px;left:8px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div></div><div id="swBody" style="flex:1;overflow:auto"></div>';
 document.body.appendChild(w);
 var nv=document.createElement('video');
 nv.src=src;nv.controls=true;nv.playsInline=true;nv.autoplay=true;nv.muted=window.saathiMuted;
 nv.style.cssText='width:100%;height:100%;display:block';
 try{nv.currentTime=v.currentTime;}catch(_){}
-w.querySelector('#swBox').appendChild(nv);
+w.querySelector('#swBox').insertBefore(nv,w.querySelector('#swBack'));
 try{v.pause();}catch(_){}
 nv.play().catch(function(){});
 w.querySelector('#swBack').addEventListener('click',function(){nv.pause();w.remove();});
