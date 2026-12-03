@@ -5430,9 +5430,7 @@ wd.innerHTML='<div style="display:flex;align-items:center;gap:8px"><div class="w
 +'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:700;font-size:17px"><span>Comments (2.8K)</span><span style="font-size:14px;font-weight:500">Sort by &#8964;</span></div>'
 +'<div style="display:flex;align-items:center;gap:10px;margin-top:10px"><div style="flex:0 0 40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444)"></div><div style="flex:1;height:44px;border-radius:22px;background:#17123a;border:1px solid #2a2360;display:flex;align-items:center;padding:0 16px;color:#a9a5d6;font-size:14px">Add a comment...</div></div>';
 window.saathiShowWatch=function(c){
-if(!wd.parentNode)wrap.appendChild(wd);
-vi.style.display='none';
-wd.style.display='block';
+wd.style.display='none';vi.style.display='flex';var _t=pg.querySelector('#svTitle'),_m=pg.querySelector('#svMeta');if(_t)_t.textContent=c[0];if(_m)_m.textContent=c[1]+'  '+String.fromCharCode(9655)+' '+c[2]+'  '+c[3];
 wd.querySelector('.wdT').textContent=c[0];
 wd.querySelector('.wdM').textContent=c[2]+' '+String.fromCharCode(8226)+' '+c[3];
 wd.querySelector('.wdCh').textContent=c[1];
