@@ -5472,6 +5472,24 @@ v.addEventListener('playing',function(){mb.style.display='flex';});
 v.addEventListener('pause',hideMute);
 v.addEventListener('ended',hideMute);
 vb.insertBefore(v,vb.firstChild);
+v.addEventListener('click',function(){
+var src=v.currentSrc||v.src;
+var w=document.getElementById('saathiWatchPg');
+if(w)w.remove();
+w=document.createElement('div');
+w.id='saathiWatchPg';
+w.style.cssText='position:fixed;inset:0;z-index:100001;background:#fff;display:flex;flex-direction:column';
+w.innerHTML='<div style="flex:0 0 auto;display:flex;align-items:center;height:52px;padding:0 10px"><div id="swBack" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div></div><div id="swBox" style="flex:0 0 auto;width:100%;aspect-ratio:16/9;background:#000"></div><div id="swBody" style="flex:1;overflow:auto"></div>';
+document.body.appendChild(w);
+var nv=document.createElement('video');
+nv.src=src;nv.controls=true;nv.playsInline=true;nv.autoplay=true;nv.muted=window.saathiMuted;
+nv.style.cssText='width:100%;height:100%;display:block';
+try{nv.currentTime=v.currentTime;}catch(_){}
+w.querySelector('#swBox').appendChild(nv);
+try{v.pause();}catch(_){}
+nv.play().catch(function(){});
+w.querySelector('#swBack').addEventListener('click',function(){nv.pause();w.remove();});
+});
 var vT=null;
 var io=new IntersectionObserver(function(es){
 es.forEach(function(e){
