@@ -5412,7 +5412,7 @@ mb.style.display='none';
 var mT=null;
 function hideMute(){clearTimeout(mT);mb.style.display='none';}
 window.saathiSetVideo=function(url){
-vb.textContent='';
+Array.prototype.slice.call(vb.childNodes).forEach(function(n){if(n!==db&&n!==mb)vb.removeChild(n);});
 var v=document.createElement('video');
 v.src=url;v.muted=window.saathiMuted;v.playsInline=true;v.preload='metadata';v.loop=true;
 v.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
@@ -5420,7 +5420,7 @@ v.addEventListener('loadedmetadata',function(){try{window.saathiSetDuration(v.du
 v.addEventListener('playing',function(){mb.style.display='flex';});
 v.addEventListener('pause',hideMute);
 v.addEventListener('ended',hideMute);
-vb.appendChild(v);
+vb.insertBefore(v,vb.firstChild);
 var vT=null;
 var io=new IntersectionObserver(function(es){
 es.forEach(function(e){
