@@ -5377,12 +5377,16 @@ var vb=document.createElement('div');
 vb.id='saathiVideoBox';
 vb.style.cssText='position:absolute;top:130px;left:14px;right:14px;aspect-ratio:16/9;border:2px solid #7c3aed;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;background:var(--bg,#fff);box-sizing:border-box';
 vb.textContent='Video yahan dikhega';
+var feed=document.createElement('div');
+feed.id='saathiFeed';
+feed.style.cssText='position:absolute;top:64px;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;padding:6px 14px 40px;box-sizing:border-box';
+pg.appendChild(feed);
 var wrap=document.createElement('div');
 wrap.id='saathiVideoWrap';
-wrap.style.cssText='position:absolute;top:130px;left:14px;right:14px;box-sizing:border-box';
+wrap.style.cssText='position:relative;margin-top:56px;box-sizing:border-box';
 vb.style.cssText='position:relative;width:100%;aspect-ratio:16/9;border:2px solid #7c3aed;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;background:var(--bg,#fff);box-sizing:border-box';
 wrap.appendChild(vb);
-pg.appendChild(wrap);
+feed.appendChild(wrap);
 var mb=document.createElement('div');
 mb.id='saathiMuteBtn';
 mb.style.cssText='position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;background:rgba(60,60,60,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2';
@@ -5401,9 +5405,21 @@ if(v){v.muted=window.saathiMuted;}
 vb.appendChild(mb);
 var tt=document.createElement('div');
 tt.id='saathiTestBar';
-tt.style.cssText='position:absolute;top:70px;left:14px;right:14px;display:flex;gap:8px;z-index:3;box-sizing:border-box';
+tt.style.cssText='position:absolute;top:0;left:0;right:0;display:flex;gap:8px;box-sizing:border-box';
 tt.innerHTML='<input id="stUrl" type="text" placeholder="MP4 link yahan chipkayen" style="flex:1;min-width:0;height:40px;border:1px solid #ccc;border-radius:10px;padding:0 10px;font-size:14px;color:#111;background:#fff"><div id="stGo" style="flex:0 0 auto;height:40px;padding:0 16px;border-radius:10px;background:#7c3aed;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;cursor:pointer">Test</div>';
-pg.appendChild(tt);
+feed.insertBefore(tt,feed.firstChild);
+var CARDS=[['Shyama Aan Baso Vrindavan Mein | श्यामा आन बसों वृंदावन मे','Annu Bhajan HD','13 lakh views','1 mo ago','38:58'],['Beautiful Nature 4K','Saathi AI','245K views','3 days ago','15:24'],['Relaxing Nature Music','Saathi AI','1.2M views','1 month ago','12:32'],['Mountain Lake Walk','Nature World','88K views','1 week ago','8:05'],['Sunset Beach Drone View','Travel Hub','530K views','2 weeks ago','21:40']];
+var GR=[['#7c3aed','#22d3ee'],['#f59e0b','#ef4444'],['#10b981','#065f46'],['#ec4899','#7c3aed'],['#60a5fa','#1e3a8a']];
+CARDS.forEach(function(c,i){
+var d=document.createElement('div');
+d.style.cssText='margin-top:22px;cursor:pointer';
+d.innerHTML='<div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,'+GR[i][0]+','+GR[i][1]+')"><div class="scDur" style="position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px"></div></div>'
++'<div style="display:flex;gap:12px;margin-top:12px;align-items:flex-start"><div style="flex:0 0 40px;height:40px;border-radius:50%;background:linear-gradient(135deg,'+GR[(i+2)%5][0]+','+GR[(i+2)%5][1]+')"></div><div style="flex:1;min-width:0"><div class="scT" style="font-size:16px;font-weight:600;color:#111;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"></div><div class="scM" style="font-size:13px;color:#777;margin-top:4px"></div></div><div style="flex:0 0 auto;font-size:22px;color:#111;line-height:1;padding:0 4px">&#8942;</div></div>';
+d.querySelector('.scDur').textContent=c[4];
+d.querySelector('.scT').textContent=c[0];
+d.querySelector('.scM').textContent=c[1]+'  \u25B7 '+c[2]+'  '+c[3];
+feed.appendChild(d);
+});
 tt.querySelector('#stGo').addEventListener('click',function(){
 var u=tt.querySelector('#stUrl').value.trim();
 if(u&&window.saathiSetVideo)window.saathiSetVideo(u);
