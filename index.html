@@ -5524,6 +5524,20 @@ return b;
 }
 var skB=skipBtn(false),skFw=skipBtn(true);
 box.appendChild(skB);box.appendChild(skFw);
+function pnBtn(next){
+var b=document.createElement('div');
+b.style.cssText='position:absolute;top:50%;'+(next?'right:14px':'left:14px')+';transform:translateY(-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;z-index:2;cursor:pointer';
+var s=next?'<polygon points="5 4 15 12 5 20" fill="#fff"/><rect x="17" y="4" width="3" height="16" fill="#fff"/>':'<polygon points="19 4 9 12 19 20" fill="#fff"/><rect x="4" y="4" width="3" height="16" fill="#fff"/>';
+b.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" stroke="none">'+s+'</svg>';
+b.addEventListener('click',function(ev){
+ev.stopPropagation();
+if(next){var d=nv.duration||0;if(d)nv.currentTime=Math.max(0,d-0.1);}else{nv.currentTime=0;}
+prog();
+});
+return b;
+}
+box.appendChild(pnBtn(false));box.appendChild(pnBtn(true));
+
 function skVis(){var s=nv.paused?'flex':'flex';skB.style.display=s;skFw.style.display=s;}
 skVis();
 
