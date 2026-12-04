@@ -5577,7 +5577,7 @@ if(e===ov||e===lay||e===nv)continue;
 e.style.visibility=(on&&!seeking)?'visible':'hidden';
 }
 clearTimeout(uiT);
-if(on&&!seeking)uiT=setTimeout(function(){setUI(false);},3000);
+
 }
 function hideUI(hd){
 var kids=box.children;
@@ -5650,7 +5650,7 @@ sk.addEventListener('pointerup',function(){drag=false;});
 sk.addEventListener('pointercancel',function(){drag=false;});
 nv.addEventListener('ended',function(){var L=window.saathiCards,i0=window.saathiIdx;if(L&&typeof i0==='number'&&i0+1<L.length){window.saathiIdx=i0+1;nv.src='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';nv.play().catch(function(){});try{window.saathiShowWatch(L[i0+1]);}catch(_){}}});
 icons();prog();
-setUI(false);
+setUI(true);
 
 try{v.pause();}catch(_){}
 nv.play().catch(function(){});
