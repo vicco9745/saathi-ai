@@ -5548,6 +5548,35 @@ prog();
 return b;
 }
 box.appendChild(pnBtn(false));box.appendChild(pnBtn(true));
+var acc=0,accSide=0,accT=null,tapT=null,lastTap=0;
+var ov=document.createElement('div');
+ov.style.cssText='position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:24px;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.9);z-index:2;pointer-events:none;display:none';
+var lay=document.createElement('div');
+lay.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;z-index:1;touch-action:manipulation';
+box.appendChild(lay);box.appendChild(ov);
+function doSeek(side){
+if(accSide!==side){acc=0;accSide=side;}
+acc+=10;
+var d=nv.duration||0,t=(nv.currentTime||0)+side*10;
+nv.currentTime=Math.max(0,d?Math.min(t,d):t);
+prog();
+ov.textContent=(side>0?'+':'-')+acc;
+ov.style.left=side>0?'auto':'18%';
+ov.style.right=side>0?'18%':'auto';
+ov.style.display='block';
+clearTimeout(accT);
+accT=setTimeout(function(){ov.style.display='none';acc=0;accSide=0;},800);
+}
+lay.addEventListener('click',function(ev){
+var r=lay.getBoundingClientRect();
+var side=(ev.clientX-r.left)<r.width/2?-1:1;
+var now=Date.now();
+if(accSide!==0){clearTimeout(tapT);tapT=null;doSeek(side);lastTap=now;return;}
+if(tapT&&now-lastTap<300){clearTimeout(tapT);tapT=null;doSeek(side);lastTap=now;return;}
+lastTap=now;
+tapT=setTimeout(function(){tapT=null;tog();},300);
+});
+
 
 function skVis(){var s=nv.paused?'flex':'flex';skB.style.display=s;skFw.style.display=s;}
 skVis();
