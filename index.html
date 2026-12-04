@@ -5674,11 +5674,33 @@ pb.addEventListener('click',tog);ctr.addEventListener('click',tog);nv.addEventLi
 nv.addEventListener('play',icons);nv.addEventListener('pause',icons);nv.addEventListener('volumechange',icons);
 nv.addEventListener('timeupdate',prog);nv.addEventListener('loadedmetadata',prog);nv.addEventListener('durationchange',prog);
 vb2.addEventListener('click',function(){nv.muted=!nv.muted;window.saathiMuted=nv.muted;});
-fb.addEventListener('click',function(){
-try{if(document.fullscreenElement){document.exitFullscreen();}
-else if(box.requestFullscreen){box.requestFullscreen();}
-else if(nv.webkitEnterFullscreen){nv.webkitEnterFullscreen();}}catch(_){}
+fb.addEventListener('click',function(ev){
+ev.stopPropagation();
+var fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+if(fsEl){
+try{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(_){}
+return;
+}
+var req=box.requestFullscreen||box.webkitRequestFullscreen;
+if(req){
+var pr=req.call(box);
+var go=function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}catch(_){}};
+if(pr&&pr.then)pr.then(go).catch(function(){});else go();
+}else if(nv.webkitEnterFullscreen){try{nv.webkitEnterFullscreen();}catch(_){}}
 });
+function fsChange(){
+var on=!!(document.fullscreenElement||document.webkitFullscreenElement);
+if(on){
+box.style.aspectRatio='auto';box.style.width='100vw';box.style.height='100vh';box.style.background='#000';
+nv.style.objectFit='contain';
+}else{
+box.style.aspectRatio='16/9';box.style.width='100%';box.style.height='';
+nv.style.objectFit='';
+try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(_){}
+}
+}
+document.addEventListener('fullscreenchange',fsChange);
+document.addEventListener('webkitfullscreenchange',fsChange);
 var drag=false;
 function seekTo(ev){var r=sk.getBoundingClientRect();var x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;var q=Math.max(0,Math.min(1,x/r.width));if(nv.duration)nv.currentTime=q*nv.duration;prog();}
 sk.addEventListener('pointerdown',function(ev){drag=true;try{sk.setPointerCapture(ev.pointerId);}catch(_){}seekTo(ev);});
