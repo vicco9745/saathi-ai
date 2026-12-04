@@ -5549,7 +5549,7 @@ return b;
 }
 box.appendChild(pnBtn(false));box.appendChild(pnBtn(true));
 var top=document.createElement('div');
-top.style.cssText='position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:6px 10px 10px 50px;background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,0))';
+top.style.cssText='position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:6px 10px 10px 50px;background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,0))';
 var TS=function(d){return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';};
 function mk(html,fn){var e=document.createElement('div');e.style.cssText='flex:0 0 auto;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer';e.innerHTML=html;e.addEventListener('click',function(ev){ev.stopPropagation();fn&&fn(e);});return e;}
 var apOn=true;
