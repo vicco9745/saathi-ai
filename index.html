@@ -5482,10 +5482,62 @@ w.style.cssText='position:fixed;inset:0;z-index:100001;background:#fff;display:f
 w.innerHTML='<div id="swBox" style="position:relative;flex:0 0 auto;width:100%;aspect-ratio:16/9;background:#000"><div id="swBack" style="position:absolute;top:8px;left:8px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div></div><div id="swBody" style="flex:1;overflow:auto"></div>';
 document.body.appendChild(w);
 var nv=document.createElement('video');
-nv.src=src;nv.controls=true;nv.playsInline=true;nv.autoplay=true;nv.muted=window.saathiMuted;
+nv.src=src;nv.controls=false;nv.playsInline=true;nv.autoplay=true;nv.muted=window.saathiMuted;
 nv.style.cssText='width:100%;height:100%;display:block';
 try{nv.currentTime=v.currentTime;}catch(_){}
 w.querySelector('#swBox').insertBefore(nv,w.querySelector('#swBack'));
+var box=w.querySelector('#swBox');
+function z2(n){return n<10?'0'+n:''+n;}
+function fmt(s){s=Math.floor(s||0);var hh=Math.floor(s/3600),mm=Math.floor((s%3600)/60),ss=s%60;return hh>0?hh+':'+z2(mm)+':'+z2(ss):z2(mm)+':'+z2(ss);}
+var SV=function(d){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';};
+var PLAY='<polygon points="6 4 20 12 6 20" fill="#fff"/>';
+var PAUSE='<rect x="6" y="4" width="4" height="16" fill="#fff"/><rect x="14" y="4" width="4" height="16" fill="#fff"/>';
+var VOL='<path d="M11 5L6 9H2v6h4l5 4z" fill="#fff"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>';
+var MUT='<path d="M11 5L6 9H2v6h4l5 4z" fill="#fff"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/>';
+var FS='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';
+var ctr=document.createElement('div');
+ctr.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:2;cursor:pointer';
+var bar=document.createElement('div');
+bar.style.cssText='position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;padding:20px 10px 6px;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0));color:#fff;font-size:12px;font-weight:600';
+var pb=document.createElement('div');pb.style.cssText='flex:0 0 28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer';
+var tm=document.createElement('div');tm.style.cssText='flex:0 0 auto;white-space:nowrap';tm.textContent='00:00 / 00:00';
+var sk=document.createElement('div');sk.style.cssText='flex:1;min-width:0;position:relative;height:26px;cursor:pointer;touch-action:none';
+sk.innerHTML='<div style="position:absolute;left:0;right:0;top:11px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)"></div><div class="skF" style="position:absolute;left:0;top:11px;height:4px;border-radius:2px;width:0;background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div><div class="skT" style="position:absolute;top:7px;left:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff"></div>';
+var vb2=document.createElement('div');vb2.style.cssText='flex:0 0 28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer';
+var fb=document.createElement('div');fb.style.cssText='flex:0 0 28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer';fb.innerHTML=SV(FS);
+var cc=document.createElement('div');cc.style.cssText='flex:0 0 auto;border:1.5px solid #fff;border-radius:4px;padding:1px 4px;font-size:11px;font-weight:800';cc.textContent='CC';
+bar.appendChild(pb);bar.appendChild(tm);bar.appendChild(sk);bar.appendChild(vb2);bar.appendChild(fb);bar.appendChild(cc);
+box.appendChild(ctr);box.appendChild(bar);
+var skF=sk.querySelector('.skF'),skT=sk.querySelector('.skT');
+function icons(){
+pb.innerHTML=SV(nv.paused?PLAY:PAUSE);
+ctr.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" style="margin-left:4px"><polygon points="6 4 20 12 6 20" fill="#fff"/></svg>';
+ctr.style.display=nv.paused?'flex':'none';
+vb2.innerHTML=SV(nv.muted?MUT:VOL);
+}
+function prog(){
+var d=nv.duration||0,c=nv.currentTime||0,r=d?Math.min(c/d,1):0;
+skF.style.width=(r*100)+'%';skT.style.left=(r*100)+'%';
+tm.textContent=fmt(c)+' / '+fmt(d);
+}
+function tog(){if(nv.paused){nv.play().catch(function(){});}else{nv.pause();}}
+pb.addEventListener('click',tog);ctr.addEventListener('click',tog);nv.addEventListener('click',tog);
+nv.addEventListener('play',icons);nv.addEventListener('pause',icons);nv.addEventListener('volumechange',icons);
+nv.addEventListener('timeupdate',prog);nv.addEventListener('loadedmetadata',prog);nv.addEventListener('durationchange',prog);
+vb2.addEventListener('click',function(){nv.muted=!nv.muted;window.saathiMuted=nv.muted;});
+fb.addEventListener('click',function(){
+try{if(document.fullscreenElement){document.exitFullscreen();}
+else if(box.requestFullscreen){box.requestFullscreen();}
+else if(nv.webkitEnterFullscreen){nv.webkitEnterFullscreen();}}catch(_){}
+});
+var drag=false;
+function seekTo(ev){var r=sk.getBoundingClientRect();var x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;var q=Math.max(0,Math.min(1,x/r.width));if(nv.duration)nv.currentTime=q*nv.duration;prog();}
+sk.addEventListener('pointerdown',function(ev){drag=true;try{sk.setPointerCapture(ev.pointerId);}catch(_){}seekTo(ev);});
+sk.addEventListener('pointermove',function(ev){if(drag)seekTo(ev);});
+sk.addEventListener('pointerup',function(){drag=false;});
+sk.addEventListener('pointercancel',function(){drag=false;});
+icons();prog();
+
 try{v.pause();}catch(_){}
 nv.play().catch(function(){});
 w.querySelector('#swBack').addEventListener('click',function(){nv.pause();w.remove();});
