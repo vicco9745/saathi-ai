@@ -5553,7 +5553,7 @@ function hideUI(hd){
 var kids=box.children;
 for(var k=0;k<kids.length;k++){
 var e=kids[k];
-if(e===ov||e===lay||e.id==='swBack')continue;
+if(e===ov||e===lay||e===nv||e.id==='swBack')continue;
 e.style.visibility=hd?'hidden':'visible';
 }
 }
