@@ -5691,10 +5691,10 @@ if(pr&&pr.then)pr.then(go).catch(function(){});else go();
 function fsChange(){
 var on=!!(document.fullscreenElement||document.webkitFullscreenElement);
 if(on){
-box.style.aspectRatio='auto';box.style.width='100vw';box.style.height='100vh';box.style.background='#000';
+box.style.aspectRatio='16/9';box.style.width='min(100vw, calc(100vh * 16 / 9))';box.style.height='auto';box.style.maxHeight='100vh';box.style.margin='0 auto';box.style.background='#000';
 nv.style.objectFit='contain';
 }else{
-box.style.aspectRatio='16/9';box.style.width='100%';box.style.height='';
+box.style.aspectRatio='16/9';box.style.width='100%';box.style.height='';box.style.maxHeight='';box.style.margin='';
 nv.style.objectFit='';
 try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(_){}
 }
