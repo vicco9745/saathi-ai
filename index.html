@@ -5604,7 +5604,7 @@ function ic(d,s,c){return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox
 var av0=body.firstElementChild&&body.firstElementChild.firstElementChild;
 if(av0){av0.style.flex='0 0 44px';av0.style.width='44px';av0.style.height='44px';av0.style.background='linear-gradient(135deg,#22d3ee,#5b3df5)';}
 var act=document.createElement('div');
-act.style.cssText='display:flex;align-items:center;margin:0 14px 12px;padding:8px 4px;border-radius:16px;background:#f6f4ff';
+act.style.cssText='display:flex;align-items:center;margin:0 14px 12px;padding:8px 0;border-radius:0;background:transparent';
 var fo=document.createElement('div');
 fo.style.cssText='flex:0 0 auto;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;margin-right:6px;border-radius:19px;background:linear-gradient(135deg,#5b3df5,#4338ca);color:#fff;font-size:14px;font-weight:700;cursor:pointer';
 function foHtml(on){return on?ic('<polyline points="5 12 10 17 19 7"/>',22,'#fff')+'Following':ic('<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',22,'#fff')+'Follow';}
@@ -5613,7 +5613,7 @@ fo.addEventListener('click',function(){fOn=!fOn;fo.innerHTML=foHtml(fOn);fo.styl
 act.appendChild(fo);
 function col(svg,label,fn){
 var c=document.createElement('div');
-c.style.cssText='flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;border-left:1px solid #cfcaf0;color:#111;font-size:11px;font-weight:500;cursor:pointer';
+c.style.cssText='flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;border-left:0;color:#111;font-size:11px;font-weight:500;cursor:pointer';
 c.innerHTML=svg+'<span>'+label+'</span>';
 c.addEventListener('click',function(){fn&&fn(c);});
 act.appendChild(c);return c;
