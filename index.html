@@ -5802,6 +5802,17 @@ bSv.querySelector('path').setAttribute('fill',fSv?'#a78bfa':'none');
 box.appendChild(fr);
 function frShow(){var on=!!(document.fullscreenElement||document.webkitFullscreenElement);fr.style.display=on?'flex':'none';}
 document.addEventListener('fullscreenchange',frShow);document.addEventListener('webkitfullscreenchange',frShow);
+var fg=document.createElement('div');
+fg.style.cssText='display:none;position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0))';
+box.appendChild(fg);
+function fgSet(){
+var on=!!(document.fullscreenElement||document.webkitFullscreenElement);
+fg.style.display=on?'block':'none';
+bar.style.background=on?'none':'linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0))';
+fr.style.background=on?'none':'rgba(0,0,0,.45)';
+}
+document.addEventListener('fullscreenchange',fgSet);document.addEventListener('webkitfullscreenchange',fgSet);
+
 document.addEventListener('fullscreenchange',fsChange);
 document.addEventListener('webkitfullscreenchange',fsChange);
 var drag=false;
