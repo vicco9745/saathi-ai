@@ -5597,6 +5597,30 @@ body.innerHTML='<div style="display:flex;align-items:flex-start;gap:12px;padding
 var _t=pg.querySelector('#svTitle'),_m=pg.querySelector('#svMeta');
 body.querySelector('#swT').textContent=_t?_t.textContent:'';
 body.querySelector('#swM').textContent=_m?_m.textContent:'';
+
+var act=document.createElement('div');
+act.style.cssText='display:flex;gap:8px;padding:0 14px 14px';
+function ic(d){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';}
+var LK=ic('<path d="M7 11v9H3v-9z"/><path d="M7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/>');
+var DL=ic('<path d="M17 13V4h4v9z"/><path d="M17 13l-4 8a2 2 0 0 1-2-2v-4H5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.2 4H17"/>');
+var SH=ic('<path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 1-7 4-12 11-12z"/>');
+var DW=ic('<path d="M12 4v11"/><polyline points="7 11 12 16 17 11"/><line x1="5" y1="20" x2="19" y2="20"/>');
+var SV=ic('<path d="M6 3h12v18l-6-4-6 4z"/>');
+function btn(icon,label){
+var b=document.createElement('div');
+b.style.cssText='flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 2px;border-radius:14px;background:#f3f0ff;color:#4c1d95;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s';
+b.innerHTML=icon+'<span class="lb">'+label+'</span>';
+return b;
+}
+var bL=btn(LK,'12K'),bD=btn(DL,'Dislike'),bS=btn(SH,'Share'),bW=btn(DW,'Download'),bV=btn(SV,'Save');
+function setOn(b,on){b.style.background=on?'#7c3aed':'#f3f0ff';b.style.color=on?'#fff':'#4c1d95';}
+var liked=false,disl=false,saved=false;
+bL.addEventListener('click',function(){liked=!liked;if(liked){disl=false;setOn(bD,false);}setOn(bL,liked);bL.querySelector('.lb').textContent=liked?'12.1K':'12K';});
+bD.addEventListener('click',function(){disl=!disl;if(disl){if(liked){liked=false;setOn(bL,false);bL.querySelector('.lb').textContent='12K';}}setOn(bD,disl);});
+bV.addEventListener('click',function(){saved=!saved;setOn(bV,saved);});
+bS.addEventListener('click',function(){try{if(navigator.share)navigator.share({title:(w.querySelector('#swT')||{}).textContent||'Saathi video',url:location.href});}catch(_){}});
+act.appendChild(bL);act.appendChild(bD);act.appendChild(bS);act.appendChild(bW);act.appendChild(bV);
+body.appendChild(act);
 window.saathiWatchInfo=function(c){body.querySelector('#swT').textContent=c[0];body.querySelector('#swM').textContent=c[1]+'  '+String.fromCharCode(9655)+' '+c[2]+'  '+c[3];};
 var bk=w.querySelector('#swBack');
 if(bk)bk.addEventListener('click',function(ev){ev.stopPropagation();goMini();});
