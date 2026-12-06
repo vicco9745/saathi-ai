@@ -5646,13 +5646,18 @@ bn.style.cssText='display:flex;align-items:center;gap:12px;margin:0 14px 14px;pa
 bn.innerHTML='<div style="flex:0 0 46px;height:46px;border-radius:50%;background:'+P+';display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><polygon points="7 4 19 12 7 20" fill="#fff"/></svg></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#111">Enjoy more with Saathi AI</div><div style="font-size:11px;color:#555;margin-top:2px">Chat &bull; Learn &bull; Create &bull; Explore</div></div><div style="flex:0 0 auto;padding:7px 10px;border:1.5px solid '+P+';border-radius:18px;color:'+P+';font-weight:700;font-size:12px;cursor:pointer">Open App &rsaquo;</div>';
 body.appendChild(bn);
 bn.style.cssText='margin:0 14px 14px;padding:14px 16px;border-radius:14px;background:#f1f1f4;cursor:pointer;display:block';
-var CM=[['R','#8b6b5a','Radhe Radhe, such a beautiful bhajan'],['A','#4f46e5','Jai Shri Krishna'],['S','#0f766e','Listening to this brings peace']];
-var ci=0;
-bn.style.cursor='default';
-bn.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="font-size:16px;font-weight:700;color:#111">Comments <span style="font-weight:500;color:#555;margin-left:4px">'+CM.length+'</span></div><div class="cmDots"></div></div><div class="cmSc" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none"></div>';
-var cmSc=bn.querySelector('.cmSc'),cmDt=bn.querySelector('.cmDots');
-CM.forEach(function(m){var s=document.createElement('div');s.style.cssText='flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;gap:12px';s.innerHTML='<div style="flex:0 0 36px;height:36px;border-radius:50%;background:'+m[1]+';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600">'+m[0]+'</div><div style="font-size:15px;color:#111;min-width:0">'+m[2]+'</div>';cmSc.appendChild(s);});
-function cmDots(){var d='';for(var i=0;i<CM.length;i++){d+='<span style="display:inline-block;height:6px;border-radius:3px;margin-left:5px;width:'+(i===ci?'22px':'6px')+';background:'+(i===ci?'#111':'#cfcfd6')+'"></span>';}cmDt.innerHTML=d;}
+var CM=[['R','#8b6b5a','Radhe Radhe, such a beautiful bhajan']];
+var ci=0,NP=4;
+bn.style.cssText='margin:0 14px 14px;padding:0;border-radius:14px;overflow:hidden;display:block';
+bn.innerHTML='<div class="cmSc" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none"></div>';
+var cmSc=bn.querySelector('.cmSc');
+function cmDotsHtml(){var d='';for(var i=0;i<NP;i++){d+='<span style="display:inline-block;height:6px;border-radius:3px;margin-left:5px;width:'+(i===ci?'22px':'6px')+';background:'+(i===ci?'#111':'#cfcfd6')+'"></span>';}return d;}
+CM.forEach(function(m){var s=document.createElement('div');s.style.cssText='flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:14px 16px;background:#f1f1f4';s.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="font-size:16px;font-weight:700;color:#111">Comments <span style="font-weight:500;color:#555;margin-left:4px">'+CM.length+'</span></div><div class="cmDt"></div></div><div style="display:flex;align-items:center;gap:12px"><div style="flex:0 0 36px;height:36px;border-radius:50%;background:'+m[1]+';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600">'+m[0]+'</div><div style="font-size:15px;color:#111;min-width:0">'+m[2]+'</div></div>';cmSc.appendChild(s);});
+var bs=document.createElement('div');
+bs.style.cssText='flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:10px;background:#f1edff';
+bs.innerHTML='<div style="display:flex;justify-content:flex-end;margin:0 4px 6px"><div class="cmDt"></div></div><div style="display:flex;align-items:center;gap:12px"><div style="flex:0 0 46px;height:46px;border-radius:50%;background:#5a3df0;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><polygon points="7 4 19 12 7 20" fill="#fff"/></svg></div><div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700;color:#111">Enjoy more with Saathi AI</div><div style="font-size:13px;color:#555">Chat &bull; Learn &bull; Create &bull; Explore</div></div><div style="flex:0 0 auto;border:2px solid #5a3df0;color:#5a3df0;font-weight:700;font-size:14px;padding:8px 14px;border-radius:22px">Open App &rsaquo;</div></div>';
+cmSc.appendChild(bs);
+function cmDots(){bn.querySelectorAll('.cmDt').forEach(function(e){e.innerHTML=cmDotsHtml();});}
 cmSc.addEventListener('scroll',function(){var n=Math.round(cmSc.scrollLeft/cmSc.clientWidth);if(n!==ci){ci=n;cmDots();}});
 cmDots();
 var rh=document.createElement('div');
