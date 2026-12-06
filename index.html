@@ -5641,6 +5641,7 @@ var fl=act.firstElementChild;if(fl&&/Follow/.test(fl.textContent))fl.style.zoom=
 Array.prototype.forEach.call(act.children,function(c){if(/Follow/.test(c.textContent)){c.style.flex='0 0 auto';c.style.zoom='.72';return;}c.style.minWidth='0';var s=c.lastElementChild;if(s&&s.tagName==='SPAN'&&!s.classList.contains('saWh')){s.style.whiteSpace='nowrap';s.style.fontSize='10px';s.style.letterSpacing='-.2px';}});
 var lkEl=Array.prototype.find.call(act.children,function(e){return /^Like$/.test(e.textContent.trim());});
 nfm.addEventListener('click',function(){if(likeOn&&lkEl){likeOn=false;lkEl.querySelector('svg').setAttribute('stroke','url(#gA)');lkEl.querySelectorAll('svg path').forEach(function(x,i){x.setAttribute('fill',i===0?'#93c5fd':(i===1?'#c7d2fe':'none'));});}});
+/*removeSave*/Array.prototype.slice.call(act.children).forEach(function(c){if(c.textContent.trim()==='Save')act.removeChild(c);});
 body.appendChild(act);
 var bn=document.createElement('div');
 bn.style.cssText='display:flex;align-items:center;gap:12px;margin:0 14px 14px;padding:10px;border-radius:16px;background:#f1edff';
