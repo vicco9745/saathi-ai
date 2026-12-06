@@ -5794,7 +5794,7 @@ var bSv=fb2('<path d="M6 3h12v18l-6-4-6 4z"/>',function(b){fSv=!fSv;pt();});
 
 var lg=document.createElement('div');
 lg.style.cssText='width:38px;height:36px;display:flex;align-items:center;justify-content:center;pointer-events:none';
-lg.innerHTML='<img src="whale.png?v=1" alt="" style="width:30px;height:30px;object-fit:contain;filter:grayscale(1) invert(1) brightness(4);mix-blend-mode:screen">';
+(function(){var im=new Image();im.onload=function(){try{var W=128,H=Math.round(128*im.naturalHeight/im.naturalWidth);var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(im,0,0,W,H);var d=x.getImageData(0,0,W,H),q=d.data;for(var i=0;i<q.length;i+=4){var m=Math.min(q[i],q[i+1],q[i+2]);if(m>=235)q[i+3]=0;else if(m>195)q[i+3]=Math.round(q[i+3]*(235-m)/40);}x.putImageData(d,0,0);c.style.cssText='width:34px;height:auto;display:block';lg.appendChild(c);}catch(e){im.style.cssText='width:34px;height:auto;display:block';lg.appendChild(im);}};im.src='whale.png?v=2';})();
 fr.appendChild(lg);
 fb2('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/>',function(){try{if(navigator.share)navigator.share({title:(w.querySelector('#swT')||{}).textContent||'Saathi video',url:location.href});}catch(_){}});
 fb2('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>');
