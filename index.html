@@ -5645,6 +5645,13 @@ var bn=document.createElement('div');
 bn.style.cssText='display:flex;align-items:center;gap:12px;margin:0 14px 14px;padding:10px;border-radius:16px;background:#f1edff';
 bn.innerHTML='<div style="flex:0 0 46px;height:46px;border-radius:50%;background:'+P+';display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><polygon points="7 4 19 12 7 20" fill="#fff"/></svg></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:#111">Enjoy more with Saathi AI</div><div style="font-size:11px;color:#555;margin-top:2px">Chat &bull; Learn &bull; Create &bull; Explore</div></div><div style="flex:0 0 auto;padding:7px 10px;border:1.5px solid '+P+';border-radius:18px;color:'+P+';font-weight:700;font-size:12px;cursor:pointer">Open App &rsaquo;</div>';
 body.appendChild(bn);
+bn.style.cssText='margin:0 14px 14px;padding:14px 16px;border-radius:14px;background:#f1f1f4;cursor:pointer;display:block';
+var CM=[['R','#8b6b5a','Radhe Radhe, such a beautiful bhajan'],['A','#4f46e5','Jai Shri Krishna'],['S','#0f766e','Listening to this brings peace']];
+var ci=0;
+function cmRender(){var m=CM[ci];var dots='';for(var i=0;i<CM.length;i++){dots+='<span style="display:inline-block;height:6px;border-radius:3px;margin-left:5px;width:'+(i===ci?'22px':'6px')+';background:'+(i===ci?'#111':'#cfcfd6')+'"></span>';}
+bn.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="font-size:16px;font-weight:700;color:#111">Comments <span style="font-weight:500;color:#555;margin-left:4px">'+CM.length+'</span></div><div>'+dots+'</div></div><div style="display:flex;align-items:center;gap:12px"><div style="flex:0 0 36px;height:36px;border-radius:50%;background:'+m[1]+';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600">'+m[0]+'</div><div style="font-size:15px;color:#111;min-width:0">'+m[2]+'</div></div>';}
+bn.addEventListener('click',function(){ci=(ci+1)%CM.length;cmRender();});
+cmRender();
 var rh=document.createElement('div');
 rh.style.cssText='display:flex;justify-content:space-between;align-items:center;margin:0 14px 10px';
 rh.innerHTML='<div style="font-size:17px;font-weight:800;color:#111">Related Videos</div><div style="font-size:13px;font-weight:700;color:'+P+';cursor:pointer">See All &rarr;</div>';
