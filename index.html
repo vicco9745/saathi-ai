@@ -5628,9 +5628,15 @@ gd.innerHTML='<svg width="0" height="0"><defs><linearGradient id="gA" x1="0" y1=
 document.body.appendChild(gd);
 }
 var likeOn=false;
-col(ic(LOTUS,30,'url(#gA)'),'Like',function(c){likeOn=!likeOn;c.querySelector('svg').setAttribute('stroke',likeOn?'#e11d48':'url(#gA)');c.querySelectorAll('svg path').forEach(function(x,i){x.setAttribute('fill',likeOn?'#fecdd3':(i===0?'#93c5fd':(i===1?'#c7d2fe':'none')));});});
-var nfm=col(ic('<circle cx="12" cy="12" r="8.5" stroke-width="3.2"/>',30,'url(#gB)'),'Not for me',function(c){c.style.opacity=c.style.opacity==='0.5'?'1':'0.5';});
-col(ic('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/>',30,'url(#gC)'),'Share',function(){try{if(navigator.share)navigator.share({title:(w.querySelector('#swT')||{}).textContent||'Saathi video',url:location.href});}catch(_){}});
+col(ic(LOTUS,26,'url(#gA)'),'Like',function(c){likeOn=!likeOn;c.querySelector('svg').setAttribute('stroke',likeOn?'#e11d48':'url(#gA)');c.querySelectorAll('svg path').forEach(function(x,i){x.setAttribute('fill',likeOn?'#fecdd3':(i===0?'#93c5fd':(i===1?'#c7d2fe':'none')));});});
+var nfm=col(ic('<circle cx="12" cy="12" r="6.8" stroke-width="3.2"/>',26,'url(#gB)'),'Not for me',function(c){c.style.opacity=c.style.opacity==='0.5'?'1':'0.5';});
+col(ic('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/>',26,'url(#gC)'),'Share',function(){try{if(navigator.share)navigator.share({title:(w.querySelector('#swT')||{}).textContent||'Saathi video',url:location.href});}catch(_){}});
+var svOn=false;
+col(ic('<path d="M6 3h12v18l-6-4-6 4z"/>',26,'url(#gA)'),'Save',function(c){svOn=!svOn;c.querySelector('svg').setAttribute('stroke',svOn?'#4f46e5':'url(#gA)');c.querySelector('svg path').setAttribute('fill',svOn?'#c7d2fe':'none');});
+var saB=col('<span class="saWh" style="display:flex;align-items:center;justify-content:center;width:30px;height:26px"></span>','Saathi',function(){});
+saB.style.cursor='default';
+(function(){var im=new Image();im.onload=function(){try{var W=128,H=Math.round(W*im.naturalHeight/im.naturalWidth);var c0=document.createElement('canvas');c0.width=W;c0.height=H;var x=c0.getContext('2d');x.drawImage(im,0,0,W,H);var d=x.getImageData(0,0,W,H),q=d.data,x0=W,y0=H,x1=0,y1=0;for(var i=0;i<q.length;i+=4){var m=Math.min(q[i],q[i+1],q[i+2]);if(m>=235)q[i+3]=0;else if(m>195)q[i+3]=Math.round(q[i+3]*(235-m)/40);if(q[i+3]>40){var t=i/4,px=t%W,py=(t-px)/W;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;}}x.putImageData(d,0,0);var bw=x1-x0+1,bh=y1-y0+1;var o=document.createElement('canvas');o.width=bw;o.height=bh;o.getContext('2d').drawImage(c0,x0,y0,bw,bh,0,0,bw,bh);var r=Math.min(30/bw,24/bh);o.style.cssText='width:'+Math.round(bw*r)+'px;height:'+Math.round(bh*r)+'px;display:block';saB.querySelector('.saWh').appendChild(o);}catch(e){}};im.src='whale.png?v=4';})();
+var fl=act.firstElementChild;if(fl&&/Follow/.test(fl.textContent))fl.style.zoom='.8';
 body.appendChild(act);
 var bn=document.createElement('div');
 bn.style.cssText='display:flex;align-items:center;gap:12px;margin:0 14px 14px;padding:10px;border-radius:16px;background:#f1edff';
