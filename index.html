@@ -5437,6 +5437,24 @@ wd.querySelector('.wdCh').textContent=c[1];
 };
 var CARDS=[['Shyama Aan Baso Vrindavan Mein | श्यामा आन बसों वृंदावन मे','Annu Bhajan HD','13 lakh views','1 mo ago','38:58'],['Beautiful Nature 4K','Saathi AI','245K views','3 days ago','15:24'],['Relaxing Nature Music','Saathi AI','1.2M views','1 month ago','12:32'],['Mountain Lake Walk','Nature World','88K views','1 week ago','8:05'],['Sunset Beach Drone View','Travel Hub','530K views','2 weeks ago','21:40']];
 var GR=[['#7c3aed','#22d3ee'],['#f59e0b','#ef4444'],['#10b981','#065f46'],['#ec4899','#7c3aed'],['#60a5fa','#1e3a8a']];
+window.SA_HOME_ITEMS=window.SA_HOME_ITEMS||[];
+window.saCardEls=window.saCardEls||[];
+window.saHomeMenuAdd=function(it){if(it&&it.key){window.SA_HOME_ITEMS=window.SA_HOME_ITEMS.filter(function(x){return x.key!==it.key;});}window.SA_HOME_ITEMS.push(it);};
+function saMeId(){try{var k='saathi_user_id',v=localStorage.getItem(k);if(!v){v='u'+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v);}return v;}catch(e){return '';}}
+function saToast2(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:2147483001';document.body.appendChild(d);setTimeout(function(){d.remove();},1600);}
+function saSheet(list){var ov=document.createElement('div');ov.style.cssText='position:fixed;left:0;right:0;top:0;bottom:0;z-index:2147483000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center';var sh=document.createElement('div');sh.style.cssText='width:100%;max-width:560px;background:#fff;border-radius:20px 20px 0 0;padding:8px 0 18px';list.forEach(function(it){var r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:16px;padding:14px 20px;font-size:16px;color:#111;cursor:pointer';r.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+it.icon+'</svg>';var sp=document.createElement('span');sp.textContent=it.label;r.appendChild(sp);r.addEventListener('click',function(){ov.remove();try{it.tap&&it.tap();}catch(e){}});sh.appendChild(r);});ov.addEventListener('click',function(e){if(e.target===ov)ov.remove();});ov.appendChild(sh);document.body.appendChild(ov);}
+function saHomeMenu(d,c){
+var key='saathi_saved',saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+var items=[
+{icon:'<path d="M6 3h12v18l-6-4-6 4z"/>',label:saved[c[0]]?'Saved':'Save video',tap:function(){saved[c[0]]=!saved[c[0]];try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}saToast2(saved[c[0]]?'Saved':'Removed from saved');}},
+{icon:'<circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/>',label:'Not interested',tap:function(){d.style.display='none';saToast2('Okay, we will show fewer videos like this');}},
+{icon:'<circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/>',label:"Don't recommend this channel",tap:function(){window.saCardEls.forEach(function(o){if(o.c[1]===c[1])o.el.style.display='none';});saToast2('We will not recommend '+c[1]);}},
+{icon:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/>',label:'Share',tap:function(){try{if(navigator.share)navigator.share({title:c[0],url:location.href});}catch(e){}}},
+{icon:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',label:'Copy link',tap:function(){try{navigator.clipboard.writeText(location.href);saToast2('Link copied');}catch(e){}}}
+];
+(window.SA_HOME_ITEMS||[]).forEach(function(it){try{if(it.forId&&[].concat(it.forId).indexOf(saMeId())<0)return;if(it.show&&!it.show({title:c[0],channel:c[1],card:d}))return;items.push({icon:it.icon||'<circle cx="12" cy="12" r="9"/>',label:typeof it.label==='function'?it.label():it.label,tap:function(){it.tap&&it.tap({title:c[0],channel:c[1],card:d});}});}catch(e){}});
+saSheet(items);
+}
 CARDS.forEach(function(c,i){
 var d=document.createElement('div');
 d.style.cssText='margin-top:22px;cursor:pointer';
@@ -5445,6 +5463,7 @@ d.innerHTML='<div style="position:relative;width:100%;aspect-ratio:16/9;border-r
 d.querySelector('.scDur').textContent=c[4];
 d.querySelector('.scT').textContent=c[0];
 d.querySelector('.scM').textContent=c[1]+'  \u25B7 '+c[2]+'  '+c[3];
+(function(){var dt=d.children[1]&&d.children[1].lastElementChild;if(!dt)return;window.saCardEls.push({el:d,c:c});dt.style.cursor='pointer';dt.style.padding='6px 10px';dt.addEventListener('click',function(ev){ev.stopPropagation();saHomeMenu(d,c);});})();
 d.addEventListener('click',function(){
 window.saathiIdx=i;window.saathiCards=CARDS;
 window.saathiMuted=false;drawMute();
