@@ -5579,8 +5579,8 @@ var out='';
 for(var i=0;i<a.length;i++){
 if(a[i].re)continue;
 var reps=[];for(var j=i+1;j<a.length&&a[j].re;j++)reps.push(j);
-var more=reps.length>0&&a[i].u==='@AakashKarpe-ak47';
-out+='<div class="cmG">'+row(a[i],i,0,reps.length>0)+reps.map(function(k,n){return '<div class="cmR'+((n<reps.length-1||more)?' cont':'')+'">'+row(a[k],k,1,0)+'</div>';}).join('')+(more?'<div class="cmR"><div class="cmMo">more replies '+CH+'</div></div>':'')+'</div>';
+var more=true;
+out+='<div class="cmG">'+row(a[i],i,0,true)+reps.map(function(k,n){return '<div class="cmR'+((n<reps.length-1||more)?' cont':'')+'">'+row(a[k],k,1,0)+'</div>';}).join('')+(more?'<div class="cmR"><div class="cmMo">more replies '+CH+'</div></div>':'')+'</div>';
 }
 document.getElementById('saCmL').innerHTML=out;
 if(cb2)cb2(window.saCmCount(cur));
