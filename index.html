@@ -5546,7 +5546,7 @@ st.textContent=['#saCmBack{position:fixed;inset:0;z-index:2147483000;display:non
 document.head.appendChild(st);
 var bk=document.createElement('div');bk.id='saCmBack';
 var sh=document.createElement('div');sh.id='saCmSheet';
-sh.innerHTML='<div class="cmH"></div><div class="cmT"><b>Comments</b><span id="saCmN"></span><i></i><button>'+FI+'</button><button data-a="x">'+XI+'</button></div><div class="cmL" id="saCmL"></div><div class="cmB"><input id="saCmI" placeholder="Comment\u2026" autocomplete="off"><button data-a="s">'+SD+'</button></div>';
+sh.innerHTML='<div class="cmH"></div><div class="cmT"><b>Comments</b><span id="saCmN"></span><i></i><button>'+FI+'</button><button data-a="x">'+XI+'</button></div><div class="cmL" id="saCmL"></div><div class="cmB"><input id="saCmI" placeholder="Comment\u2026" autocomplete="off" enterkeyhint="send"></div>';
 document.body.appendChild(bk);document.body.appendChild(sh);
 bk.addEventListener('click',function(e){e.stopPropagation();close();});
 ['touchstart','touchmove','touchend','wheel','pointerdown','mousedown'].forEach(function(ev){sh.addEventListener(ev,function(e){e.stopPropagation();});bk.addEventListener(ev,function(e){e.stopPropagation();});});
