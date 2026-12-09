@@ -4932,7 +4932,7 @@ if(getComputedStyle(dr).position==='static')dr.style.position='relative';
 dr.appendChild(btn);
 function render(){var p=ld();btn.innerHTML=p?avHtml(p,44):'<div style="width:44px;height:44px;border-radius:50%;background:#e5e5ea;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div>';btn.setAttribute('aria-label',p?'My ID':'Create your ID');}
 function place(){var cr=chat.getBoundingClientRect(),d0=dr.getBoundingClientRect();if(!cr.height||!d0.height){btn.style.display='none';return;}btn.style.display='flex';btn.style.bottom=Math.round(d0.bottom-cr.bottom+(cr.height-48)/2)+'px';}
-btn.addEventListener('click',function(e){e.stopPropagation();if(ld())show();else form(false);});
+btn.addEventListener('click',function(e){e.stopPropagation();});
 render();place();setInterval(place,500);
 })();}catch(e){}
 document.getElementById('hamburgerBtn').addEventListener('click',togglePanel);
