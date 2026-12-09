@@ -4886,6 +4886,55 @@ const __ac=new AbortController();pendingReply.__ac=__ac;fetch(SAATHI_API_BASE+'/
 
 document.getElementById('newChatBtn').addEventListener('click',createChat);
 document.getElementById('drawerNewChatBtn').addEventListener('click',createChat);
+try{(function(){
+var PK='saathi_profile',IK='saathi_user_id';
+var chat=document.getElementById('drawerNewChatBtn');if(!chat||!chat.parentNode)return;
+var dr=chat.parentNode;
+function ld(){try{return JSON.parse(localStorage.getItem(PK))||null;}catch(e){return null;}}
+function sv(o){try{localStorage.setItem(PK,JSON.stringify(o));return true;}catch(e){return false;}}
+function ec(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
+function uid(){try{var v=localStorage.getItem(IK);if(!v){v='u'+Math.random().toString(36).slice(2,10);localStorage.setItem(IK,v);}return v;}catch(e){return '';}}
+var COLS=['#7b1fa2','#1565c0','#00897b','#ef6c00','#c62828','#5d4037','#2e7d32','#ad1457'];
+function colr(n){n=String(n||'?').replace('@','').trim();var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%997;return COLS[h%COLS.length];}
+function ini(n){var w=String(n||'').trim().split(/\s+/).filter(Boolean);if(!w.length)return '?';return (w.length>1?w[0].charAt(0)+w[1].charAt(0):w[0].slice(0,2)).toUpperCase();}
+function avHtml(p,s){var n=(p&&p.name)||'?';var img=(p&&p.photo&&/^data:image\//.test(p.photo))?'<img src="'+p.photo+'" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">':'';return '<div style="position:relative;overflow:hidden;width:'+s+'px;height:'+s+'px;border-radius:50%;background:'+colr((p&&(p.uname||p.name))||'?')+';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:'+Math.round(s*0.38)+'px;flex-shrink:0">'+ec(ini(n))+img+'</div>';}
+function pick(cb){var f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var S=160,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d');var m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;x.drawImage(im,sx,sy,m,m,0,0,S,S);cb(c.toDataURL('image/jpeg',0.82));};im.src=rd.result;};rd.readAsDataURL(fl);};f.click();}
+function pg(){var o=document.getElementById('saIdPg');if(o)o.remove();o=document.createElement('div');o.id='saIdPg';o.style.cssText='position:fixed;inset:0;z-index:2147483002;background:var(--page-bg,#fff);color:var(--text,#111);overflow-y:auto;font-family:inherit';document.body.appendChild(o);return o;}
+function bar(o,t){o.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border,#e5e5e5)"><button type="button" class="saIdBk" style="background:none;border:0;color:inherit;padding:6px;display:flex;cursor:pointer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg></button><div style="font-size:19px;font-weight:700">'+t+'</div></div><div class="saIdBd" style="padding:24px 20px;max-width:460px;margin:0 auto"></div>';o.querySelector('.saIdBk').addEventListener('click',function(){o.remove();});return o.querySelector('.saIdBd');}
+function form(edit){
+var p=ld()||{},ph=p.photo||'';
+var o=pg(),bd=bar(o,edit?'Edit ID':'Create your ID');
+var IS='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:var(--panel-bg,#f4f4f6);color:inherit;font-size:16px;margin:6px 0 14px;outline:none;font-family:inherit';
+var LS='font-size:13px;font-weight:600;color:var(--text-muted,#666)';
+bd.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:22px"><div class="saIdPh" style="cursor:pointer"></div><div style="font-size:13px;color:var(--text-muted,#666)">Tap to add a photo (optional)</div></div><div style="'+LS+'">Name</div><input class="saIdN" maxlength="30" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Username</div><input class="saIdU" maxlength="20" autocomplete="off" autocapitalize="none" style="'+IS+'"><div class="saIdE" style="color:#d32f2f;font-size:13px;min-height:18px;margin:0 0 10px"></div><button type="button" class="saIdGo" style="width:100%;padding:14px;border:0;border-radius:12px;background:var(--accent,#5a3df0);color:#fff;font-size:16px;font-weight:700;cursor:pointer">'+(edit?'Save':'Create ID')+'</button>';
+var nm=bd.querySelector('.saIdN'),un=bd.querySelector('.saIdU'),er=bd.querySelector('.saIdE'),pe=bd.querySelector('.saIdPh');
+nm.value=p.name||'';un.value=p.uname||'';
+function dp(){pe.innerHTML=avHtml({name:nm.value||'?',uname:un.value,photo:ph},96);}
+dp();nm.addEventListener('input',dp);
+pe.addEventListener('click',function(){pick(function(d){ph=d;dp();});});
+bd.querySelector('.saIdGo').addEventListener('click',function(){
+var n=nm.value.trim(),u=un.value.trim().replace(/^@/,'').toLowerCase();
+if(!n){er.textContent='Please enter your name.';return;}
+if(!/^[a-z0-9._]{3,20}$/.test(u)){er.textContent='Username: 3 to 20 letters, numbers, . or _';return;}
+var rec={name:n,uname:u,photo:ph,created:p.created||Date.now()};
+if(!sv(rec)){er.textContent='Could not save. Try a smaller photo.';return;}
+render();o.remove();show();});
+}
+function show(){
+var p=ld();if(!p){form(false);return;}
+var o=pg(),bd=bar(o,'My ID');
+bd.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 26px"><div>'+avHtml(p,96)+'</div><div style="font-size:22px;font-weight:700;margin-top:10px">'+ec(p.name)+'</div><div style="color:var(--text-muted,#666);font-size:15px">@'+ec(p.uname)+'</div></div><div style="display:flex;justify-content:space-between;padding:14px 16px;border-radius:12px;background:var(--panel-bg,#f4f4f6);margin-bottom:16px"><span style="color:var(--text-muted,#666)">ID</span><b>'+ec(uid())+'</b></div><button type="button" class="saIdEd" style="width:100%;padding:14px;border:1px solid var(--border,#ccc);border-radius:12px;background:transparent;color:inherit;font-size:16px;font-weight:600;cursor:pointer">Edit</button>';
+bd.querySelector('.saIdEd').addEventListener('click',function(){form(true);});
+}
+var btn=document.createElement('button');btn.type='button';btn.id='saIdBtn';
+btn.style.cssText='position:absolute;right:16px;width:48px;height:48px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:3';
+if(getComputedStyle(dr).position==='static')dr.style.position='relative';
+dr.appendChild(btn);
+function render(){var p=ld();btn.innerHTML=p?avHtml(p,44):'<div style="width:44px;height:44px;border-radius:50%;background:#e5e5ea;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div>';btn.setAttribute('aria-label',p?'My ID':'Create your ID');}
+function place(){var cr=chat.getBoundingClientRect(),d0=dr.getBoundingClientRect();if(!cr.height||!d0.height){btn.style.display='none';return;}btn.style.display='flex';btn.style.bottom=Math.round(d0.bottom-cr.bottom+(cr.height-48)/2)+'px';}
+btn.addEventListener('click',function(e){e.stopPropagation();if(ld())show();else form(false);});
+render();place();setInterval(place,500);
+})();}catch(e){}
 document.getElementById('hamburgerBtn').addEventListener('click',togglePanel);
 (function(){let sx=0,sy=0,dx=0,drag=false,locked=false;
 function st(e){if(!chatPanel.classList.contains('open'))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;drag=true;locked=false;}
