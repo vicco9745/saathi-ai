@@ -5021,6 +5021,8 @@ Array.prototype.forEach.call(o.querySelectorAll('.eT'),function(el){el.addEventL
 }
 draw();
 }
+function saBreakStart(){clearInterval(window.__saBk);var m=0;try{m=+(localStorage.getItem('saathi_break_min')||0);}catch(e){}if(m>0)window.__saBk=setInterval(function(){tst('Time for a short break');},m*60000);}
+try{saBreakStart();}catch(e){}
 function psettings(){
 var BG='var(--page-bg,#f4f4f6)',CARD='var(--panel-bg,#fff)',MU='var(--text-muted,#666)';
 var CR_F=500,CR_V=10000;
@@ -5039,8 +5041,8 @@ b.innerHTML=card('<div style="display:flex;align-items:center;gap:16px;padding:1
 card('<div style="padding:20px 18px"><div style="font-size:20px;font-weight:700">Want more Saathi?</div><div style="font-size:17px;margin:6px 0 16px">Upgrade for more usage and capabilities.</div><button type="button" class="sUp" style="'+btnS()+'">Upgrade</button></div>')+
 card(row(I.user,'Account','acc')+row(I.card,'Billing','bil'))+
 card(row(I.star,'Creator page','cre',cr?ec(cr.name):'Create a page to start earning')+row(I.bar,'Usage','use'))+
-card(row(I.shield,'Privacy policy','pri'));
-var F={acc:acc,bil:bil,cre:cre,use:use,pri:pri};
+card(row(I2.pal,'Appearance','ap')+row(I.star,'Your Saathi','yo')+row(I2.brief,'Capabilities','cap')+row(I2.bell,'Notifications','nt')+row(I.shield,'Privacy','pri')+row(I2.heart,'Wellbeing','wb'))+card(row(I2.plug,'Connectors','con'))+card(row(I2.phone,'App','app')+row(I2.wave,'Voice and dictation','vo'))+card('<div class="sR" data-k="out" style="display:flex;align-items:center;gap:16px;padding:16px 18px;cursor:pointer;color:#b3261c"><span style="display:flex">'+ic(I2.out)+'</span><div style="font-size:18px">Sign out</div></div>');
+var F={acc:acc,bil:bil,cre:cre,use:use,pri:pri,ap:appr,yo:yours,cap:capa,nt:notif,wb:well,con:conn,app:appp,vo:voice,out:sout};
 Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){F[e.getAttribute('data-k')]();});});
 b.querySelector('.sUp').addEventListener('click',plans);
 }
@@ -5089,6 +5091,45 @@ if(upd2('creator',{name:n,cat:b.querySelector('.fC').value,goal:b.querySelector(
 function pri(){var b=sp('Privacy policy',hub);
 var S=[['Draft','This is a draft policy for Saathi and will be reviewed before launch.'],['What stays on your device','Your name, handle, email, photo, banner, saved chats and settings are stored in your browser on this device.'],['What we send out','Messages you send are sent to our server and to third-party AI and search providers so they can write a reply. Please do not share passwords or other sensitive details in chat.'],['Creators and earnings','Earnings are only shown to people who have created a creator page. Viewers and chat users do not see them.'],['Your choices','You can edit your profile any time in Settings. Clearing the site data in your browser removes what is stored on this device.'],['Changes','We will update this page when our practices change.']];
 b.innerHTML=card('<div style="padding:18px">'+S.map(function(x){return '<div style="font-size:17px;font-weight:700;margin-top:10px">'+x[0]+'</div><div style="font-size:15px;line-height:1.6;color:'+MU+';margin-top:4px">'+x[1]+'</div>';}).join('')+'</div>');}
+var I2={pal:'<circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4a4 4 0 0 0 4-4C21 6 17 2 12 2z"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',plug:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M17.5 3v7M14 6.5h7"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="5" x2="13" y2="5"/>',wave:'<line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'};
+function lsOn(k,d){try{var v=localStorage.getItem(k);return v===null?d:v==='1';}catch(e){return d;}}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+function tgr(l,s,k,d){var on=lsOn(k,d);return '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:2px solid '+BG+'"><div style="min-width:0"><div style="font-size:18px">'+l+'</div>'+(s?'<div style="font-size:13px;color:'+MU+';margin-top:2px">'+s+'</div>':'')+'</div><button type="button" class="gT" data-k="'+k+'" data-on="'+(on?1:0)+'" style="flex:0 0 auto;width:52px;height:30px;border-radius:15px;border:0;background:'+(on?'#0f0f0f':'#bdbdc4')+';position:relative;cursor:pointer;padding:0"><span style="position:absolute;top:3px;'+(on?'right:3px':'left:3px')+';width:24px;height:24px;border-radius:50%;background:#fff"></span></button></div>';}
+function wireT(b){Array.prototype.forEach.call(b.querySelectorAll('.gT'),function(e){e.addEventListener('click',function(){var on=e.getAttribute('data-on')!=='1';e.setAttribute('data-on',on?'1':'0');try{localStorage.setItem(e.getAttribute('data-k'),on?'1':'0');}catch(x){}e.style.background=on?'#0f0f0f':'#bdbdc4';var s=e.firstChild;s.style.left=on?'auto':'3px';s.style.right=on?'3px':'auto';});});}
+function note(t){return '<div style="font-size:13px;color:'+MU+';padding:0 6px 10px">'+t+'</div>';}
+function rad(items,cur){return items.map(function(x){var on=x[1]===cur;return '<div class="gO" data-v="'+x[1]+'" style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid '+BG+';cursor:pointer"><div style="font-size:18px">'+x[0]+'</div><div style="width:22px;height:22px;border-radius:50%;border:2px solid '+(on?'#0f0f0f':'#bdbdc4')+';display:flex;align-items:center;justify-content:center">'+(on?'<div style="width:12px;height:12px;border-radius:50%;background:#0f0f0f"></div>':'')+'</div></div>';}).join('');}
+function wireO(b,fn){Array.prototype.forEach.call(b.querySelectorAll('.gO'),function(e){e.addEventListener('click',function(){fn(e.getAttribute('data-v'));});});}
+function cfm(t,m,lab,yes){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:2147483003;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px';d.innerHTML='<div style="width:100%;max-width:380px;background:var(--page-bg,#fff);color:var(--text,#111);border-radius:18px;padding:20px"><div style="font-size:19px;font-weight:700;margin-bottom:8px">'+t+'</div><div style="font-size:15px;line-height:1.5;color:'+MU+';margin-bottom:16px">'+m+'</div><div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="cC" style="padding:10px 16px;border:0;background:none;color:inherit;font-size:15px;font-weight:600;cursor:pointer">Cancel</button><button type="button" class="cY" style="padding:10px 18px;border:0;border-radius:20px;background:#b3261c;color:#fff;font-size:15px;font-weight:700;cursor:pointer">'+lab+'</button></div></div>';document.body.appendChild(d);d.querySelector('.cC').addEventListener('click',function(){d.remove();});d.querySelector('.cY').addEventListener('click',function(){d.remove();yes();});}
+function appr(){
+var b=sp('Appearance',hub),seg=document.getElementById('settingsThemeSeg'),kids=seg?Array.prototype.slice.call(seg.children):[];
+function find(v){return kids.filter(function(k){var t=k.textContent.trim().toLowerCase();return v==='system'?/auto|system|device/.test(t):t.indexOf(v)===0;})[0];}
+function active(){for(var i=0;i<kids.length;i++){if(/(^|\s)(active|selected|on)(\s|$)/.test(kids[i].className||'')){var t=kids[i].textContent.toLowerCase();return /dark/.test(t)?'dark':/light/.test(t)?'light':'system';}}return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';}
+b.innerHTML=card(rad([['Light','light'],['Dark','dark'],['System','system']],active()));
+wireO(b,function(v){var el=find(v);if(el)el.click();else document.documentElement.setAttribute('data-theme',v==='system'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v);setTimeout(appr,60);});
+}
+function sv2(){var s=document.getElementById('settingsSaveBtn');if(s)s.click();}
+function yours(){
+var b=sp('Your Saathi',hub),ms=document.getElementById('settingsModel'),ks=document.getElementById('settingsApiKey');
+var mv='Default';try{if(ms&&ms.selectedIndex>=0)mv=ms.options[ms.selectedIndex].text;}catch(e){}
+var hk=false;try{hk=!!(localStorage.getItem('saathi_api_key')||(ks&&ks.value));}catch(e){}
+b.innerHTML=card(row(I.star,'Model','mod',ec(mv))+row(I.shield,'API key','key',hk?'Saved on this device':'Not set'));
+Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){if(e.getAttribute('data-k')==='mod')models();else keyd();});});
+}
+function models(){
+var ms=document.getElementById('settingsModel'),b=sp('Model',yours);
+if(!ms||!ms.options.length){b.innerHTML=card('<div style="padding:18px;font-size:16px;color:'+MU+'">Models are not available right now.</div>');return;}
+var O=[];for(var i=0;i<ms.options.length;i++)O.push([ms.options[i].text,ms.options[i].value]);
+b.innerHTML=card(rad(O,ms.value));
+wireO(b,function(v){ms.value=v;ms.dispatchEvent(new Event('change',{bubbles:true}));sv2();models();});
+}
+function keyd(){var ks=document.getElementById('settingsApiKey');dlg('API key','',200,function(v){v=v.trim();if(ks){ks.value=v;ks.dispatchEvent(new Event('input',{bubbles:true}));}if(v)sv2();else{var c=document.getElementById('settingsClearKeyBtn');if(c)c.click();}return '';},yours);}
+function capa(){var b=sp('Capabilities',hub);b.innerHTML=card(tgr('Memory','Remember useful details across chats','saathi_memory_on',true)+tgr('Web search','Look up fresh information online','saathi_web_search',true)+tgr('Thinking','Take more time on harder questions','saathi_think',false))+note('Changes apply the next time you open Saathi.');wireT(b);}
+function notif(){var b=sp('Notifications',hub);b.innerHTML=card(tgr('Replies to my comments','','saathi_notif_replies',true)+tgr('New followers','','saathi_notif_followers',true)+tgr('Product updates','','saathi_notif_updates',false))+note('Your choices are saved. Alerts will start when notifications launch.');wireT(b);}
+function well(){var b=sp('Wellbeing',hub);b.innerHTML=card('<div style="padding:16px 18px 4px;font-size:18px;font-weight:600">Break reminders</div><div style="padding:0 18px 10px;font-size:13px;color:'+MU+';border-bottom:2px solid '+BG+'">A gentle nudge to take a short break while you use Saathi.</div>'+rad([['Off','0'],['Every 30 minutes','30'],['Every hour','60'],['Every 90 minutes','90']],lsGet('saathi_break_min','0')));wireO(b,function(v){try{localStorage.setItem('saathi_break_min',v);}catch(e){}saBreakStart();well();});}
+function conn(){var b=sp('Connectors',hub);b.innerHTML=card('<div style="padding:20px 18px"><div style="font-size:18px;font-weight:600">No connectors yet</div><div style="font-size:15px;line-height:1.5;color:'+MU+';margin-top:6px">Connectors will let Saathi work with your other apps. They are coming soon.</div></div>');}
+function appp(){var b=sp('App',hub);b.innerHTML=card('<div style="display:flex;justify-content:space-between;padding:16px 18px;border-bottom:2px solid '+BG+'"><div style="font-size:17px">Version</div><div style="font-size:17px;font-weight:600">Web</div></div><div class="aRl" style="padding:16px 18px;cursor:pointer;font-size:17px">Reload latest version</div>')+note('Use this if the app looks old after an update.');b.querySelector('.aRl').addEventListener('click',function(){location.href=location.pathname+'?v='+Date.now();});}
+function voice(){var b=sp('Voice and dictation',hub);b.innerHTML=card('<div style="padding:16px 18px 10px;font-size:18px;font-weight:600;border-bottom:2px solid '+BG+'">Voice language</div>'+rad([['Hindi','hi-IN'],['English (India)','en-IN'],['English (US)','en-US']],lsGet('saathi_voice_lang','')))+note('Applies the next time you open Saathi.');wireO(b,function(v){try{localStorage.setItem('saathi_voice_lang',v);}catch(e){}voice();});}
+function sout(){cfm('Sign out','Remove your name, photo and ID details from this device? Your chats stay.','Sign out',function(){try{localStorage.removeItem('saathi_profile');localStorage.removeItem('saathi_following');}catch(e){}render();var pg=document.getElementById('saIdPg');if(pg)pg.remove();tst('Signed out');});}
 hub();
 }
 btn.addEventListener('click',function(e){e.stopPropagation();pshow();});
