@@ -4969,7 +4969,7 @@ o.innerHTML='<div style="max-width:520px;margin:0 auto;padding:0 12px 30px">'+
 '<div style="display:flex;gap:8px;margin-top:16px">'+ST.map(function(s){return '<div style="'+CD+'">'+s[2]+'<div style="line-height:1.2"><div style="font-size:17px;font-weight:700">'+fmtN(s[1])+'</div><div style="font-size:11px;color:var(--text-muted,#555)">'+s[0]+'</div></div></div>';}).join('')+'</div>'+
 '<div style="display:flex;margin-top:16px;border:1.5px solid var(--border,#e2e2e8);border-radius:18px;padding:3px;background:var(--panel-bg,#f4f4f6)">'+TB.map(function(t){var on=t[0]===tab;return '<button type="button" class="pTb" data-t="'+t[0]+'" style="flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 1px;white-space:nowrap;border:0;border-radius:15px;background:'+(on?'#fff':'transparent')+';color:'+(on?'var(--text,#111)':'var(--text-muted,#555)')+';font-size:11.5px;font-weight:600;cursor:pointer;'+(on?'box-shadow:inset 0 -2px 0 #a855f7':'')+'">'+t[2]+t[1]+'</button>';}).join('')+'</div>'+
 '<div style="text-align:center;padding:44px 10px;color:var(--text-muted,#555);font-size:14px">'+TL[tab]+'</div></div>';
-o.querySelector('.pBk').addEventListener('click',function(){o.remove();});o.querySelector('.pSt').addEventListener('click',function(){pedit();});o.querySelector('.pEd').addEventListener('click',function(){pedit();});
+o.querySelector('.pBk').addEventListener('click',function(){o.remove();});o.querySelector('.pSt').addEventListener('click',function(){psettings();});o.querySelector('.pEd').addEventListener('click',function(){pedit();});
 
 
 Array.prototype.forEach.call(o.querySelectorAll('.pTb'),function(b){b.addEventListener('click',function(){pshow(b.getAttribute('data-t'));});});
@@ -5020,6 +5020,76 @@ else if(k==='url'){try{navigator.clipboard.writeText(url);}catch(e){}tst('Link c
 Array.prototype.forEach.call(o.querySelectorAll('.eT'),function(el){el.addEventListener('click',function(){var k=el.getAttribute('data-k'),q=P(),on=q[k]!==false;upd(k,!on);draw();});});
 }
 draw();
+}
+function psettings(){
+var BG='var(--page-bg,#f4f4f6)',CARD='var(--panel-bg,#fff)',MU='var(--text-muted,#666)';
+var CR_F=500,CR_V=10000;
+function ic(d){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';}
+var I={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',card:'<rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/>',star:'<path d="M12 2l3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"/>',bar:'<line x1="6" y1="20" x2="6" y2="11"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
+function upd2(k,v){var r=ld()||{};r[k]=v;r.created=r.created||Date.now();if(!sv(r)){tst('Could not save.');return false;}render();return true;}
+function sp(title,back){var o=ppage();o.innerHTML='<div style="max-width:560px;margin:0 auto;padding:0 16px 30px"><div style="display:flex;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 12px"><button type="button" class="sBk" style="background:none;border:0;padding:6px;display:flex;color:inherit;cursor:pointer">'+ARW+'</button></div><div style="font-size:32px;font-weight:700;margin:4px 0 16px">'+title+'</div><div class="sBd"></div></div>';o.querySelector('.sBk').addEventListener('click',back);return o.querySelector('.sBd');}
+function card(x){return '<div style="background:'+CARD+';border-radius:20px;margin-bottom:16px;overflow:hidden">'+x+'</div>';}
+function row(i,l,k,sub){return '<div class="sR" data-k="'+k+'" style="display:flex;align-items:center;gap:16px;padding:16px 18px;border-bottom:2px solid '+BG+';cursor:pointer"><span style="display:flex">'+ic(i)+'</span><div style="flex:1;min-width:0"><div style="font-size:18px">'+l+'</div>'+(sub?'<div style="font-size:13px;color:'+MU+';margin-top:2px">'+sub+'</div>':'')+'</div></div>';}
+function dlg(t,v,mx,cb,after){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:2147483003;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px';d.innerHTML='<div style="width:100%;max-width:380px;background:var(--page-bg,#fff);color:var(--text,#111);border-radius:18px;padding:20px"><div style="font-size:19px;font-weight:700;margin-bottom:12px">'+t+'</div><input class="dI" maxlength="'+mx+'" autocomplete="off" autocapitalize="none" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--border,#ccc);background:var(--panel-bg,#f4f4f6);color:inherit;font-size:16px;outline:none;font-family:inherit"><div class="dE" style="color:#d32f2f;font-size:13px;min-height:18px;margin:6px 0 4px"></div><div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="dC" style="padding:10px 16px;border:0;background:none;color:inherit;font-size:15px;font-weight:600;cursor:pointer">Cancel</button><button type="button" class="dS" style="padding:10px 18px;border:0;border-radius:20px;background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;font-size:15px;font-weight:700;cursor:pointer">Save</button></div></div>';document.body.appendChild(d);var i=d.querySelector('.dI');i.value=v;setTimeout(function(){i.focus();},50);d.querySelector('.dC').addEventListener('click',function(){d.remove();});d.querySelector('.dS').addEventListener('click',function(){var er=cb(i.value);if(er){d.querySelector('.dE').textContent=er;return;}d.remove();after();});}
+function btnS(){return 'padding:13px 22px;border:0;border-radius:24px;background:#0f0f0f;color:#fff;font-size:17px;font-weight:600;cursor:pointer';}
+function hub(){
+var p=ld()||{},nm=p.name||'Saathi User',em=p.email||'Add your email',cr=p.creator;
+var b=sp('Settings',function(){pshow();});
+b.innerHTML=card('<div style="display:flex;align-items:center;gap:16px;padding:18px"><div>'+avHtml({name:nm,uname:p.uname||'',photo:p.photo},56)+'</div><div style="min-width:0"><div style="font-size:20px;font-weight:600">'+ec(nm)+'</div><div style="font-size:14px;color:'+MU+';margin-top:2px">'+ec(em)+' \u00B7 Free</div></div></div>')+
+card('<div style="padding:20px 18px"><div style="font-size:20px;font-weight:700">Want more Saathi?</div><div style="font-size:17px;margin:6px 0 16px">Upgrade for more usage and capabilities.</div><button type="button" class="sUp" style="'+btnS()+'">Upgrade</button></div>')+
+card(row(I.user,'Account','acc')+row(I.card,'Billing','bil'))+
+card(row(I.star,'Creator page','cre',cr?ec(cr.name):'Create a page to start earning')+row(I.bar,'Usage','use'))+
+card(row(I.shield,'Privacy policy','pri'));
+var F={acc:acc,bil:bil,cre:cre,use:use,pri:pri};
+Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){F[e.getAttribute('data-k')]();});});
+b.querySelector('.sUp').addEventListener('click',plans);
+}
+function acc(){
+var p=ld()||{};var b=sp('Account',hub);
+var it=[['Name',p.name||'Saathi User','name'],['Handle','@'+(p.uname||uid()),'uname'],['Email',p.email||'Add your email','email'],['Saathi ID',uid(),'id'],['Plan','Free','plan']];
+b.innerHTML=card(it.map(function(x){return '<div class="aR" data-k="'+x[2]+'" style="padding:16px 18px;border-bottom:2px solid '+BG+';cursor:pointer"><div style="font-size:14px;color:'+MU+'">'+x[0]+'</div><div style="font-size:18px;margin-top:2px;overflow:hidden;text-overflow:ellipsis">'+ec(x[1])+'</div></div>';}).join(''));
+Array.prototype.forEach.call(b.querySelectorAll('.aR'),function(e){e.addEventListener('click',function(){
+var k=e.getAttribute('data-k'),q=ld()||{};
+if(k==='name')dlg('Name',q.name||'',30,function(v){v=v.trim();if(!v)return 'Please enter your name.';upd2('name',v);return '';},acc);
+else if(k==='uname')dlg('Handle',q.uname||'',20,function(v){v=v.trim().replace(/^@/,'').toLowerCase();if(!/^[a-z0-9._]{3,20}$/.test(v))return 'Handle: 3 to 20 letters, numbers, . or _';upd2('uname',v);return '';},acc);
+else if(k==='email')dlg('Email',q.email||'',60,function(v){v=v.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return 'Please enter a valid email.';upd2('email',v);return '';},acc);
+else if(k==='id'){try{navigator.clipboard.writeText(uid());}catch(x){}tst('ID copied');}
+});});
+}
+function bil(){var b=sp('Billing',hub);b.innerHTML=card('<div style="padding:18px"><div style="font-size:15px;color:'+MU+'">Current plan</div><div style="font-size:22px;font-weight:700;margin:4px 0 12px">Free</div><div style="font-size:16px;line-height:1.5;color:'+MU+'">Paid plans are coming soon. Your payment methods and invoices will appear here once they are available.</div></div>');}
+function plans(){var b=sp('Plans',hub);
+var PL=[['Free','Current plan',['Chat with Saathi','Basic image and video tools','Standard speed'],1],['Plus','Coming soon',['Higher chat and image limits','Faster replies','HD video'],0],['Pro','Coming soon',['Highest limits','Early access to new features','Priority support'],0]];
+b.innerHTML=PL.map(function(x){return card('<div style="padding:18px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:22px;font-weight:700">'+x[0]+'</div><div style="font-size:13px;font-weight:600;padding:5px 12px;border-radius:14px;background:'+(x[3]?'#0f0f0f':BG)+';color:'+(x[3]?'#fff':MU)+'">'+x[1]+'</div></div><ul style="margin:12px 0 0;padding-left:20px;font-size:16px;line-height:1.7">'+x[2].map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul></div>');}).join('');}
+function use(){
+var p=ld()||{},n=(document.getElementById('chatCountLabel')||{}).textContent||'0',d=new Date(p.created||Date.now());
+var b=sp('Usage',hub);
+var it=[['Chats saved',n],['Member since',JM[d.getMonth()]+' '+d.getFullYear()]];
+if(p.creator)it.push(['Videos published','0']);
+b.innerHTML=card(it.map(function(x){return '<div style="display:flex;justify-content:space-between;padding:16px 18px;border-bottom:2px solid '+BG+'"><div style="font-size:17px">'+x[0]+'</div><div style="font-size:17px;font-weight:600">'+ec(x[1])+'</div></div>';}).join(''));}
+function cre(){
+var p=ld()||{},c=p.creator,b=sp('Creator page',hub);
+if(!c){
+b.innerHTML=card('<div style="padding:20px 18px"><div style="font-size:20px;font-weight:700">Earn on Saathi</div><div style="font-size:16px;line-height:1.55;margin:8px 0 16px">Only creators who set up a page can earn. If you only chat or watch videos, you will not see any earnings. Create your page, publish videos, and once you meet the requirements, earnings turn on.</div><button type="button" class="cNew" style="'+btnS()+'">Create creator page</button></div>');
+b.querySelector('.cNew').addEventListener('click',cform);return;}
+var fo=0,vw=0;
+function bar(l,a,m){var w=Math.min(100,Math.round(a*100/m));return '<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:15px"><span>'+l+'</span><span style="color:'+MU+'">'+fmtN(a)+' / '+fmtN(m)+'</span></div><div style="height:8px;border-radius:4px;background:'+BG+';margin-top:6px"><div style="height:8px;border-radius:4px;width:'+w+'%;background:linear-gradient(90deg,#7c3aed,#d946ef)"></div></div></div>';}
+function st(l,v){return '<div style="flex:1;padding:14px 6px;text-align:center"><div style="font-size:19px;font-weight:700">'+v+'</div><div style="font-size:12px;color:'+MU+'">'+l+'</div></div>';}
+b.innerHTML=card('<div style="padding:18px"><div style="font-size:22px;font-weight:700">'+ec(c.name)+'</div><div style="font-size:14px;color:'+MU+';margin-top:2px">'+ec(c.cat)+'</div>'+(c.goal?'<div style="font-size:15px;margin-top:10px">'+ec(c.goal)+'</div>':'')+'</div>')+
+card('<div style="display:flex">'+st('Earnings','\u20B90.00')+st('Views',fmtN(vw))+st('Followers',fmtN(fo))+'</div>')+
+card('<div style="padding:18px"><div style="font-size:18px;font-weight:700">Earnings requirements</div><div style="font-size:14px;color:'+MU+';margin-top:4px">Earnings turn on when you reach both targets.</div>'+bar('Followers',fo,CR_F)+bar('Views',vw,CR_V)+'<div style="margin-top:16px;font-size:14px;color:'+MU+'">Status: not eligible yet</div></div>');
+}
+function cform(){
+var b=sp('Creator page',cre),IS='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:'+CARD+';color:inherit;font-size:16px;margin:6px 0 14px;outline:none;font-family:inherit',LS='font-size:13px;font-weight:600;color:'+MU;
+b.innerHTML='<div style="'+LS+'">Page name</div><input class="fN" maxlength="30" autocomplete="off" style="'+IS+'"><div style="'+LS+'">What videos will you post?</div><select class="fC" style="'+IS+'"><option>Entertainment</option><option>Education</option><option>Devotional</option><option>News</option><option>Tech</option><option>Other</option></select><div style="'+LS+'">What do you want to achieve?</div><input class="fG" maxlength="80" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Business plan</div><textarea class="fP" rows="3" maxlength="300" style="'+IS+';resize:none"></textarea><div class="fE" style="color:#d32f2f;font-size:13px;min-height:18px;margin:0 0 10px"></div><button type="button" class="fGo" style="width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;font-size:16px;font-weight:700;cursor:pointer">Create page</button>';
+b.querySelector('.fGo').addEventListener('click',function(){
+var n=b.querySelector('.fN').value.trim();
+if(!n){b.querySelector('.fE').textContent='Please enter a page name.';return;}
+if(upd2('creator',{name:n,cat:b.querySelector('.fC').value,goal:b.querySelector('.fG').value.trim(),plan:b.querySelector('.fP').value.trim(),since:Date.now()}))cre();});
+}
+function pri(){var b=sp('Privacy policy',hub);
+var S=[['Draft','This is a draft policy for Saathi and will be reviewed before launch.'],['What stays on your device','Your name, handle, email, photo, banner, saved chats and settings are stored in your browser on this device.'],['What we send out','Messages you send are sent to our server and to third-party AI and search providers so they can write a reply. Please do not share passwords or other sensitive details in chat.'],['Creators and earnings','Earnings are only shown to people who have created a creator page. Viewers and chat users do not see them.'],['Your choices','You can edit your profile any time in Settings. Clearing the site data in your browser removes what is stored on this device.'],['Changes','We will update this page when our practices change.']];
+b.innerHTML=card('<div style="padding:18px">'+S.map(function(x){return '<div style="font-size:17px;font-weight:700;margin-top:10px">'+x[0]+'</div><div style="font-size:15px;line-height:1.6;color:'+MU+';margin-top:4px">'+x[1]+'</div>';}).join('')+'</div>');}
+hub();
 }
 btn.addEventListener('click',function(e){e.stopPropagation();pshow();});
 render();place();setInterval(place,500);
