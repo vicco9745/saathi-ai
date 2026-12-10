@@ -5042,7 +5042,7 @@ card('<div style="padding:20px 18px"><div style="font-size:20px;font-weight:700"
 card(row(I.user,'Account','acc')+row(I.card,'Billing','bil'))+
 card(row(I.star,'Creator page','cre',cr?ec(cr.name):'Create a page to start earning')+row(I.bar,'Usage','use'))+
 card(row(I2.pal,'Appearance','ap')+row(I.star,'Your Saathi','yo')+row(I2.brief,'Capabilities','cap')+row(I2.bell,'Notifications','nt')+row(I.shield,'Privacy','pri')+row(I2.heart,'Wellbeing','wb'))+card(row(I2.plug,'Connectors','con'))+card(row(I2.phone,'App','app')+row(I2.wave,'Voice and dictation','vo'))+card('<div class="sR" data-k="out" style="display:flex;align-items:center;gap:16px;padding:16px 18px;cursor:pointer;color:#b3261c"><span style="display:flex">'+ic(I2.out)+'</span><div style="font-size:18px">Sign out</div></div>');
-var F={acc:acc,bil:bil,cre:cre,use:use,pri:pri,ap:appr,yo:yours,cap:capa,nt:notif,wb:well,con:conn,app:appp,vo:voice,out:sout};
+var F={acc:acc,bil:bil,cre:cre,use:use,pri:privh,ap:appr,yo:yours,cap:capa,nt:notif,wb:well,con:conn,app:appp,vo:voice,out:sout};
 Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){F[e.getAttribute('data-k')]();});});
 b.querySelector('.sUp').addEventListener('click',plans);
 }
@@ -5142,6 +5142,28 @@ function well(){var b=sp('Wellbeing',hub);b.innerHTML=card('<div style="padding:
 function conn(){var b=sp('Connectors',hub);b.innerHTML=card('<div style="padding:20px 18px"><div style="font-size:18px;font-weight:600">No connectors yet</div><div style="font-size:15px;line-height:1.5;color:'+MU+';margin-top:6px">Connectors will let Saathi work with your other apps. They are coming soon.</div></div>');}
 function appp(){var b=sp('App',hub);b.innerHTML=card('<div style="display:flex;justify-content:space-between;padding:16px 18px;border-bottom:2px solid '+BG+'"><div style="font-size:17px">Version</div><div style="font-size:17px;font-weight:600">Web</div></div><div class="aRl" style="padding:16px 18px;cursor:pointer;font-size:17px">Reload latest version</div>')+note('Use this if the app looks old after an update.');b.querySelector('.aRl').addEventListener('click',function(){location.href=location.pathname+'?v='+Date.now();});}
 function voice(){var b=sp('Voice and dictation',hub);b.innerHTML=card('<div style="padding:16px 18px 10px;font-size:18px;font-weight:600;border-bottom:2px solid '+BG+'">Voice language</div>'+rad([['Hindi','hi-IN'],['English (India)','en-IN'],['English (US)','en-US']],lsGet('saathi_voice_lang','')))+note('Applies the next time you open Saathi.');wireO(b,function(v){try{localStorage.setItem('saathi_voice_lang',v);}catch(e){}voice();});}
+function gl(k){try{var a=JSON.parse(localStorage.getItem(k));return Array.isArray(a)?a:[];}catch(e){return [];}}
+function gs(k,a){try{localStorage.setItem(k,JSON.stringify(a));}catch(e){}}
+var I3={block:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',dl:'<path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 21h16"/>',doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/>',word:'<path d="M4 7V4h16v3"/><path d="M12 4v16"/><path d="M9 20h6"/>',bin:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>'};
+function privh(){
+var b=sp('Privacy',hub),cm={all:'Everyone',followers:'People I follow',none:'No one'};
+b.innerHTML=card(tgr('Private account','Only people you approve can follow you','saathi_priv_private',false))+note('Saved on this device. It starts working once your account is online.')+
+card(row(I.user,'Who can comment','pc',cm[lsGet('saathi_priv_comments','all')]||'Everyone')+row(I3.word,'Hidden words','hw',gl('saathi_hidden_words').length+' words')+row(I3.block,'Blocked accounts','bl',gl('saathi_blocked').length+' accounts'))+
+card(row(I3.dl,'Download your data','dl')+row(I3.doc,'Privacy policy','pp'))+
+card('<div class="sR" data-k="del" style="display:flex;align-items:center;gap:16px;padding:16px 18px;cursor:pointer;color:#b3261c"><span style="display:flex">'+ic(I3.bin)+'</span><div style="font-size:18px">Delete my data</div></div>');
+wireT(b);
+var M={pc:comm,hw:function(){lp('Hidden words','saathi_hidden_words','Add a word',function(v){return v.trim().toLowerCase();},'Comments with these words are hidden for you.');},bl:function(){lp('Blocked accounts','saathi_blocked','Block a handle',function(v){v=v.trim().replace(/^@/,'').toLowerCase();return /^[a-z0-9._]{3,20}$/.test(v)?v:'';},'Comments from these accounts are hidden for you.');},dl:dld,pp:pri,del:dela};
+Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){M[e.getAttribute('data-k')]();});});
+}
+function comm(){var b=sp('Who can comment',privh);b.innerHTML=card(rad([['Everyone','all'],['People I follow','followers'],['No one','none']],lsGet('saathi_priv_comments','all')))+note('Applies to your videos once your account is online.');wireO(b,function(v){try{localStorage.setItem('saathi_priv_comments',v);}catch(e){}comm();});}
+function lp(title,key,addLabel,norm,hint){
+var b=sp(title,privh);
+function draw(){var a=gl(key);b.innerHTML=card('<div class="lAdd" style="padding:16px 18px;cursor:pointer;font-size:17px;font-weight:600;border-bottom:2px solid '+BG+'">+ '+addLabel+'</div>'+(a.length?a.map(function(w,i){return '<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:2px solid '+BG+'"><div style="font-size:17px">'+ec(w)+'</div><button type="button" class="lRm" data-i="'+i+'" style="background:none;border:0;color:#b3261c;font-size:15px;font-weight:600;cursor:pointer">Remove</button></div>';}).join(''):'<div style="padding:16px 18px;font-size:15px;color:'+MU+'">Nothing here yet.</div>')+'')+note(hint);
+b.querySelector('.lAdd').addEventListener('click',function(){dlg(addLabel,'',30,function(v){v=norm(v);if(!v)return 'Please enter a valid value.';var a=gl(key);if(a.indexOf(v)>-1)return 'Already added.';a.push(v);gs(key,a);return '';},draw);});
+Array.prototype.forEach.call(b.querySelectorAll('.lRm'),function(e){e.addEventListener('click',function(){var a=gl(key);a.splice(+e.getAttribute('data-i'),1);gs(key,a);draw();});});}
+draw();}
+function dld(){var o={};['saathi_profile','saathi_following','saathi_cmts_v1','saathi_hidden_words','saathi_blocked'].forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null)o[k]=JSON.parse(v);}catch(e){}});try{var bl=new Blob([JSON.stringify(o,null,2)],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='saathi-my-data.json';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},500);tst('Download started');}catch(e){tst('Could not download');}}
+function dela(){cfm('Delete my data','This removes your profile, followed channels, comments you wrote and these settings from this device. Your chats are not deleted.','Delete',function(){['saathi_profile','saathi_following','saathi_cmts_v1','saathi_hidden_words','saathi_blocked','saathi_priv_private','saathi_priv_comments','saathi_notif_replies','saathi_notif_followers','saathi_notif_updates','saathi_break_min'].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});render();var pg=document.getElementById('saIdPg');if(pg)pg.remove();tst('Your data was deleted');});}
 function sout(){cfm('Sign out','Remove your name, photo and ID details from this device? Your chats stay.','Sign out',function(){try{localStorage.removeItem('saathi_profile');localStorage.removeItem('saathi_following');}catch(e){}render();var pg=document.getElementById('saIdPg');if(pg)pg.remove();tst('Signed out');});}
 hub();
 }
@@ -5844,13 +5866,15 @@ return '<div class="cmA" style="background:'+cols[hh%cols.length]+';position:rel
 function prof(){try{return JSON.parse(localStorage.getItem('saathi_profile'))||{};}catch(e){return{};}}
 function mig(d,k){var a=d[k],ai=-1,ii=-1;a.forEach(function(c,i){if(c.u==='@AakashKarpe-ak47')ai=i;if(c.u==='@ImranKhan-op7rv')ii=i;});if(ii>-1&&ai>-1&&!a[ii].re){var m=a.splice(ii,1)[0];m.re=1;if(ai>ii)ai--;a.splice(ai+1,0,m);sv(d);}}
 function row(c,i,rp,hr){var n=c.l+(c.lk?1:0),t=kf(n)==='0'?'':kf(n);return '<div class="cmI'+(rp?' cmRp':'')+(hr?' hasR':'')+'">'+window.saAvatarHtml(c.u,c.ph)+'<div class="cmY"><div class="cmM">'+ec(c.u)+' \u2022 '+ec(c.t)+'</div><div class="cmX">'+ec(c.x)+'</div><div class="cmK"><button class="cmb'+(c.lk?' on':'')+'" data-a="l" data-i="'+i+'">'+LT(c.lk)+'<span>'+t+'</span></button><button class="cmb'+(c.dk?' on':'')+'" data-a="d" data-i="'+i+'">'+RG(c.dk)+'</button><button class="cmb">'+RP+'</button></div></div><button class="cmD" data-a="m" data-i="'+i+'">'+DT+'</button></div>';}
+function gl2(k){try{var a=JSON.parse(localStorage.getItem(k));return Array.isArray(a)?a:[];}catch(e){return [];}}
+function hide(c){var w=gl2('saathi_hidden_words'),b=gl2('saathi_blocked'),t=String(c.x||'').toLowerCase(),u=String(c.u||'').replace('@','').toLowerCase();return b.indexOf(u)>-1||w.some(function(x){return t.indexOf(x)>-1;});}
 function render(){
 var d=lst(cur.title);mig(d,cur.title);var a=d[cur.title];
 document.getElementById('saCmN').textContent=kf(window.saCmCount(cur));
 var out='';
 for(var i=0;i<a.length;i++){
-if(a[i].re)continue;
-var reps=[];for(var j=i+1;j<a.length&&a[j].re;j++)reps.push(j);
+if(a[i].re||hide(a[i]))continue;
+var reps=[];for(var j=i+1;j<a.length&&a[j].re;j++){if(!hide(a[j]))reps.push(j);}
 var more=true;
 out+='<div class="cmG">'+row(a[i],i,0,true)+reps.map(function(k,n){return '<div class="cmR'+((n<reps.length-1||more)?' cont':'')+'">'+row(a[k],k,1,0)+'</div>';}).join('')+(more?'<div class="cmR"><div class="cmMo">more replies '+CH+'</div></div>':'')+'</div>';
 }
@@ -6283,13 +6307,15 @@ return '<div class="cmA" style="background:'+cols[hh%cols.length]+';position:rel
 function prof(){try{return JSON.parse(localStorage.getItem('saathi_profile'))||{};}catch(e){return{};}}
 function mig(d,k){var a=d[k],ai=-1,ii=-1;a.forEach(function(c,i){if(c.u==='@AakashKarpe-ak47')ai=i;if(c.u==='@ImranKhan-op7rv')ii=i;});if(ii>-1&&ai>-1&&!a[ii].re){var m=a.splice(ii,1)[0];m.re=1;if(ai>ii)ai--;a.splice(ai+1,0,m);sv(d);}}
 function row(c,i,rp,hr){var n=c.l+(c.lk?1:0),t=kf(n)==='0'?'':kf(n);return '<div class="cmI'+(rp?' cmRp':'')+(hr?' hasR':'')+'">'+window.saAvatarHtml(c.u,c.ph)+'<div class="cmY"><div class="cmM">'+ec(c.u)+' \u2022 '+ec(c.t)+'</div><div class="cmX">'+ec(c.x)+'</div><div class="cmK"><button class="cmb'+(c.lk?' on':'')+'" data-a="l" data-i="'+i+'">'+LT(c.lk)+'<span>'+t+'</span></button><button class="cmb'+(c.dk?' on':'')+'" data-a="d" data-i="'+i+'">'+RG(c.dk)+'</button><button class="cmb">'+RP+'</button></div></div><button class="cmD" data-a="m" data-i="'+i+'">'+DT+'</button></div>';}
+function gl2(k){try{var a=JSON.parse(localStorage.getItem(k));return Array.isArray(a)?a:[];}catch(e){return [];}}
+function hide(c){var w=gl2('saathi_hidden_words'),b=gl2('saathi_blocked'),t=String(c.x||'').toLowerCase(),u=String(c.u||'').replace('@','').toLowerCase();return b.indexOf(u)>-1||w.some(function(x){return t.indexOf(x)>-1;});}
 function render(){
 var d=lst(cur.title);mig(d,cur.title);var a=d[cur.title];
 document.getElementById('saCmN').textContent=kf(window.saCmCount(cur));
 var out='';
 for(var i=0;i<a.length;i++){
-if(a[i].re)continue;
-var reps=[];for(var j=i+1;j<a.length&&a[j].re;j++)reps.push(j);
+if(a[i].re||hide(a[i]))continue;
+var reps=[];for(var j=i+1;j<a.length&&a[j].re;j++){if(!hide(a[j]))reps.push(j);}
 var more=true;
 out+='<div class="cmG">'+row(a[i],i,0,true)+reps.map(function(k,n){return '<div class="cmR'+((n<reps.length-1||more)?' cont':'')+'">'+row(a[k],k,1,0)+'</div>';}).join('')+(more?'<div class="cmR"><div class="cmMo">more replies '+CH+'</div></div>':'')+'</div>';
 }
