@@ -5082,7 +5082,7 @@ card('<div style="display:flex">'+st('Earnings','\u20B90.00')+st('Views',fmtN(vw
 card('<div style="padding:18px"><div style="font-size:18px;font-weight:700">Earnings requirements</div><div style="font-size:14px;color:'+MU+';margin-top:4px">Earnings turn on when you reach both targets.</div>'+bar('Followers',fo,CR_F)+bar('Views',vw,CR_V)+'<div style="margin-top:16px;font-size:14px;color:'+MU+'">Status: waiting for ID verification and review</div></div>');
 }
 function cform(S){
-S=S||{cats:[]};
+S=(S&&Array.isArray(S.cats))?S:{cats:[]};
 var CATS=['Comedy','Music','Education','Devotional','News','Tech','Gaming','Food','Travel','Fashion','Fitness','Vlogs','Kids','Other'];
 var IDS=['Aadhaar','PAN','Driving licence','Voter ID','Passport'];
 var IS='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:'+CARD+';color:inherit;font-size:16px;margin:6px 0 14px;outline:none;font-family:inherit',LS='font-size:13px;font-weight:600;color:'+MU;
