@@ -5076,17 +5076,46 @@ b.querySelector('.cNew').addEventListener('click',cform);return;}
 var fo=0,vw=0;
 function bar(l,a,m){var w=Math.min(100,Math.round(a*100/m));return '<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:15px"><span>'+l+'</span><span style="color:'+MU+'">'+fmtN(a)+' / '+fmtN(m)+'</span></div><div style="height:8px;border-radius:4px;background:'+BG+';margin-top:6px"><div style="height:8px;border-radius:4px;width:'+w+'%;background:linear-gradient(90deg,#7c3aed,#d946ef)"></div></div></div>';}
 function st(l,v){return '<div style="flex:1;padding:14px 6px;text-align:center"><div style="font-size:19px;font-weight:700">'+v+'</div><div style="font-size:12px;color:'+MU+'">'+l+'</div></div>';}
-b.innerHTML=card('<div style="padding:18px"><div style="font-size:22px;font-weight:700">'+ec(c.name)+'</div><div style="font-size:14px;color:'+MU+';margin-top:2px">'+ec(c.cat)+'</div>'+(c.goal?'<div style="font-size:15px;margin-top:10px">'+ec(c.goal)+'</div>':'')+'</div>')+
+b.innerHTML=card('<div style="padding:18px"><div style="font-size:22px;font-weight:700">'+ec(c.name)+'</div><div style="font-size:14px;color:'+MU+';margin-top:2px">'+ec((c.cats&&c.cats.length)?c.cats.join(', '):c.cat)+'</div>'+(c.goal?'<div style="font-size:15px;margin-top:10px">'+ec(c.goal)+'</div>':'')+'</div>')+
+card('<div style="padding:18px"><div style="font-size:18px;font-weight:700;margin-bottom:6px">Setup checklist</div>'+[['Page created','Done',true],['ID proof','Opens after launch',false],['Saathi review','Waiting',false],['Earnings requirements','Not met yet',false]].map(function(x){return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;font-size:16px"><span style="flex:0 0 20px;height:20px;border-radius:50%;background:'+(x[2]?'#0f9d58':BG)+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px">'+(x[2]?'\u2713':'')+'</span><span style="flex:1">'+x[0]+'</span><span style="font-size:13px;color:'+MU+'">'+x[1]+'</span></div>';}).join('')+'</div>')+
 card('<div style="display:flex">'+st('Earnings','\u20B90.00')+st('Views',fmtN(vw))+st('Followers',fmtN(fo))+'</div>')+
-card('<div style="padding:18px"><div style="font-size:18px;font-weight:700">Earnings requirements</div><div style="font-size:14px;color:'+MU+';margin-top:4px">Earnings turn on when you reach both targets.</div>'+bar('Followers',fo,CR_F)+bar('Views',vw,CR_V)+'<div style="margin-top:16px;font-size:14px;color:'+MU+'">Status: not eligible yet</div></div>');
+card('<div style="padding:18px"><div style="font-size:18px;font-weight:700">Earnings requirements</div><div style="font-size:14px;color:'+MU+';margin-top:4px">Earnings turn on when you reach both targets.</div>'+bar('Followers',fo,CR_F)+bar('Views',vw,CR_V)+'<div style="margin-top:16px;font-size:14px;color:'+MU+'">Status: waiting for ID verification and review</div></div>');
 }
-function cform(){
-var b=sp('Creator page',cre),IS='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:'+CARD+';color:inherit;font-size:16px;margin:6px 0 14px;outline:none;font-family:inherit',LS='font-size:13px;font-weight:600;color:'+MU;
-b.innerHTML='<div style="'+LS+'">Page name</div><input class="fN" maxlength="30" autocomplete="off" style="'+IS+'"><div style="'+LS+'">What videos will you post?</div><select class="fC" style="'+IS+'"><option>Entertainment</option><option>Education</option><option>Devotional</option><option>News</option><option>Tech</option><option>Other</option></select><div style="'+LS+'">What do you want to achieve?</div><input class="fG" maxlength="80" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Business plan</div><textarea class="fP" rows="3" maxlength="300" style="'+IS+';resize:none"></textarea><div class="fE" style="color:#d32f2f;font-size:13px;min-height:18px;margin:0 0 10px"></div><button type="button" class="fGo" style="width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;font-size:16px;font-weight:700;cursor:pointer">Create page</button>';
-b.querySelector('.fGo').addEventListener('click',function(){
-var n=b.querySelector('.fN').value.trim();
-if(!n){b.querySelector('.fE').textContent='Please enter a page name.';return;}
-if(upd2('creator',{name:n,cat:b.querySelector('.fC').value,goal:b.querySelector('.fG').value.trim(),plan:b.querySelector('.fP').value.trim(),since:Date.now()}))cre();});
+function cform(S){
+S=S||{cats:[]};
+var CATS=['Comedy','Music','Education','Devotional','News','Tech','Gaming','Food','Travel','Fashion','Fitness','Vlogs','Kids','Other'];
+var IDS=['Aadhaar','PAN','Driving licence','Voter ID','Passport'];
+var IS='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:'+CARD+';color:inherit;font-size:16px;margin:6px 0 14px;outline:none;font-family:inherit',LS='font-size:13px;font-weight:600;color:'+MU;
+var GO='width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;font-size:16px;font-weight:700;cursor:pointer';
+var ER='<div class="fE" style="color:#d32f2f;font-size:13px;min-height:18px;margin:0 0 10px"></div>';
+function stp(n){return '<div style="font-size:13px;color:'+MU+';margin:-8px 0 14px">Step '+n+' of 3</div>';}
+function err(b,t){b.querySelector('.fE').textContent=t;}
+function s1(){
+var b=sp('Create page',cre);
+b.innerHTML=stp(1)+'<div style="'+LS+'">Page name</div><input class="fN" maxlength="30" autocomplete="off" style="'+IS+'"><div style="'+LS+'">What videos will you post? (pick up to 3)</div><div class="fCh" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px"></div><div style="'+LS+'">About your page</div><textarea class="fA" rows="3" maxlength="150" style="'+IS+';resize:none"></textarea>'+ER+'<button type="button" class="fGo" style="'+GO+'">Next</button>';
+var nm=b.querySelector('.fN'),ab=b.querySelector('.fA'),ch=b.querySelector('.fCh');
+nm.value=S.name||'';ab.value=S.about||'';
+function dc(){ch.innerHTML=CATS.map(function(c){var on=S.cats.indexOf(c)>-1;return '<button type="button" data-c="'+c+'" style="padding:9px 14px;border-radius:18px;border:1.5px solid '+(on?'#0f0f0f':'#bdbdc4')+';background:'+(on?'#0f0f0f':'transparent')+';color:'+(on?'#fff':'inherit')+';font-size:14px;font-weight:600;cursor:pointer">'+c+'</button>';}).join('');}
+dc();
+ch.addEventListener('click',function(e){var x=e.target.closest('[data-c]');if(!x)return;var c=x.getAttribute('data-c'),i=S.cats.indexOf(c);if(i>-1)S.cats.splice(i,1);else if(S.cats.length<3)S.cats.push(c);dc();});
+b.querySelector('.fGo').addEventListener('click',function(){var n=nm.value.trim();if(!n){err(b,'Please enter a page name.');return;}if(!S.cats.length){err(b,'Pick at least one type of video.');return;}S.name=n;S.about=ab.value.trim();s2();});
+}
+function s2(){
+var b=sp('Create page',s1);
+b.innerHTML=stp(2)+'<div style="'+LS+'">Full name (as on your ID)</div><input class="fL" maxlength="60" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Mobile number</div><input class="fM" maxlength="10" inputmode="numeric" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Which ID will you use as proof?</div><select class="fI" style="'+IS+'">'+IDS.map(function(x){return '<option>'+x+'</option>';}).join('')+'</select><div style="font-size:13px;line-height:1.5;color:'+MU+';margin:-4px 0 14px">Your ID number and photo are not collected here. Proof upload opens after Saathi accounts launch, and earnings stay off until it is verified.</div>'+ER+'<button type="button" class="fGo" style="'+GO+'">Next</button>';
+var lg=b.querySelector('.fL'),ph=b.querySelector('.fM'),it=b.querySelector('.fI');
+lg.value=S.legal||'';ph.value=S.phone||'';if(S.idt)it.value=S.idt;
+b.querySelector('.fGo').addEventListener('click',function(){var l=lg.value.trim(),m=ph.value.trim();if(!l){err(b,'Please enter your full name.');return;}if(!/^[6-9]\d{9}$/.test(m)){err(b,'Enter a valid 10-digit mobile number.');return;}S.legal=l;S.phone=m;S.idt=it.value;s3();});
+}
+function s3(){
+var b=sp('Create page',s2);
+b.innerHTML=stp(3)+'<div style="'+LS+'">Business plan</div><textarea class="fP" rows="4" maxlength="300" style="'+IS+';resize:none"></textarea><label style="display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.5;margin:4px 0 14px;cursor:pointer"><input type="checkbox" class="fK" style="width:20px;height:20px;margin-top:2px;flex:0 0 auto"><span>I will post only my own or licensed content and follow Saathi\u2019s rules.</span></label>'+ER+'<button type="button" class="fGo" style="'+GO+'">Create page</button>';
+var pl=b.querySelector('.fP'),kk=b.querySelector('.fK');
+pl.value=S.plan||'';kk.checked=!!S.agree;
+b.querySelector('.fGo').addEventListener('click',function(){S.plan=pl.value.trim();S.agree=kk.checked;if(!S.agree){err(b,'Please accept the rules to continue.');return;}
+if(upd2('creator',{name:S.name,cat:S.cats[0],cats:S.cats,goal:S.about,plan:S.plan,legal:S.legal,phone:S.phone,idt:S.idt,status:'submitted',verified:false,since:Date.now()}))cre();});
+}
+s1();
 }
 function pri(){var b=sp('Privacy policy',hub);
 var S=[['Draft','This is a draft policy for Saathi and will be reviewed before launch.'],['What stays on your device','Your name, handle, email, photo, banner, saved chats and settings are stored in your browser on this device.'],['What we send out','Messages you send are sent to our server and to third-party AI and search providers so they can write a reply. Please do not share passwords or other sensitive details in chat.'],['Creators and earnings','Earnings are only shown to people who have created a creator page. Viewers and chat users do not see them.'],['Your choices','You can edit your profile any time in Settings. Clearing the site data in your browser removes what is stored on this device.'],['Changes','We will update this page when our practices change.']];
