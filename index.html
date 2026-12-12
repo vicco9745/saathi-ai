@@ -5197,169 +5197,33 @@ function dld(){var o={};['saathi_profile','saathi_following','saathi_cmts_v1','s
 function dela(){cfm('Delete my data','This removes your profile, followed channels, comments you wrote and these settings from this device. Your chats are not deleted.','Delete',function(){['saathi_profile','saathi_following','saathi_cmts_v1','saathi_hidden_words','saathi_blocked','saathi_priv_private','saathi_priv_comments','saathi_notif_replies','saathi_notif_followers','saathi_notif_updates','saathi_break_min'].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});render();var pg=document.getElementById('saIdPg');if(pg)pg.remove();tst('Your data was deleted');});}
 var I4={dollar:'<circle cx="12" cy="12" r="9"/><path d="M14.6 9.3c-.4-.9-1.4-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2 0 1.2 1 1.6 2.6 2 1.6.4 2.6.8 2.6 2 0 1.2-1.1 2-2.6 2-1.3 0-2.3-.5-2.7-1.5"/><path d="M12 6v2M12 16v2"/>'};
 var FOL=0;
-var PO=[['p1','Sample Brand A','Skin-care product',2,500,0,'Post 2 short videos that show the product.'],['p2','Sample Brand B','Mobile app',3,1500,1000,'Make 3 videos that show how the app works.'],['p3','Sample Brand C','Fitness gear',5,4000,10000,'Post 5 videos using the product.']];
+var PO=[['p1','Sample Brand A','Skin-care product',2,500,0,'Post 2 short videos that show the product.',5,'#7c3aed','Glow Sale'],['p2','Sample Brand B','Mobile app',3,1500,1000,'Make 3 videos that show how the app works.',3,'#ef6c00','Free Credits'],['p3','Sample Brand C','Fitness gear',5,4000,10000,'Post 5 videos using the product.',7,'#00897b','Fit Bonus']];
 function inr(n){return '\u20B9'+Number(n).toLocaleString('en-IN');}
 function psub(id){return gl('saathi_promo_subs').filter(function(x){return x&&x.id===id;})[0];}
+function poster(o,s){var w=s||64;return '<div style="flex:0 0 '+w+'px;width:'+w+'px;height:'+w+'px;border-radius:14px;background:linear-gradient(135deg,'+o[8]+',#111);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:'+Math.round(w/5)+'px;line-height:1.1;padding:6px;box-sizing:border-box">'+ec(o[9])+'</div>';}
 function promo(){
-var p=ld()||{},b=sp('Promotions',earn);
+var p=ld()||{},b=sp('Promotions',hub);
 if(!p.creator){
 b.innerHTML=card('<div style="padding:20px 18px"><div style="font-size:20px;font-weight:700">Promotion offers</div><div style="font-size:16px;line-height:1.55;margin:8px 0 16px">Companies look for creators to promote their products. Create a creator page to see offers.</div><button type="button" class="pCr" style="'+btnS()+'">Create creator page</button></div>');
 b.querySelector('.pCr').addEventListener('click',function(){cform();});return;}
-b.innerHTML=note('These are sample offers. Real offers from companies will appear here once advertisers are connected.')+PO.map(function(o){
-var ok=FOL>=o[5],s=psub(o[0]),tag=s?'Submitted':(ok?'Open':'Needs '+fmtN(o[5])+' followers');
-return '<div class="pO" data-i="'+o[0]+'" style="background:'+CARD+';border-radius:20px;margin-bottom:14px;padding:16px 18px;cursor:pointer;'+(ok||s?'':'opacity:.65')+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:18px;font-weight:700">'+o[1]+'</div><div style="font-size:13px;font-weight:600;padding:5px 12px;border-radius:14px;background:'+(s?'#0f9d58':(ok?'#0f0f0f':BG))+';color:'+(s||ok?'#fff':MU)+'">'+tag+'</div></div><div style="font-size:15px;color:'+MU+';margin-top:2px">'+o[2]+'</div><div style="font-size:16px;margin-top:10px">'+o[3]+' videos \u00B7 '+inr(o[4])+' per video</div><div style="font-size:20px;font-weight:700;color:#0f9d58;margin-top:4px">'+inr(o[3]*o[4])+' total</div></div>';}).join('');
+b.innerHTML='<div style="border-radius:20px;padding:18px 20px;margin-bottom:14px;background:linear-gradient(120deg,#7c3aed,#d946ef);color:#fff"><div style="font-size:20px;font-weight:700">Active Promotions</div><div style="font-size:15px;opacity:.9;margin-top:2px">Tap View Now to see all details</div></div>'+note('These are sample offers. Real offers from companies will appear here once advertisers are connected.')+PO.map(function(o){
+var ok=FOL>=o[5],s=psub(o[0]);
+var act=s?'<div style="flex:0 0 auto;font-size:13px;font-weight:700;color:#0f9d58">Submitted</div>':(ok?'<div class="pV" data-i="'+o[0]+'" style="flex:0 0 auto;padding:10px 14px;border-radius:20px;background:linear-gradient(90deg,#7c3aed,#9333ea);color:#fff;font-size:14px;font-weight:700;white-space:nowrap">View Now \u203A</div>':'<div style="flex:0 0 auto;font-size:12px;font-weight:600;padding:6px 10px;border-radius:12px;background:'+BG+';color:'+MU+';text-align:center">Needs<br>'+fmtN(o[5])+'</div>');
+return '<div class="pO" data-i="'+o[0]+'" style="display:flex;align-items:center;gap:12px;background:'+CARD+';border-radius:20px;margin-bottom:12px;padding:12px;cursor:pointer;'+(ok||s?'':'opacity:.7')+'">'+poster(o,72)+'<div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700;line-height:1.2">'+ec(o[1])+'</div><div style="font-size:13px;color:'+MU+';margin-top:2px">'+ec(o[2])+'</div><div style="font-size:14px;margin-top:4px">'+o[3]+' videos \u00B7 '+inr(o[4])+' each</div><div style="font-size:12px;color:'+MU+';margin-top:3px">\u23F1 Ends in '+o[7]+' days</div></div>'+act+'</div>';}).join('');
 Array.prototype.forEach.call(b.querySelectorAll('.pO'),function(e){e.addEventListener('click',function(){pdet(e.getAttribute('data-i'));});});
 }
 function pdet(id){
 var o=PO.filter(function(x){return x[0]===id;})[0];if(!o)return;
 var ok=FOL>=o[5],s=psub(id),b=sp(o[1],promo);
-function kv(l,v){return '<div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:2px solid '+BG+'"><div style="font-size:16px;color:'+MU+'">'+l+'</div><div style="font-size:16px;font-weight:600">'+v+'</div></div>';}
+function kv(l,v){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:2px solid '+BG+'"><div style="font-size:16px;color:'+MU+'">'+l+'</div><div style="font-size:16px;font-weight:600;text-align:right">'+v+'</div></div>';}
 var IN='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:var(--page-bg,#fff);color:inherit;font-size:16px;margin:6px 0 8px;outline:none;font-family:inherit';
 var act;
 if(!ok)act=card('<div style="padding:18px;font-size:15px;line-height:1.5;color:'+MU+'">You need '+fmtN(o[5])+' followers to apply. You have '+FOL+'.</div>');
 else if(s)act=card('<div style="padding:18px"><div style="font-size:16px;font-weight:700">Submitted</div><div style="font-size:14px;color:'+MU+';margin-top:6px;word-break:break-all">'+ec(s.link)+'</div><div style="font-size:14px;color:'+MU+';margin-top:8px">Status: waiting for review</div></div>');
 else act=card('<div style="padding:18px"><div style="font-size:13px;font-weight:600;color:'+MU+'">Link to your video</div><input class="pL" placeholder="https://" autocomplete="off" autocapitalize="none" style="'+IN+'"><div class="pE" style="color:#d32f2f;font-size:13px;min-height:18px;margin-bottom:8px"></div><button type="button" class="pS" style="'+btnS()+';width:100%">Submit video</button></div>');
-b.innerHTML=card('<div style="padding:18px"><div style="font-size:22px;font-weight:700">'+o[1]+'</div><div style="font-size:15px;color:'+MU+';margin-top:2px">'+o[2]+'</div><div style="font-size:16px;line-height:1.5;margin-top:10px">'+o[6]+'</div></div>')+card(kv('Videos needed',o[3])+kv('Pay per video',inr(o[4]))+kv('Total',inr(o[3]*o[4]))+kv('Needs followers',o[5]?fmtN(o[5]):'None'))+act+note('Payment starts after the advertiser and Saathi approve your video. Payments are not live yet.');
+b.innerHTML='<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">'+poster(o,96)+'<div style="min-width:0"><div style="font-size:22px;font-weight:700;line-height:1.2">'+ec(o[1])+'</div><div style="font-size:15px;color:'+MU+';margin-top:2px">'+ec(o[2])+'</div><div style="font-size:13px;color:'+MU+';margin-top:4px">\u23F1 Ends in '+o[7]+' days</div></div></div>'+card('<div style="padding:18px"><div style="font-size:18px;font-weight:700;margin-bottom:6px">What you need to do</div><div style="font-size:16px;line-height:1.55">'+ec(o[6])+'</div></div>')+card(kv('Videos to make',o[3])+kv('Pay per video',inr(o[4]))+kv('You can earn',inr(o[3]*o[4]))+kv('Followers needed',o[5]?fmtN(o[5]):'None')+kv('Ends in',o[7]+' days'))+note('You are paid only after you make all '+o[3]+' videos and the advertiser and Saathi approve them. Payments are not live yet.')+act;
 var sb=b.querySelector('.pS');
 if(sb)sb.addEventListener('click',function(){var v=b.querySelector('.pL').value.trim();if(!/^https?:\/\/\S+\.\S+/i.test(v)){b.querySelector('.pE').textContent='Enter a valid link starting with http.';return;}var a=gl('saathi_promo_subs');a.push({id:id,link:v,t:Date.now(),status:'submitted'});gs('saathi_promo_subs',a);tst('Submitted');pdet(id);});
-}
-var I5={ad:'<rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 16 12 10 15"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
-function gate(b){var p=ld()||{};if(p.creator)return false;b.innerHTML=card('<div style="padding:20px 18px"><div style="font-size:20px;font-weight:700">Create a creator page first</div><div style="font-size:16px;line-height:1.55;margin:8px 0 16px">You can earn only after you create a creator page.</div><button type="button" class="gCr" style="'+btnS()+'">Create creator page</button></div>');b.querySelector('.gCr').addEventListener('click',function(){cform();});return true;}
-function earn(){
-var b=sp('Ways to earn',hub);
-b.innerHTML=note('You can earn in three ways. All of them need a creator page.')+card(row(I4.dollar,'Promotions','promo','Brands pay you to promote their products')+row(I5.ad,'Video ads','vad',lsOn('saathi_vads_on',false)?'On':'Off')+row(I5.link,'Affiliate links','aff',gl('saathi_aff_links').length+' links'));
-var M={promo:promo,vad:vads,aff:aff};
-Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){M[e.getAttribute('data-k')]();});});
-}
-function vads(){
-var b=sp('Video ads',earn);if(gate(b))return;
-function rw(l,v){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:2px solid '+BG+'"><div style="font-size:16px;color:'+MU+'">'+l+'</div><div style="font-size:16px;font-weight:600;text-align:right">'+v+'</div></div>';}
-b.innerHTML=card(tgr('Show ads on my videos','Earn a share of the ad money','saathi_vads_on',false))+note('Saved on this device. It starts working once ads go live.')+card('<div style="padding:18px 18px 8px;font-size:18px;font-weight:700">How it works</div><div style="padding:0 18px 14px;font-size:15px;line-height:1.6;color:'+MU+'">Ads can play before or during your videos. You earn a share of what advertisers pay, based on how many people watch.</div>'+rw('Sample rate','\u20B940 per 1,000 views')+rw('Your share','Set by Saathi')+rw('Starts when','You meet the earnings requirements'));
-wireT(b);
-}
-function aff(){
-var b=sp('Affiliate links',earn);if(gate(b))return;
-function draw(){var a=gl('saathi_aff_links');
-b.innerHTML=card('<div class="aAdd" style="padding:16px 18px;cursor:pointer;font-size:17px;font-weight:600;border-bottom:2px solid '+BG+'">+ Add a link</div>'+(a.length?a.map(function(x,i){return '<div style="padding:14px 18px;border-bottom:2px solid '+BG+'"><div style="font-size:17px;font-weight:600">'+ec(x.t)+'</div><div style="font-size:13px;color:'+MU+';margin-top:2px;word-break:break-all">'+ec(x.u)+'</div>'+(x.c?'<div style="font-size:13px;color:'+MU+';margin-top:2px">Commission: '+ec(x.c)+'</div>':'')+'<div style="display:flex;gap:18px;margin-top:8px"><span class="aCp" data-i="'+i+'" style="font-size:14px;font-weight:600;cursor:pointer">Copy</span><span class="aRm" data-i="'+i+'" style="font-size:14px;font-weight:600;color:#b3261c;cursor:pointer">Remove</span></div></div>';}).join(''):'<div style="padding:16px 18px;font-size:15px;color:'+MU+'">No links yet.</div>'))+note('Your links will show on your videos once your account is online. Clicks and sales will be counted then.');
-b.querySelector('.aAdd').addEventListener('click',addf);
-Array.prototype.forEach.call(b.querySelectorAll('.aCp'),function(e){e.addEventListener('click',function(){var x=gl('saathi_aff_links')[+e.getAttribute('data-i')];if(x){try{navigator.clipboard.writeText(x.u);}catch(z){}tst('Link copied');}});});
-Array.prototype.forEach.call(b.querySelectorAll('.aRm'),function(e){e.addEventListener('click',function(){var a2=gl('saathi_aff_links');a2.splice(+e.getAttribute('data-i'),1);gs('saathi_aff_links',a2);draw();});});}
-function addf(){
-var c=sp('Add a link',aff),IS='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:'+CARD+';color:inherit;font-size:16px;margin:6px 0 14px;outline:none;font-family:inherit',LS='font-size:13px;font-weight:600;color:'+MU;
-c.innerHTML='<div style="'+LS+'">Name of the product</div><input class="xT" maxlength="40" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Link</div><input class="xU" placeholder="https://" autocomplete="off" autocapitalize="none" style="'+IS+'"><div style="'+LS+'">Commission (optional)</div><input class="xC" maxlength="20" placeholder="for example 10%" autocomplete="off" style="'+IS+'"><div class="xE" style="color:#d32f2f;font-size:13px;min-height:18px;margin:0 0 10px"></div><button type="button" class="xS" style="width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;font-size:16px;font-weight:700;cursor:pointer">Save link</button>';
-c.querySelector('.xS').addEventListener('click',function(){var t=c.querySelector('.xT').value.trim(),u=c.querySelector('.xU').value.trim(),m=c.querySelector('.xC').value.trim();
-if(!t){c.querySelector('.xE').textContent='Please enter the product name.';return;}
-if(!/^https?:\/\/\S+\.\S+/i.test(u)){c.querySelector('.xE').textContent='Enter a valid link starting with http.';return;}
-var a2=gl('saathi_aff_links');a2.push({t:t,u:u,c:m});gs('saathi_aff_links',a2);aff();});
-}
-draw();}
-function isOwner(){try{return String(localStorage.getItem('saathi_api_key')||'').indexOf('ichat_owner_')===0||localStorage.getItem('saathi_owner')==='1';}catch(e){return false;}}
-var CK='saathi_campaigns';
-var STS=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Delhi','Jammu and Kashmir','Ladakh','Chandigarh','Puducherry','Andaman and Nicobar Islands','Dadra and Nagar Haveli and Daman and Diu','Lakshadweep'];
-function ckv(l,v){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:2px solid '+BG+'"><div style="font-size:16px;color:'+MU+'">'+l+'</div><div style="font-size:16px;font-weight:600;text-align:right;word-break:break-word">'+v+'</div></div>';}
-function ctype(t){return t==='sale'?'Sale-based \u00B7 10% per sale':t==='view'?'Reach-based \u00B7 shown to everyone':'Click-based \u00B7 \u20B91 per click';}
-function isImg(x){return !!x&&/^data:image\//.test(x);}
-var MAXMB=50;
-function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return 'website';}}
-function idb(cb){try{var r=indexedDB.open('saathi_media',1);r.onupgradeneeded=function(){r.result.createObjectStore('v');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){cb(null);};}catch(e){cb(null);}}
-function idbPut(id,bl,cb){idb(function(d){if(!d){cb(false);return;}var t=d.transaction('v','readwrite');t.objectStore('v').put(bl,id);t.oncomplete=function(){cb(true);};t.onerror=function(){cb(false);};});}
-function idbGet(id,cb){idb(function(d){if(!d){cb(null);return;}var q=d.transaction('v').objectStore('v').get(id);q.onsuccess=function(){cb(q.result||null);};q.onerror=function(){cb(null);};});}
-function idbDel(id){idb(function(d){if(d)d.transaction('v','readwrite').objectStore('v').delete(id);});}
-function camps(){
-var b=sp('Campaigns',hub);
-if(!isOwner()){b.innerHTML=card('<div style="padding:20px 18px;font-size:16px">This area is only for the Saathi owner.</div>');return;}
-var a=gl(CK);
-function chip(s){return '<span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;background:'+(s==='paused'?'#bdbdc4':'#0f0f0f')+';color:#fff">'+(s==='paused'?'Paused':'Ready')+'</span>';}
-b.innerHTML=card('<div class="cNw" style="padding:16px 18px;cursor:pointer;font-size:17px;font-weight:600;border-bottom:2px solid '+BG+'">+ New campaign</div>'+(a.length?a.map(function(c,i){return '<div class="cRw" data-i="'+i+'" style="padding:14px 18px;border-bottom:2px solid '+BG+';cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:17px;font-weight:600">'+ec(c.name)+'</div>'+chip(c.status)+'</div><div style="font-size:13px;color:'+MU+';margin-top:3px">'+ctype(c.type)+' \u00B7 '+inr(c.total)+' budget</div></div>';}).join(''):'<div style="padding:16px 18px;font-size:15px;color:'+MU+'">No campaigns yet.</div>'))+note('Campaigns are saved on this device. Ads will start showing once the ad system is connected.');
-b.querySelector('.cNw').addEventListener('click',function(){cw();});
-Array.prototype.forEach.call(b.querySelectorAll('.cRw'),function(e){e.addEventListener('click',function(){cdet(+e.getAttribute('data-i'));});});
-}
-function cdet(i){
-var a=gl(CK),c=a[i];if(!c){camps();return;}
-var b=sp(c.name,camps);
-b.innerHTML=(c.ckind==='video'?'<div style="margin-bottom:16px"><div class="cVp" style="border-radius:16px;overflow:hidden;background:#000;min-height:120px"></div><div style="font-size:12px;color:'+MU+';margin:10px 0 6px">Sponsored</div><button type="button" class="cVb" style="width:100%;padding:14px;border:0;border-radius:12px;background:#0f0f0f;color:#fff;font-size:16px;font-weight:600;cursor:pointer">Visit '+ec(hostOf(c.tap||c.url))+' \u2197</button></div>':'')+(isImg(c.banner)?'<div style="border-radius:16px;overflow:hidden;margin-bottom:16px"><img src="'+c.banner+'" alt="" style="display:block;width:100%;height:auto"></div>':'')+card(ckv('Business',ec(c.name))+ckv('Website',ec(c.url))+ckv('Goal',ctype(c.type))+ckv('Headline',ec(c.head))+ckv('Description',ec(c.desc))+ckv('Hashtags',ec((c.tags&&c.tags.length)?c.tags.join(' '):'None'))+ckv('Ad',isImg(c.banner)?'Banner image':((c.vlink||c.vid)?'Video':'Text'))+(c.vlink?ckv('Video link',ec(c.vlink)):'')+ckv('Link under ad',ec(c.tap||c.url))+ckv('Keywords',ec((c.kw||[]).join(', ')))+ckv('Location',(c.states&&c.states.length)?c.states.length+' states':'All India')+ckv('Daily budget',inr(c.daily))+ckv('Total budget',inr(c.total))+ckv('Status',c.status==='paused'?'Paused':'Ready'))+'<button type="button" class="cPz" style="'+btnS()+';width:100%;margin-bottom:10px">'+(c.status==='paused'?'Resume':'Pause')+'</button><button type="button" class="cDl" style="width:100%;padding:13px;border:0;background:none;color:#b3261c;font-size:16px;font-weight:600;cursor:pointer">Delete campaign</button>';
-var vp=b.querySelector('.cVp');
-if(vp){var u0=c.tap||c.url;
-if(c.vid){idbGet(c.vid,function(bl){vp.innerHTML=bl?'<video src="'+URL.createObjectURL(bl)+'" controls playsinline style="display:block;width:100%;max-height:60vh;background:#000"></video>':'<div style="padding:30px 16px;text-align:center;color:#fff;font-size:14px">Video not found on this device.</div>';});}
-else if(c.vlink){vp.innerHTML='<video src="'+String(c.vlink).replace(/"/g,'&quot;')+'" controls playsinline style="display:block;width:100%;max-height:60vh;background:#000"></video>';}
-var vb=b.querySelector('.cVb');if(vb)vb.addEventListener('click',function(){window.open(u0,'_blank','noopener');});}
-b.querySelector('.cPz').addEventListener('click',function(){var x=gl(CK);if(x[i]){x[i].status=x[i].status==='paused'?'ready':'paused';gs(CK,x);}cdet(i);});
-b.querySelector('.cDl').addEventListener('click',function(){cfm('Delete campaign','This campaign will be removed from this device.','Delete',function(){var x=gl(CK);var rm=x.splice(i,1)[0];if(rm&&rm.vid)idbDel(rm.vid);gs(CK,x);camps();});});
-}
-function cw(S){
-S=(S&&S.kw)?S:{type:'click',kw:[],states:[],tags:[],ckind:'banner',banner:'',vlink:'',tap:'',daily:'',total:'',status:'ready'};
-var IS='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:'+CARD+';color:inherit;font-size:16px;margin:6px 0 14px;outline:none;font-family:inherit',LS='font-size:13px;font-weight:600;color:'+MU;
-var GO='width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;font-size:16px;font-weight:700;cursor:pointer';
-var ER='<div class="fE" style="color:#d32f2f;font-size:13px;min-height:18px;margin:0 0 10px"></div>';
-var URLRE=/^https?:\/\/\S+\.\S+/i;
-function stp(n){return '<div style="font-size:13px;color:'+MU+';margin:-8px 0 14px">Step '+n+' of 7</div>';}
-function er(b,t){b.querySelector('.fE').textContent=t;}
-function chipb(t,on){return '<button type="button" data-c="'+t+'" style="padding:9px 14px;border-radius:18px;border:1.5px solid '+(on?'#0f0f0f':'#bdbdc4')+';background:'+(on?'#0f0f0f':'transparent')+';color:'+(on?'#fff':'inherit')+';font-size:14px;font-weight:600;cursor:pointer">'+t+'</button>';}
-function w1(){
-var b=sp('New campaign',camps);
-b.innerHTML=stp(1)+'<div style="'+LS+'">Business name</div><input class="a1" maxlength="40" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Website or store link</div><input class="a2" placeholder="https://" autocomplete="off" autocapitalize="none" style="'+IS+'">'+ER+'<button type="button" class="fGo" style="'+GO+'">Next</button>';
-var n=b.querySelector('.a1'),u=b.querySelector('.a2');n.value=S.name||'';u.value=S.url||'';
-b.querySelector('.fGo').addEventListener('click',function(){var nn=n.value.trim(),uu=u.value.trim();if(!nn){er(b,'Please enter the business name.');return;}if(!URLRE.test(uu)){er(b,'Enter a valid link starting with http.');return;}S.name=nn;S.url=uu;if(!S.tap)S.tap=uu;w2();});
-}
-function w2(){
-var b=sp('New campaign',w1);
-var T=[['click','Click-based','\u20B91 fixed for every click on your ad.'],['view','Reach-based','Your ad is shown to everyone, no click needed. Sample rate \u20B940 per 1,000 views.'],['sale','Sale-based','10% commission, charged only on a successful sale.']];
-b.innerHTML=stp(2)+'<div style="'+LS+';margin-bottom:10px">What do you want from this campaign?</div>'+T.map(function(t){var on=S.type===t[0];return '<div class="tC" data-t="'+t[0]+'" style="background:'+CARD+';border:2px solid '+(on?'#0f0f0f':'transparent')+';border-radius:16px;padding:16px 18px;margin-bottom:12px;cursor:pointer"><div style="font-size:18px;font-weight:700">'+t[1]+'</div><div style="font-size:15px;color:'+MU+';margin-top:4px">'+t[2]+'</div></div>';}).join('')+'<button type="button" class="fGo" style="'+GO+'">Next</button>';
-Array.prototype.forEach.call(b.querySelectorAll('.tC'),function(e){e.addEventListener('click',function(){S.type=e.getAttribute('data-t');w2();});});
-b.querySelector('.fGo').addEventListener('click',w3);
-}
-function w3(){
-var b=sp('New campaign',w2);
-b.innerHTML=stp(3)+'<div style="'+LS+'">Headline</div><input class="h1" maxlength="30" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Description</div><textarea class="h2" rows="3" maxlength="90" style="'+IS+';resize:none"></textarea><div style="'+LS+'">Hashtags (up to 5, separated by spaces)</div><input class="h3" maxlength="60" autocomplete="off" autocapitalize="none" style="'+IS+'"><div style="'+LS+'">Preview</div><div style="background:'+CARD+';border-radius:16px;padding:14px 16px;margin:6px 0 14px"><div style="font-size:12px;color:'+MU+'">Sponsored</div><div class="pH" style="font-size:17px;font-weight:700;margin-top:2px"></div><div class="pD" style="font-size:14px;color:'+MU+';margin-top:2px"></div><div class="pT" style="font-size:14px;color:#4f46e5;margin-top:4px"></div></div>'+ER+'<button type="button" class="fGo" style="'+GO+'">Next</button>';
-var h1=b.querySelector('.h1'),h2=b.querySelector('.h2'),h3=b.querySelector('.h3'),pH=b.querySelector('.pH'),pD=b.querySelector('.pD'),pT=b.querySelector('.pT');
-h1.value=S.head||'';h2.value=S.desc||'';h3.value=(S.tags||[]).join(' ');
-function tg(){return h3.value.split(/[\s,]+/).map(function(x){x=x.replace(/^#+/,'').replace(/[^A-Za-z0-9_]/g,'');return x?'#'+x:'';}).filter(Boolean).slice(0,5);}
-function up(){pH.textContent=h1.value||'Your headline';pD.textContent=h2.value||'Your description';pT.textContent=tg().join(' ');}
-up();h1.addEventListener('input',up);h2.addEventListener('input',up);h3.addEventListener('input',up);
-b.querySelector('.fGo').addEventListener('click',function(){var a1=h1.value.trim(),a2=h2.value.trim();if(!a1||!a2){er(b,'Please fill the headline and description.');return;}S.head=a1;S.desc=a2;S.tags=tg();w4();});
-}
-function w4(){
-var b=sp('New campaign',w3);
-function keep(){var t=b.querySelector('.kT'),v=b.querySelector('.kV');if(t)S.tap=t.value.trim();if(v)S.vlink=v.value.trim();}
-function kuHtml(){return '<div class="kU" style="border:2px dashed #bdbdc4;border-radius:16px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin-bottom:14px;overflow:hidden;color:'+MU+';font-size:15px;text-align:center;padding:10px">'+(S.vid?('<div style="font-size:16px;font-weight:600;word-break:break-all">'+ec(S.vname)+'</div><div style="font-size:13px">'+S.vsize+' MB \u00B7 tap to change</div>'):'Tap to upload a video (up to '+MAXMB+' MB)')+'</div><div class="kUe" style="color:#d32f2f;font-size:13px;min-height:16px;margin:-8px 0 8px"></div>';}
-function draw(){
-b.innerHTML=stp(4)+'<div style="'+LS+'">What will people see?</div><div style="display:flex;gap:10px;margin:8px 0 14px">'+[['banner','Banner image'],['video','Video']].map(function(x){var on=S.ckind===x[0];return '<button type="button" class="kK" data-k="'+x[0]+'" style="flex:1;padding:12px;border-radius:14px;border:2px solid '+(on?'#0f0f0f':'#bdbdc4')+';background:'+(on?'#0f0f0f':'transparent')+';color:'+(on?'#fff':'inherit')+';font-size:15px;font-weight:600;cursor:pointer">'+x[1]+'</button>';}).join('')+'</div>'+(S.ckind==='banner'?'<div class="kB" style="border:2px dashed #bdbdc4;border-radius:16px;min-height:120px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:14px;overflow:hidden;color:'+MU+';font-size:15px">'+(isImg(S.banner)?'<img src="'+S.banner+'" alt="" style="display:block;width:100%;height:auto">':'Tap to choose a banner image')+'</div>':kuHtml()+'<div style="'+LS+'">Or paste a video link</div><input class="kV" placeholder="https://" autocomplete="off" autocapitalize="none" style="'+IS+'">')+'<div style="'+LS+'">Website link of what you promote (required, shown under your ad)</div><input class="kT" placeholder="https://" autocomplete="off" autocapitalize="none" style="'+IS+'">'+ER+'<button type="button" class="fGo" style="'+GO+'">Next</button>';
-var kt=b.querySelector('.kT'),kv=b.querySelector('.kV');kt.value=S.tap||S.url||'';if(kv)kv.value=S.vlink||'';
-Array.prototype.forEach.call(b.querySelectorAll('.kK'),function(e){e.addEventListener('click',function(){keep();S.ckind=e.getAttribute('data-k');draw();});});
-var kb=b.querySelector('.kB');if(kb)kb.addEventListener('click',function(){keep();pickImg(800,400,0.8,function(d){S.banner=d;draw();});});
-var ku=b.querySelector('.kU');if(ku)ku.addEventListener('click',function(){keep();var f=document.createElement('input');f.type='file';f.accept='video/*';f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;var ee=b.querySelector('.kUe');if(fl.size>MAXMB*1048576){ee.textContent='Video is too big. Choose one under '+MAXMB+' MB.';return;}ee.textContent='Saving\u2026';var id='v'+Date.now();idbPut(id,fl,function(ok){if(!ok){ee.textContent='Could not save the video on this device.';return;}if(S.vid&&S.vid!==id)idbDel(S.vid);S.vid=id;S.vname=fl.name;S.vsize=(fl.size/1048576).toFixed(1);S.vlink='';draw();});};f.click();});
-b.querySelector('.fGo').addEventListener('click',function(){keep();
-if(S.ckind==='banner'&&!isImg(S.banner)){er(b,'Please choose a banner image.');return;}
-if(S.ckind==='video'&&!S.vid&&!URLRE.test(S.vlink||'')){er(b,'Upload a video or enter a valid video link.');return;}
-if(!URLRE.test(S.tap||'')){er(b,'Enter the website link of what you promote, starting with http.');return;}
-w5();});
-}
-draw();
-}
-function w5(){
-var b=sp('New campaign',w4);
-b.innerHTML=stp(5)+'<div style="'+LS+'">Keywords (separate with commas, up to 10)</div><textarea class="k1" rows="3" style="'+IS+';resize:none"></textarea><div style="font-size:13px;color:'+MU+';margin:-6px 0 14px">Your ad can show when a chat or video matches these words.</div>'+ER+'<button type="button" class="fGo" style="'+GO+'">Next</button>';
-var k=b.querySelector('.k1');k.value=(S.kw||[]).join(', ');
-b.querySelector('.fGo').addEventListener('click',function(){var a=k.value.split(',').map(function(x){return x.trim().toLowerCase();}).filter(Boolean).slice(0,10);if(!a.length){er(b,'Add at least one keyword.');return;}S.kw=a;w6();});
-}
-function w6(){
-var b=sp('New campaign',w5);
-b.innerHTML=stp(6)+'<div style="'+LS+'">Where should your ad show?</div><div class="lCh" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px"></div><button type="button" class="fGo" style="'+GO+'">Next</button>';
-var ch=b.querySelector('.lCh');
-function dc(){var all=!S.states.length;ch.innerHTML=['All India'].concat(STS).map(function(c,i){return chipb(c,i===0?all:S.states.indexOf(c)>-1);}).join('');}
-dc();
-ch.addEventListener('click',function(e){var x=e.target.closest('[data-c]');if(!x)return;var c=x.getAttribute('data-c');if(c==='All India')S.states=[];else{var i=S.states.indexOf(c);if(i>-1)S.states.splice(i,1);else S.states.push(c);}dc();});
-b.querySelector('.fGo').addEventListener('click',w7);
-}
-function w7(){
-var b=sp('New campaign',w6);
-b.innerHTML=stp(7)+'<div style="'+LS+'">Daily budget (\u20B9)</div><input class="d1" inputmode="numeric" maxlength="7" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Total budget (\u20B9)</div><input class="d2" inputmode="numeric" maxlength="8" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Status</div><div class="sCh" style="display:flex;gap:8px;margin:8px 0 14px"></div><div style="background:'+CARD+';border-radius:16px;margin:4px 0 14px;overflow:hidden">'+ckv('Business',ec(S.name))+ckv('Goal',ctype(S.type))+ckv('Hashtags',ec(S.tags.length?S.tags.join(' '):'None'))+ckv('Ad',S.ckind==='banner'?'Banner image':'Video')+ckv('Link under ad',ec(S.tap))+ckv('Keywords',ec(S.kw.join(', ')))+ckv('Location',S.states.length?S.states.length+' states':'All India')+'</div><div style="font-size:13px;color:'+MU+';margin-bottom:12px">Payment is not connected yet. The campaign is saved here and will start showing once ads go live.</div>'+ER+'<button type="button" class="fGo" style="'+GO+'">Save campaign</button>';
-var d1=b.querySelector('.d1'),d2=b.querySelector('.d2'),sc=b.querySelector('.sCh');d1.value=S.daily||'';d2.value=S.total||'';
-function ds(){sc.innerHTML=chipb('Ready',S.status==='ready')+chipb('Paused',S.status==='paused');}
-ds();sc.addEventListener('click',function(e){var x=e.target.closest('[data-c]');if(!x)return;S.status=x.getAttribute('data-c')==='Paused'?'paused':'ready';ds();});
-b.querySelector('.fGo').addEventListener('click',function(){var a=parseInt(d1.value,10),t=parseInt(d2.value,10);if(!(a>0)||!(t>0)){er(b,'Enter both budgets as numbers.');return;}if(t<a){er(b,'Total budget cannot be less than the daily budget.');return;}var x=gl(CK);x.push({name:S.name,url:S.url,type:S.type,head:S.head,desc:S.desc,tags:S.tags,ckind:S.ckind,banner:S.ckind==='banner'?S.banner:'',vlink:S.ckind==='video'?S.vlink:'',vid:S.ckind==='video'?(S.vid||''):'',tap:S.tap,kw:S.kw,states:S.states,daily:a,total:t,status:S.status,created:Date.now()});gs(CK,x);tst('Campaign saved');camps();});
-}
-w1();
 }
 function sout(){cfm('Sign out','Remove your name, photo and ID details from this device? Your chats stay.','Sign out',function(){try{localStorage.removeItem('saathi_profile');localStorage.removeItem('saathi_following');}catch(e){}render();var pg=document.getElementById('saIdPg');if(pg)pg.remove();tst('Signed out');});}
 hub();
