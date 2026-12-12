@@ -4888,6 +4888,7 @@ document.getElementById('newChatBtn').addEventListener('click',createChat);
 document.getElementById('drawerNewChatBtn').addEventListener('click',createChat);
 try{(function(){
 var PK='saathi_profile',IK='saathi_user_id';
+try{if(/[?&]owner=1(&|$)/.test(location.search))localStorage.setItem('saathi_owner','1');else if(/[?&]owner=0(&|$)/.test(location.search))localStorage.setItem('saathi_owner','0');}catch(e){}
 var chat=document.getElementById('drawerNewChatBtn');if(!chat||!chat.parentNode)return;
 var dr=chat.parentNode;
 function ld(){try{return JSON.parse(localStorage.getItem(PK))||null;}catch(e){return null;}}
