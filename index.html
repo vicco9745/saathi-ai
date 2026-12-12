@@ -4957,7 +4957,7 @@ try{var fa=JSON.parse(localStorage.getItem('saathi_following'));if(Array.isArray
 var hasB=p.banner&&/^data:image\//.test(p.banner);
 var ban=hasB?'background:url('+p.banner+') center/cover':'background:'+DEFB;
 var CD='display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;padding:10px 2px;border-radius:14px;background:var(--panel-bg,#f4f4f6);border:1px solid var(--border,#e2e2e8)';
-var ST=[['Videos',0,PLY],['Followers',0,PPL],['Following',fl,PRS]];
+var ST=[['Videos',lsA('saathi_posts').length,PLY],['Followers',0,PPL],['Following',fl,PRS]];
 o.innerHTML='<div style="max-width:520px;margin:0 auto;padding:0 12px 30px">'+
 '<div style="display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 2px) 2px 4px"><div style="display:flex;align-items:center;gap:14px"><button type="button" class="pBk" style="background:none;border:0;padding:6px;display:flex;cursor:pointer">'+ARW+'</button><div style="font-family:cursive;font-style:italic;font-weight:700;font-size:32px;line-height:1">Saathi<div style="height:3px;background:linear-gradient(90deg,#7c3aed,#d946ef);border-radius:2px;margin-top:2px"></div></div></div><button type="button" class="pSt" style="background:none;border:0;padding:6px;display:flex;color:inherit;cursor:pointer">'+GEAR+'</button></div>'+
 '<div style="height:72px;border-radius:14px;overflow:hidden;position:relative;'+ban+'">'+(hasB?'':'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)"><div style="font-family:cursive;font-style:italic;font-weight:700;font-size:30px;line-height:1">Saathi</div><div style="font-family:cursive;font-style:italic;font-size:12px">Together Always...</div></div>')+'<button type="button" class="pEd" style="position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:6px;padding:6px 12px;border:0;border-radius:16px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:600;cursor:pointer">'+PEN+'Edit</button></div>'+
@@ -4974,6 +4974,7 @@ o.querySelector('.pBk').addEventListener('click',function(){o.remove();});o.quer
 
 
 Array.prototype.forEach.call(o.querySelectorAll('.pTb'),function(b){b.addEventListener('click',function(){pshow(b.getAttribute('data-t'));});});
+if(tab==='long')pposts(o);
 }
 function tst(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:2147483004';document.body.appendChild(d);setTimeout(function(){d.remove();},1600);}
 function pedit(){
@@ -5024,6 +5025,25 @@ draw();
 }
 function saBreakStart(){clearInterval(window.__saBk);var m=0;try{m=+(localStorage.getItem('saathi_break_min')||0);}catch(e){}if(m>0)window.__saBk=setInterval(function(){tst('Time for a short break');},m*60000);}
 try{saBreakStart();}catch(e){}
+function lsA(k){try{var a=JSON.parse(localStorage.getItem(k));return Array.isArray(a)?a:[];}catch(e){return [];}}
+var I6={vid:'<rect x="2" y="6" width="14" height="12" rx="2"/><polygon points="16 10 22 7 22 17 16 14"/>'};
+function ppSrc(p){if(p.src)return p.src;try{if(typeof galLocal==='function'){var l=galLocal('video')||[];for(var i=0;i<l.length;i++){if((p.key&&String(l[i].src).slice(-40)===p.key)||(p.name&&l[i].name===p.name))return l[i].src;}}}catch(e){}return '';}
+function pposts(o){
+var a=lsA('saathi_posts'),em=o.querySelector('div[style*="padding:44px"]');if(!a.length||!em)return;
+var cs=lsA('saathi_campaigns');
+var g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px';
+g.innerHTML=a.map(function(p,i){var s=ppSrc(p),c=(p.camp!==''&&p.camp!=null)?cs[+p.camp]:null;return '<div class="pPc" data-i="'+i+'" style="cursor:pointer"><div style="position:relative;aspect-ratio:16/10;border-radius:14px;background:#111;overflow:hidden">'+(s?'<video src="'+s+(String(s).indexOf('data:')===0?'':'#t=0.1')+'" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video>':'')+'</div><div style="font-size:14px;font-weight:600;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+ec(p.title)+'</div>'+(c?'<div style="font-size:12px;color:var(--text-muted,#555)">Sponsored</div>':'')+'</div>';}).join('');
+em.replaceWith(g);
+Array.prototype.forEach.call(g.querySelectorAll('.pPc'),function(e){e.addEventListener('click',function(){pplay(+e.getAttribute('data-i'));});});
+}
+function pplay(i){
+var a=lsA('saathi_posts'),p=a[i];if(!p)return;
+var s=ppSrc(p),cs=lsA('saathi_campaigns'),c=(p.camp!==''&&p.camp!=null)?cs[+p.camp]:null,o=ppage();
+var url=c?(c.tap||c.url):'',host='website';try{host=new URL(url).hostname.replace(/^www\./,'');}catch(e){}
+o.innerHTML='<div style="max-width:560px;margin:0 auto"><div style="padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 8px"><button type="button" class="pBk" style="background:none;border:0;padding:8px;display:flex;color:inherit;cursor:pointer">'+ARW+'</button></div>'+(s?'<video src="'+s+'" controls playsinline autoplay style="display:block;width:100%;max-height:60vh;background:#000"></video>':'<div style="padding:60px 16px;text-align:center;color:var(--text-muted,#555)">This video is not available on this device.</div>')+'<div style="padding:14px 16px"><div style="font-size:20px;font-weight:700">'+ec(p.title)+'</div>'+(p.desc?'<div style="font-size:15px;line-height:1.5;margin-top:6px;color:var(--text-muted,#555)">'+ec(p.desc)+'</div>':'')+(c?'<div style="font-size:12px;color:var(--text-muted,#555);margin-top:14px">Sponsored</div><button type="button" class="pAd" style="margin-top:6px;width:100%;padding:14px;border:0;border-radius:12px;background:#0f0f0f;color:#fff;font-size:16px;font-weight:600;cursor:pointer">Visit '+ec(host)+' \u2197</button>':'')+'</div></div>';
+o.querySelector('.pBk').addEventListener('click',function(){pshow('long');});
+var ad=o.querySelector('.pAd');if(ad)ad.addEventListener('click',function(){window.open(url,'_blank','noopener');});
+}
 function psettings(){
 var BG='var(--page-bg,#f4f4f6)',CARD='var(--panel-bg,#fff)',MU='var(--text-muted,#666)';
 var CR_F=500,CR_V=10000;
@@ -5041,9 +5061,9 @@ var b=sp('Settings',function(){pshow();});
 b.innerHTML=card('<div style="display:flex;align-items:center;gap:16px;padding:18px"><div>'+avHtml({name:nm,uname:p.uname||'',photo:p.photo},56)+'</div><div style="min-width:0"><div style="font-size:20px;font-weight:600">'+ec(nm)+'</div><div style="font-size:14px;color:'+MU+';margin-top:2px">'+ec(em)+' \u00B7 Free</div></div></div>')+
 card('<div style="padding:20px 18px"><div style="font-size:20px;font-weight:700">Want more Saathi?</div><div style="font-size:17px;margin:6px 0 16px">Upgrade for more usage and capabilities.</div><button type="button" class="sUp" style="'+btnS()+'">Upgrade</button></div>')+
 card(row(I.user,'Account','acc')+row(I.card,'Billing','bil'))+
-card(row(I.star,'Creator page','cre',cr?ec(cr.name):'Create a page to start earning')+row(I4.dollar,'Ways to earn','promo','Promotions, ads, affiliate links')+row(I.bar,'Usage','use'))+
+card(row(I.star,'Creator page','cre',cr?ec(cr.name):'Create a page to start earning')+row(I4.dollar,'Ways to earn','promo','Promotions, ads, affiliate links')+row(I6.vid,'Post a video','pv','Share a video on your page')+row(I.bar,'Usage','use'))+
 (isOwner()?card(row(I5.ad,'Run a campaign','camp','Owner only')):'')+card(row(I2.pal,'Appearance','ap')+row(I.star,'Your Saathi','yo')+row(I2.brief,'Capabilities','cap')+row(I2.bell,'Notifications','nt')+row(I.shield,'Privacy','pri')+row(I2.heart,'Wellbeing','wb'))+card(row(I2.plug,'Connectors','con'))+card(row(I2.phone,'App','app')+row(I2.wave,'Voice and dictation','vo'))+card('<div class="sR" data-k="out" style="display:flex;align-items:center;gap:16px;padding:16px 18px;cursor:pointer;color:#b3261c"><span style="display:flex">'+ic(I2.out)+'</span><div style="font-size:18px">Sign out</div></div>');
-var F={acc:acc,bil:bil,cre:cre,use:use,pri:privh,ap:appr,yo:yours,cap:capa,nt:notif,wb:well,con:conn,app:appp,vo:voice,out:sout,promo:earn,camp:camps};
+var F={acc:acc,bil:bil,cre:cre,use:use,pri:privh,ap:appr,yo:yours,cap:capa,nt:notif,wb:well,con:conn,app:appp,vo:voice,out:sout,promo:earn,camp:camps,pv:postv};
 Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){F[e.getAttribute('data-k')]();});});
 b.querySelector('.sUp').addEventListener('click',plans);
 }
@@ -5347,6 +5367,28 @@ ds();sc.addEventListener('click',function(e){var x=e.target.closest('[data-c]');
 b.querySelector('.fGo').addEventListener('click',function(){var a=parseInt(d1.value,10),t=parseInt(d2.value,10);if(!(a>0)||!(t>0)){er(b,'Enter both budgets as numbers.');return;}if(t<a){er(b,'Total budget cannot be less than the daily budget.');return;}var x=gl(CK);x.push({name:S.name,url:S.url,type:S.type,head:S.head,desc:S.desc,tags:S.tags,ckind:S.ckind,banner:S.ckind==='banner'?S.banner:'',vlink:S.ckind==='video'?S.vlink:'',tap:S.tap,kw:S.kw,states:S.states,daily:a,total:t,status:S.status,created:Date.now()});gs(CK,x);tst('Campaign saved');camps();});
 }
 w1();
+}
+function postv(){
+var b=sp('Post a video',hub);if(gate(b))return;
+var S={key:'',name:''};
+var items=[];try{if(typeof galLocal==='function')items=(galLocal('video')||[]).slice(0,12);}catch(e){items=[];}
+var cs=gl('saathi_campaigns');
+var IS='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:'+CARD+';color:inherit;font-size:16px;margin:6px 0 14px;outline:none;font-family:inherit',LS='font-size:13px;font-weight:600;color:'+MU;
+b.innerHTML='<div style="'+LS+'">Pick one of your videos</div><div class="vG" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px"></div><div style="'+LS+'">Or paste a video link</div><input class="vL" placeholder="https://" autocomplete="off" autocapitalize="none" style="'+IS+'"><div style="'+LS+'">Title</div><input class="vT" maxlength="80" autocomplete="off" style="'+IS+'"><div style="'+LS+'">Description</div><textarea class="vD" rows="3" maxlength="300" style="'+IS+';resize:none"></textarea>'+(cs.length?'<div style="'+LS+'">Show an ad button under the video</div><select class="vC" style="'+IS+'"><option value="">No ad button</option>'+cs.map(function(c,i){return '<option value="'+i+'">'+ec(c.name)+' \u2192 '+ec(c.tap||c.url)+'</option>';}).join('')+'</select>':'')+'<div class="vE" style="color:#d32f2f;font-size:13px;min-height:18px;margin:0 0 10px"></div><button type="button" class="vGo" style="width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;font-size:16px;font-weight:700;cursor:pointer">Post video</button>';
+var G=b.querySelector('.vG'),L=b.querySelector('.vL');
+function err(t){b.querySelector('.vE').textContent=t;}
+function dg(){if(!items.length){G.style.display='block';G.innerHTML='<div style="font-size:14px;color:'+MU+'">No videos made in Saathi yet. You can paste a video link instead.</div>';return;}G.innerHTML=items.map(function(it,i){var on=S.key&&S.key===String(it.src).slice(-40);return '<div class="vI" data-i="'+i+'" style="border:2px solid '+(on?'#0f0f0f':'transparent')+';border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#111;cursor:pointer"><video src="'+it.src+(String(it.src).indexOf('data:')===0?'':'#t=0.1')+'" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;pointer-events:none"></video></div>';}).join('');Array.prototype.forEach.call(G.querySelectorAll('.vI'),function(e){e.addEventListener('click',function(){var it=items[+e.getAttribute('data-i')];S.key=String(it.src).slice(-40);S.name=it.name||'';L.value='';dg();});});}
+dg();
+L.addEventListener('input',function(){if(L.value){S.key='';S.name='';dg();}});
+b.querySelector('.vGo').addEventListener('click',function(){
+var l=L.value.trim(),t=b.querySelector('.vT').value.trim(),d=b.querySelector('.vD').value.trim(),cv=b.querySelector('.vC');
+if(!S.key&&!l){err('Pick a video or paste a link.');return;}
+if(l&&!/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(l)){err('Enter a valid link starting with http.');return;}
+if(!t){err('Please enter a title.');return;}
+var a=lsA('saathi_posts');a.unshift({title:t,desc:d,src:l?l:'',key:l?'':S.key,name:l?'':S.name,camp:cv?cv.value:'',created:Date.now()});
+try{localStorage.setItem('saathi_posts',JSON.stringify(a));}catch(e){err('Could not save. Try again.');return;}
+tst('Video posted');pshow('long');
+});
 }
 function sout(){cfm('Sign out','Remove your name, photo and ID details from this device? Your chats stay.','Sign out',function(){try{localStorage.removeItem('saathi_profile');localStorage.removeItem('saathi_following');}catch(e){}render();var pg=document.getElementById('saIdPg');if(pg)pg.remove();tst('Signed out');});}
 hub();
