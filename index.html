@@ -5042,7 +5042,7 @@ b.innerHTML=card('<div style="display:flex;align-items:center;gap:16px;padding:1
 card('<div style="padding:20px 18px"><div style="font-size:20px;font-weight:700">Want more Saathi?</div><div style="font-size:17px;margin:6px 0 16px">Upgrade for more usage and capabilities.</div><button type="button" class="sUp" style="'+btnS()+'">Upgrade</button></div>')+
 card(row(I.user,'Account','acc')+row(I.card,'Billing','bil'))+
 card(row(I.star,'Creator page','cre',cr?ec(cr.name):'Create a page to start earning')+row(I4.dollar,'Ways to earn','promo','Promotions, ads, affiliate links')+row(I.bar,'Usage','use'))+
-(isOwner()?card(row(I5.ad,'Run a campaign','camp','Owner only')+row(I7.tag,'Promote my product','ofr','Fixed budget, creators promote you')):'')+card(row(I2.pal,'Appearance','ap')+row(I.star,'Your Saathi','yo')+row(I2.brief,'Capabilities','cap')+row(I2.bell,'Notifications','nt')+row(I.shield,'Privacy','pri')+row(I2.heart,'Wellbeing','wb'))+card(row(I2.plug,'Connectors','con'))+card(row(I2.phone,'App','app')+row(I2.wave,'Voice and dictation','vo'))+card('<div class="sR" data-k="out" style="display:flex;align-items:center;gap:16px;padding:16px 18px;cursor:pointer;color:#b3261c"><span style="display:flex">'+ic(I2.out)+'</span><div style="font-size:18px">Sign out</div></div>');
+(isOwner()?card(row(I5.ad,'Run a campaign','camp','Owner only')):'')+card(row(I2.pal,'Appearance','ap')+row(I.star,'Your Saathi','yo')+row(I2.brief,'Capabilities','cap')+row(I2.bell,'Notifications','nt')+row(I.shield,'Privacy','pri')+row(I2.heart,'Wellbeing','wb'))+card(row(I2.plug,'Connectors','con'))+card(row(I2.phone,'App','app')+row(I2.wave,'Voice and dictation','vo'))+card('<div class="sR" data-k="out" style="display:flex;align-items:center;gap:16px;padding:16px 18px;cursor:pointer;color:#b3261c"><span style="display:flex">'+ic(I2.out)+'</span><div style="font-size:18px">Sign out</div></div>');
 var F={acc:acc,bil:bil,cre:cre,use:use,pri:privh,ap:appr,yo:yours,cap:capa,nt:notif,wb:well,con:conn,app:appp,vo:voice,out:sout,promo:earn,camp:camps,ofr:ofr};
 Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){F[e.getAttribute('data-k')]();});});
 b.querySelector('.sUp').addEventListener('click',plans);
@@ -5274,8 +5274,9 @@ var b=sp('Campaigns',hub);
 if(!isOwner()){b.innerHTML=card('<div style="padding:20px 18px;font-size:16px">This area is only for the Saathi owner.</div>');return;}
 var a=gl(CK);
 function chip(s){return '<span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;background:'+(s==='paused'?'#bdbdc4':'#0f0f0f')+';color:#fff">'+(s==='paused'?'Paused':'Ready')+'</span>';}
-b.innerHTML=card('<div class="cNw" style="padding:16px 18px;cursor:pointer;font-size:17px;font-weight:600;border-bottom:2px solid '+BG+'">+ New campaign</div>'+(a.length?a.map(function(c,i){return '<div class="cRw" data-i="'+i+'" style="padding:14px 18px;border-bottom:2px solid '+BG+';cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:17px;font-weight:600">'+ec(c.name)+'</div>'+chip(c.status)+'</div><div style="font-size:13px;color:'+MU+';margin-top:3px">'+ctype(c.type)+' \u00B7 '+mny(c.total,c.cur||'INR')+' budget</div></div>';}).join(''):'<div style="padding:16px 18px;font-size:15px;color:'+MU+'">No campaigns yet.</div>'))+note('Campaigns are saved on this device. Ads will start showing once the ad system is connected.');
+b.innerHTML=card('<div class="cNw" style="padding:16px 18px;cursor:pointer;font-size:17px;font-weight:600;border-bottom:2px solid '+BG+'">+ New campaign</div>'+(a.length?a.map(function(c,i){return '<div class="cRw" data-i="'+i+'" style="padding:14px 18px;border-bottom:2px solid '+BG+';cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:17px;font-weight:600">'+ec(c.name)+'</div>'+chip(c.status)+'</div><div style="font-size:13px;color:'+MU+';margin-top:3px">'+ctype(c.type)+' \u00B7 '+mny(c.total,c.cur||'INR')+' budget</div></div>';}).join(''):'<div style="padding:16px 18px;font-size:15px;color:'+MU+'">No campaigns yet.</div>'))+(myOffers().length?card(row(I7.tag,'My promotion offers','ofr',myOffers().length+' saved')):'')+note('Campaigns are saved on this device. Ads will start showing once the ad system is connected.');
 b.querySelector('.cNw').addEventListener('click',function(){cw();});
+Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){ofr();});});
 Array.prototype.forEach.call(b.querySelectorAll('.cRw'),function(e){e.addEventListener('click',function(){cdet(+e.getAttribute('data-i'));});});
 }
 function cdet(i){
@@ -5307,10 +5308,10 @@ b.querySelector('.fGo').addEventListener('click',function(){var nn=n.value.trim(
 }
 function w2(){
 var b=sp('New campaign',w1);
-var T=[['click','Click-based','\u20B91 fixed for every click on your ad.'],['view','Reach-based','Your ad is shown to everyone, no click needed. Sample rate \u20B940 per 1,000 views.'],['sale','Sale-based','10% commission, charged only on a successful sale.']];
+var T=[['click','Click-based','You pay only when someone clicks and your page opens. \u20B91 fixed for every click.'],['view','Reach-based','Your ad is shown to everyone, no click needed. You are charged for every view, so the more people see it, the more it costs.'],['sale','Sale-based','10% commission, charged only on a successful sale.'],['promo','Promote my product','Fixed budget. Creators make videos about your product. Your spend stops at the budget you set.']];
 b.innerHTML=stp(2)+'<div style="'+LS+';margin-bottom:10px">What do you want from this campaign?</div>'+T.map(function(t){var on=S.type===t[0];return '<div class="tC" data-t="'+t[0]+'" style="background:'+CARD+';border:2px solid '+(on?'#0f0f0f':'transparent')+';border-radius:16px;padding:16px 18px;margin-bottom:12px;cursor:pointer"><div style="font-size:18px;font-weight:700">'+t[1]+'</div><div style="font-size:15px;color:'+MU+';margin-top:4px">'+t[2]+'</div></div>';}).join('')+'<button type="button" class="fGo" style="'+GO+'">Next</button>';
 Array.prototype.forEach.call(b.querySelectorAll('.tC'),function(e){e.addEventListener('click',function(){S.type=e.getAttribute('data-t');w2();});});
-b.querySelector('.fGo').addEventListener('click',w3);
+b.querySelector('.fGo').addEventListener('click',function(){if(S.type==='promo')ofw();else w3();});
 }
 function w3(){
 var b=sp('New campaign',w2);
@@ -5370,7 +5371,7 @@ var I7={tag:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 
 var PK2='saathi_my_offers';
 function myOffers(){return gl(PK2);}
 function ofr(){
-var b=sp('Promote my product',hub);
+var b=sp('Promote my product',camps);
 if(!isOwner()){b.innerHTML=card('<div style="padding:20px 18px;font-size:16px">This area is for advertisers. It is only open to the Saathi owner for now.</div>');return;}
 var a=myOffers();
 b.innerHTML=note('Pay a fixed amount and let creators promote your product. Your spend stops at the budget you set.')+card('<div class="oNw" style="padding:16px 18px;cursor:pointer;font-size:17px;font-weight:600;border-bottom:2px solid '+BG+'">+ New promotion offer</div>'+(a.length?a.map(function(o,i){return '<div class="oRw" data-i="'+i+'" style="padding:14px 18px;border-bottom:2px solid '+BG+';cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:17px;font-weight:600">'+ec(o.brand)+'</div><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;background:#0f0f0f;color:#fff">'+usd(o.videos*o.pay+o.bonus)+'</span></div><div style="font-size:13px;color:'+MU+';margin-top:3px">'+o.videos+' videos \u00B7 '+o.creators+' creator'+(o.creators>1?'s':'')+' \u00B7 '+o.days+' days</div></div>';}).join(''):'<div style="padding:16px 18px;font-size:15px;color:'+MU+'">No offers yet.</div>'));
