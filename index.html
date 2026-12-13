@@ -5042,8 +5042,8 @@ b.innerHTML=card('<div style="display:flex;align-items:center;gap:16px;padding:1
 card('<div style="padding:20px 18px"><div style="font-size:20px;font-weight:700">Want more Saathi?</div><div style="font-size:17px;margin:6px 0 16px">Upgrade for more usage and capabilities.</div><button type="button" class="sUp" style="'+btnS()+'">Upgrade</button></div>')+
 card(row(I.user,'Account','acc')+row(I.card,'Billing','bil'))+
 card(row(I.star,'Creator page','cre',cr?ec(cr.name):'Create a page to start earning')+row(I4.dollar,'Ways to earn','promo','Promotions, ads, affiliate links')+row(I.bar,'Usage','use'))+
-(isOwner()?card(row(I5.ad,'Run a campaign','camp','Owner only')):'')+card(row(I2.pal,'Appearance','ap')+row(I.star,'Your Saathi','yo')+row(I2.brief,'Capabilities','cap')+row(I2.bell,'Notifications','nt')+row(I.shield,'Privacy','pri')+row(I2.heart,'Wellbeing','wb'))+card(row(I2.plug,'Connectors','con'))+card(row(I2.phone,'App','app')+row(I2.wave,'Voice and dictation','vo'))+card('<div class="sR" data-k="out" style="display:flex;align-items:center;gap:16px;padding:16px 18px;cursor:pointer;color:#b3261c"><span style="display:flex">'+ic(I2.out)+'</span><div style="font-size:18px">Sign out</div></div>');
-var F={acc:acc,bil:bil,cre:cre,use:use,pri:privh,ap:appr,yo:yours,cap:capa,nt:notif,wb:well,con:conn,app:appp,vo:voice,out:sout,promo:earn,camp:camps};
+(isOwner()?card(row(I5.ad,'Run a campaign','camp','Owner only')+row(I7.tag,'Promote my product','ofr','Fixed budget, creators promote you')):'')+card(row(I2.pal,'Appearance','ap')+row(I.star,'Your Saathi','yo')+row(I2.brief,'Capabilities','cap')+row(I2.bell,'Notifications','nt')+row(I.shield,'Privacy','pri')+row(I2.heart,'Wellbeing','wb'))+card(row(I2.plug,'Connectors','con'))+card(row(I2.phone,'App','app')+row(I2.wave,'Voice and dictation','vo'))+card('<div class="sR" data-k="out" style="display:flex;align-items:center;gap:16px;padding:16px 18px;cursor:pointer;color:#b3261c"><span style="display:flex">'+ic(I2.out)+'</span><div style="font-size:18px">Sign out</div></div>');
+var F={acc:acc,bil:bil,cre:cre,use:use,pri:privh,ap:appr,yo:yours,cap:capa,nt:notif,wb:well,con:conn,app:appp,vo:voice,out:sout,promo:earn,camp:camps,ofr:ofr};
 Array.prototype.forEach.call(b.querySelectorAll('.sR'),function(e){e.addEventListener('click',function(){F[e.getAttribute('data-k')]();});});
 b.querySelector('.sUp').addEventListener('click',plans);
 }
@@ -5365,6 +5365,36 @@ ds();sc.addEventListener('click',function(e){var x=e.target.closest('[data-c]');
 b.querySelector('.fGo').addEventListener('click',function(){var a=parseInt(d1.value,10),t=parseInt(d2.value,10);if(!(a>0)||!(t>0)){er(b,'Enter both budgets as numbers.');return;}if(t<a){er(b,'Total budget cannot be less than the daily budget.');return;}var x=gl(CK);x.push({name:S.name,url:S.url,type:S.type,head:S.head,desc:S.desc,tags:S.tags,ckind:S.ckind,banner:S.ckind==='banner'?S.banner:'',vlink:S.ckind==='video'?S.vlink:'',vid:S.ckind==='video'?(S.vid||''):'',tap:S.tap,kw:S.kw,states:S.states,daily:a,total:t,status:S.status,cur:S.cur==='INR'?'INR':'USD',created:Date.now()});gs(CK,x);tst('Campaign saved');camps();});
 }
 w1();
+}
+var I7={tag:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'};
+var PK2='saathi_my_offers';
+function myOffers(){return gl(PK2);}
+function ofr(){
+var b=sp('Promote my product',hub);
+if(!isOwner()){b.innerHTML=card('<div style="padding:20px 18px;font-size:16px">This area is for advertisers. It is only open to the Saathi owner for now.</div>');return;}
+var a=myOffers();
+b.innerHTML=note('Pay a fixed amount and let creators promote your product. Your spend stops at the budget you set.')+card('<div class="oNw" style="padding:16px 18px;cursor:pointer;font-size:17px;font-weight:600;border-bottom:2px solid '+BG+'">+ New promotion offer</div>'+(a.length?a.map(function(o,i){return '<div class="oRw" data-i="'+i+'" style="padding:14px 18px;border-bottom:2px solid '+BG+';cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:17px;font-weight:600">'+ec(o.brand)+'</div><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;background:#0f0f0f;color:#fff">'+usd(o.videos*o.pay+o.bonus)+'</span></div><div style="font-size:13px;color:'+MU+';margin-top:3px">'+o.videos+' videos \u00B7 '+o.creators+' creator'+(o.creators>1?'s':'')+' \u00B7 '+o.days+' days</div></div>';}).join(''):'<div style="padding:16px 18px;font-size:15px;color:'+MU+'">No offers yet.</div>'));
+b.querySelector('.oNw').addEventListener('click',function(){ofw();});
+Array.prototype.forEach.call(b.querySelectorAll('.oRw'),function(e){e.addEventListener('click',function(){var i=+e.getAttribute('data-i'),o=myOffers()[i];if(!o)return;cfm('Delete offer','Remove "'+ec(o.brand)+'" from this device?','Delete',function(){var x=myOffers();x.splice(i,1);gs(PK2,x);ofr();});});});
+}
+function ofw(){
+var b=sp('New promotion offer',ofr),IS='width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--border,#ccc);background:'+CARD+';color:inherit;font-size:16px;margin:6px 0 14px;outline:none;font-family:inherit',LS='font-size:13px;font-weight:600;color:'+MU;
+var COL=['#7c3aed','#ef6c00','#00897b','#1565c0','#c62828','#ad1457'];
+function fld(l,c,ph,mx,ex){return '<div style="'+LS+'">'+l+'</div><input class="'+c+'" '+(ph?'placeholder="'+ph+'" ':'')+'maxlength="'+(mx||40)+'" '+(ex||'')+'autocomplete="off" style="'+IS+'">';}
+b.innerHTML=fld('Brand name','o1')+fld('Product','o2','for example Skin-care cream')+'<div style="'+LS+'">What should creators do?</div><textarea class="o3" rows="3" maxlength="200" style="'+IS+';resize:none"></textarea>'+fld('Short name for the poster','o4','for example Glow Sale',16)+fld('Videos needed (per creator)','o5','',2,'inputmode="numeric" ')+fld('Pay per video ($)','o6','',6,'inputmode="numeric" ')+fld('Views needed (optional, 0 for none)','o7','',9,'inputmode="numeric" ')+fld('Bonus if views are reached ($, optional)','o8','',6,'inputmode="numeric" ')+fld('Creators needed','o9','',2,'inputmode="numeric" ')+fld('Followers needed (0 for none)','oA','',7,'inputmode="numeric" ')+fld('Runs for (days)','oB','',3,'inputmode="numeric" ')+'<div class="oS" style="background:'+CARD+';border-radius:16px;padding:14px 18px;margin:0 0 12px;font-size:15px"></div><div class="fE" style="color:#d32f2f;font-size:13px;min-height:18px;margin-bottom:10px"></div><button type="button" class="oGo" style="width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;font-size:16px;font-weight:700;cursor:pointer">Save offer</button>';
+function g(c){return b.querySelector('.'+c).value.trim();}
+function n(c){var v=parseInt(g(c),10);return isNaN(v)?0:v;}
+function sm(){var tot=(n('o5')*n('o6')+n('o8'))*Math.max(1,n('o9'));b.querySelector('.oS').innerHTML='Most you can spend: <b>'+usd(tot)+'</b> <span style="color:'+MU+'">(\u2014 each creator can earn up to '+usd(n('o5')*n('o6')+n('o8'))+')</span>';}
+sm();Array.prototype.forEach.call(b.querySelectorAll('input'),function(i){i.addEventListener('input',sm);});
+b.querySelector('.oGo').addEventListener('click',function(){
+var er=function(t){b.querySelector('.fE').textContent=t;};
+if(!g('o1')||!g('o2')){er('Please enter the brand and the product.');return;}
+if(!g('o3')){er('Please write what creators should do.');return;}
+if(!(n('o5')>0)||!(n('o6')>0)){er('Enter the videos needed and the pay per video.');return;}
+if(!(n('o9')>0)||!(n('oB')>0)){er('Enter how many creators you need and for how many days.');return;}
+if(n('o7')>0&&!(n('o8')>0)){er('Add a bonus amount for the views target.');return;}
+var x=myOffers();x.push({brand:g('o1'),product:g('o2'),task:g('o3'),poster:g('o4')||g('o1'),videos:n('o5'),pay:n('o6'),views:n('o7'),bonus:n('o8'),creators:n('o9'),fol:n('oA'),days:n('oB'),color:COL[x.length%COL.length],created:Date.now()});
+gs(PK2,x);tst('Offer saved');ofr();});
 }
 function sout(){cfm('Sign out','Remove your name, photo and ID details from this device? Your chats stay.','Sign out',function(){try{localStorage.removeItem('saathi_profile');localStorage.removeItem('saathi_following');}catch(e){}render();var pg=document.getElementById('saIdPg');if(pg)pg.remove();tst('Signed out');});}
 hub();
