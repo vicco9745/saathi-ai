@@ -5783,7 +5783,7 @@ Array.prototype.forEach.call(root.querySelectorAll('[data-m]'),function(b){b.cla
 Array.prototype.forEach.call(root.querySelectorAll('[data-z]'),function(b){b.classList.toggle('on',+b.getAttribute('data-z')===st.zoom);});
 Array.prototype.forEach.call(root.querySelectorAll('[data-k]'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===st.kind);});
 Array.prototype.forEach.call(root.querySelectorAll('[data-t]'),function(b){b.classList.toggle('on',!!st.tools[b.getAttribute('data-t')]);});
-root.querySelector('.fl').classList.toggle('on',!!st.torch);var ex=root.querySelector('.ex');ex.classList.toggle('open',!!st.ex);root.querySelector('.mm').innerHTML=st.ex?ic(IC.close,22):ic('<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',22);var fx=root.querySelector('.fx');fx.innerHTML=ic(IC.flash+(st.torch?'':'<path d="M3 3l18 18"/>'),22);fx.style.background=st.torch?'var(--acc)':'';
+root.querySelector('.fl').classList.toggle('on',!!st.torch);var ex=root.querySelector('.ex');ex.classList.toggle('open',!!st.ex);root.querySelector('.mm').innerHTML=st.ex?ic(IC.close,22):ic('<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',22);var fx=root.querySelector('.fx');fx.innerHTML=ic(IC.flash+(st.torch?'':'<path d="M3 3l18 18"/>'),22);fx.style.background=st.torch?'var(--acc)':'';fx.style.display=st.canTorch?'flex':'none';root.querySelector('.fl').style.visibility=st.canTorch?'visible':'hidden';
 root.querySelector('.shut').classList.toggle('rec',!!rec);
 vid.style.filter=fstr();
 vid.style.transform=(st.facing==='user'?'scaleX(-1) ':'')+'scale('+st.zoom+')';
@@ -5798,7 +5798,7 @@ stopS();
 var q=st.hd==='4k'?{width:{ideal:3840},height:{ideal:2160}}:{width:{ideal:1280},height:{ideal:720}};
 navigator.mediaDevices.getUserMedia({video:{facingMode:st.facing,width:q.width,height:q.height},audio:st.kind==='video'}).then(function(s){
 if(!root.classList.contains('on')){s.getTracks().forEach(function(t){t.stop();});return;}
-stream=s;vid.srcObject=s;try{vid.play();}catch(e){}st.torch=0;render();
+stream=s;vid.srcObject=s;try{vid.play();}catch(e){}st.torch=0;try{var tk=s.getVideoTracks()[0],cp=tk&&tk.getCapabilities?tk.getCapabilities():{};st.canTorch=!!cp.torch;}catch(e){st.canTorch=false;}render();
 }).catch(function(){tt('Camera permission was not given');});
 }
 function openCam(){build();root.classList.add('on');root.querySelector('.res').style.display='none';render();start();}
