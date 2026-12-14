@@ -5759,9 +5759,9 @@ var css='#saCam{--acc:#7c3aed;position:fixed;inset:0;z-index:2147483002;backgrou
 '#saCam .sht{position:absolute;inset:0;background:rgba(0,0,0,.5);display:none;z-index:6}#saCam .sp{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#111;border-radius:22px 22px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px);max-height:80%;overflow-y:auto}#saCam .sh{font-size:20px;font-weight:700;margin-bottom:6px}#saCam .sl{font-size:13px;font-weight:600;color:#666;margin:14px 0 8px}#saCam .sc{display:flex;flex-wrap:wrap;gap:8px}#saCam .sc button{padding:9px 16px;border-radius:18px;border:1.5px solid #bdbdc4;background:transparent;color:#111;font-size:14px;font-weight:600;cursor:pointer}#saCam .sc button.on{background:#111;border-color:#111;color:#fff}#saCam .sd{width:100%;margin-top:18px;padding:14px;border:0;border-radius:24px;background:#111;color:#fff;font-size:16px;font-weight:700;cursor:pointer}';
 function build(){
 if(root)return;
-var s=document.createElement('style');s.id='saCamCss';s.textContent=css;document.head.appendChild(s);
+var s=document.createElement('style');s.id='saCamCss';s.textContent=css+'#saCam.min .top,#saCam.min .tools,#saCam.min .zoom,#saCam.min .modes,#saCam.min .thumb,#saCam.min .flp{display:none}#saCam .mb,#saCam .mm{display:none;position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 36px);width:46px;height:46px;z-index:4}#saCam.min .mb,#saCam.min .mm{display:flex}#saCam .mb{left:28px}#saCam .mm{right:28px}#saCam.min .bot{justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.45))}';document.head.appendChild(s);
 root=document.createElement('div');root.id='saCam';
-root.innerHTML='<div class="vw"><video playsinline muted autoplay></video><div class="bgb"></div><div class="grd"></div></div><div class="top"><div style="display:flex;gap:8px"><button type="button" class="ib x">'+ic(IC.close)+'</button><button type="button" class="ib gr">'+ic(IC.gear)+'</button></div><div class="seg"><button type="button" data-m="ai">'+ic(IC.spark,15)+'Saathi AI</button><button type="button" data-m="social">'+ic(IC.users,15)+'Social</button></div><button type="button" class="ib fl">'+ic(IC.flash)+'</button></div><div class="tools"></div><div class="zoom"><button type="button" data-z="1">1x</button><button type="button" data-z="2">2x</button></div><div class="modes"><button type="button" data-k="photo">Photo</button><button type="button" data-k="video">Video</button></div><div class="bot"><div class="thumb"></div><button type="button" class="shut"><i></i></button><button type="button" class="ib flp" style="width:46px;height:46px">'+ic(IC.flip,22)+'</button></div><div class="cnt"></div><div class="res"></div><div class="sht"></div>';
+root.innerHTML='<div class="vw"><video playsinline muted autoplay></video><div class="bgb"></div><div class="grd"></div></div><div class="top"><div style="display:flex;gap:8px"><button type="button" class="ib x">'+ic(IC.close)+'</button><button type="button" class="ib gr">'+ic(IC.gear)+'</button></div><div class="seg"><button type="button" data-m="ai">'+ic(IC.spark,15)+'Saathi AI</button><button type="button" data-m="social">'+ic(IC.users,15)+'Social</button></div><button type="button" class="ib fl">'+ic(IC.flash)+'</button></div><div class="tools"></div><div class="zoom"><button type="button" data-z="1">1x</button><button type="button" data-z="2">2x</button></div><div class="modes"><button type="button" data-k="photo">Photo</button><button type="button" data-k="video">Video</button></div><div class="bot"><div class="thumb"></div><button type="button" class="shut"><i></i></button><button type="button" class="ib flp" style="width:46px;height:46px">'+ic(IC.flip,22)+'</button></div><div class="cnt"></div><button type="button" class="ib mb">'+ic('<polyline points="15 5 8 12 15 19"/>',24)+'</button><button type="button" class="ib mm">'+ic('<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',24)+'</button><div class="res"></div><div class="sht"></div>';
 document.body.appendChild(root);
 vid=root.querySelector('video');
 var T=[['ai','AI Filter',IC.wand],['beauty','Beauty',IC.smile],['portrait','Portrait',IC.person],['blur','Blur',IC.drop]];
@@ -5769,16 +5769,16 @@ root.querySelector('.tools').innerHTML=T.map(function(t){return '<button type="b
 ['touchstart','touchmove','touchend','pointerdown','mousedown','click','wheel'].forEach(function(ev){root.addEventListener(ev,function(e){e.stopPropagation();});});
 root.querySelector('.x').addEventListener('click',closeCam);
 root.querySelector('.gr').addEventListener('click',sheet);
-root.querySelector('.fl').addEventListener('click',torch);
+root.querySelector('.fl').addEventListener('click',torch);root.querySelector('.mb').addEventListener('click',closeCam);root.querySelector('.mm').addEventListener('click',sheet);
 root.querySelector('.flp').addEventListener('click',function(){st.facing=st.facing==='user'?'environment':'user';start();});
-Array.prototype.forEach.call(root.querySelectorAll('[data-m]'),function(b){b.addEventListener('click',function(){st.mode=b.getAttribute('data-m');render();});});
+Array.prototype.forEach.call(root.querySelectorAll('[data-m]'),function(b){b.addEventListener('click',function(){st.mode=b.getAttribute('data-m');if(st.mode==='ai'){st.tools={ai:0,beauty:0,portrait:0,blur:0};st.effect='none';st.zoom=1;if(st.kind==='video'){st.kind='photo';start();}}render();});});
 Array.prototype.forEach.call(root.querySelectorAll('[data-z]'),function(b){b.addEventListener('click',function(){st.zoom=+b.getAttribute('data-z');render();});});
 Array.prototype.forEach.call(root.querySelectorAll('[data-k]'),function(b){b.addEventListener('click',function(){if(rec)return;var k=b.getAttribute('data-k');if(k===st.kind)return;st.kind=k;render();start();});});
 Array.prototype.forEach.call(root.querySelectorAll('[data-t]'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-t');st.tools[k]=st.tools[k]?0:1;if(st.tools[k]&&k==='portrait')st.tools.blur=0;if(st.tools[k]&&k==='blur')st.tools.portrait=0;render();});});
 root.querySelector('.shut').addEventListener('click',shoot);
 }
 function render(){
-root.classList.toggle('soc',st.mode==='social');
+root.classList.toggle('soc',st.mode==='social');root.classList.toggle('min',st.mode==='ai');
 Array.prototype.forEach.call(root.querySelectorAll('[data-m]'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===st.mode);});
 Array.prototype.forEach.call(root.querySelectorAll('[data-z]'),function(b){b.classList.toggle('on',+b.getAttribute('data-z')===st.zoom);});
 Array.prototype.forEach.call(root.querySelectorAll('[data-k]'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===st.kind);});
@@ -5854,13 +5854,14 @@ var a=document.createElement('a');a.href=url;a.download='saathi-'+Date.now()+(ki
 function sheet(){
 var s=root.querySelector('.sht');s.style.display='block';
 function ch(label,list,cur,key){return '<div class="sl">'+label+'</div><div class="sc">'+list.map(function(x){return '<button type="button" data-key="'+key+'" data-v="'+x[1]+'" class="'+(String(cur)===String(x[1])?'on':'')+'">'+x[0]+'</button>';}).join('')+'</div>';}
-s.innerHTML='<div class="sp"><div class="sh">Camera settings</div>'+ch('Timer',[['Off',0],['3 s',3],['10 s',10]],st.timer,'timer')+ch('Grid',[['Off',0],['On',1]],st.grid,'grid')+ch('Quality',[['HD','720'],['4K','4k']],st.hd,'hd')+ch('Effects',[['None','none'],['Warm','warm'],['Cool','cool'],['B&amp;W','bw'],['Vivid','vivid']],st.effect,'effect')+'<button type="button" class="sd">Done</button></div>';
+s.innerHTML='<div class="sp"><div class="sh">Camera settings</div>'+(st.mode==='ai'?'<div class="sl">Camera</div><div class="sc"><button type="button" data-act="flip">Flip camera</button><button type="button" data-act="flash">Flash</button><button type="button" data-act="social">Social camera</button></div>':'')+ch('Timer',[['Off',0],['3 s',3],['10 s',10]],st.timer,'timer')+ch('Grid',[['Off',0],['On',1]],st.grid,'grid')+ch('Quality',[['HD','720'],['4K','4k']],st.hd,'hd')+(st.mode==='social'?ch('Effects',[['None','none'],['Warm','warm'],['Cool','cool'],['B&amp;W','bw'],['Vivid','vivid']],st.effect,'effect'):'')+'<button type="button" class="sd">Done</button></div>';
 Array.prototype.forEach.call(s.querySelectorAll('[data-key]'),function(b){b.addEventListener('click',function(){
 var k=b.getAttribute('data-key'),v=b.getAttribute('data-v');
 if(k==='timer'||k==='grid')st[k]=+v;else st[k]=v;
 render();sheet();if(k==='hd')start();
 });});
 s.querySelector('.sd').addEventListener('click',function(){s.style.display='none';});
+Array.prototype.forEach.call(s.querySelectorAll('[data-act]'),function(b){b.addEventListener('click',function(){var a=b.getAttribute('data-act');if(a==='flip'){st.facing=st.facing==='user'?'environment':'user';s.style.display='none';start();}else if(a==='flash'){torch();}else{st.mode='social';s.style.display='none';render();}});});
 }
 document.addEventListener('click',function(e){
 var t=e.target.closest&&e.target.closest('#addCamera');if(!t)return;
