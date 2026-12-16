@@ -1872,7 +1872,7 @@ def _sa_tavily(query, k, n=5):
     import json, urllib.request
     req = urllib.request.Request(
         "https://api.tavily.com/search",
-        data=json.dumps({"query": query, "max_results": n, "search_depth": "basic", "include_images": True}).encode("utf-8"),
+        data=json.dumps({"query": query, "max_results": n, "search_depth": "basic", "include_images": True, "include_image_descriptions": True}).encode("utf-8"),
         headers={"Content-Type": "application/json", "Authorization": "Bearer " + k},
     )
     return json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8", "ignore"))
@@ -1885,6 +1885,30 @@ def _sa_imgs(d):
         if isinstance(u, str) and u.startswith("http") and not u.lower().endswith(".svg"):
             out.append(u)
     return out
+
+
+def _sa_key(name):
+    import re
+    t = re.findall(r"[a-z0-9]+", (name or "").lower())
+    return "".join(t[-2:]) if t else ""
+
+
+def _sa_has(text, key):
+    import re
+    if not key:
+        return True
+    return key in re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def _sa_pick_img(d, key):
+    for im in d.get("images", []) or []:
+        if isinstance(im, dict):
+            u, ds = im.get("url", ""), im.get("description", "") or ""
+        else:
+            u, ds = im, ""
+        if isinstance(u, str) and u.startswith("http") and not u.lower().endswith(".svg") and _sa_has(ds + " " + u, key):
+            return u
+    return ""
 
 
 def _sa_products(a):
@@ -1928,19 +1952,20 @@ def saathi_cards(body: _CardReq, key=Depends(require_api_key)):
             except Exception as e:
                 print("[cards] error: %r" % (e,))
                 return None
-            imgs = _sa_imgs(d)
-            if not imgs:
+            key = _sa_key(p["name"])
+            img = _sa_pick_img(d, key)
+            if not img:
                 return None
             shop, info = "", ""
             for r in d.get("results", []) or []:
                 u = r.get("url", "") or ""
-                if not u:
+                if not u or not _sa_has((r.get("title", "") or "") + " " + u, key):
                     continue
                 if any(s in u for s in _SA_SHOP):
                     shop = shop or u
                 else:
                     info = info or u
-            return {"name": p["name"], "image": imgs[0], "points": [p["text"]] if p["text"] else [], "price": p["price"], "buy": shop, "url": info or shop}
+            return {"name": p["name"], "image": img, "points": [p["text"]] if p["text"] else [], "price": p["price"], "buy": shop, "url": info or shop}
         with ThreadPoolExecutor(max_workers=3) as ex:
             res = [c for c in ex.map(one, prods) if c]
         if res:
