@@ -1862,48 +1862,109 @@ def _site_check_report(html):
 # --- SAATHI CARDS ---
 class _CardReq(BaseModel):
     q: str = ""
+    a: str = ""
+
+
+_SA_SHOP = ("amazon.", "flipkart.", "croma.", "reliancedigital.", "vijaysales.", "tatacliq.", "snapdeal.", "meesho.")
+
+
+def _sa_tavily(query, k, n=5):
+    import json, urllib.request
+    req = urllib.request.Request(
+        "https://api.tavily.com/search",
+        data=json.dumps({"query": query, "max_results": n, "search_depth": "basic", "include_images": True}).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + k},
+    )
+    return json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8", "ignore"))
+
+
+def _sa_imgs(d):
+    out = []
+    for im in d.get("images", []) or []:
+        u = im.get("url") if isinstance(im, dict) else im
+        if isinstance(u, str) and u.startswith("http") and not u.lower().endswith(".svg"):
+            out.append(u)
+    return out
+
+
+def _sa_products(a):
+    import re
+    pat = re.compile(r"(?:₹|Rs\.?|INR)\s?\d[\d,]*|\d[\d,]*\s?(?:₹|रुपये|रुपए|Rs\.?)")
+    items, seen = [], set()
+    for line in (a or "").split("\n"):
+        m = re.search(r"\*\*([^*\n]{2,50})\*\*", line)
+        if not m:
+            continue
+        name = m.group(1).strip(" :-")
+        if not name or name.isdigit() or len(name.split()) > 6 or name.lower() in seen:
+            continue
+        rest = line.replace(m.group(0), "", 1)
+        pm = pat.search(rest)
+        if not pm:
+            continue
+        num = re.search(r"\d[\d,]*", pm.group(0)).group(0)
+        rest = re.sub(r"\*+", "", pat.sub("", rest)).strip()
+        rest = re.sub(r"\s*(लगभग|approx\.?|about|around)\s*[-–—:]*\s*$", "", rest, flags=re.I)
+        rest = rest.strip(" -–—:•,.")[:140]
+        seen.add(name.lower())
+        items.append({"name": name, "price": "₹" + num, "text": rest})
+        if len(items) >= 3:
+            break
+    return items
 
 
 @app.post("/v1/cards")
 def saathi_cards(body: _CardReq, key=Depends(require_api_key)):
-    import os, re, json, urllib.request, urllib.parse
-    q = (body.q or "").strip()
+    import os, re, urllib.parse
+    from concurrent.futures import ThreadPoolExecutor
+    k = os.environ.get("TAVILY_API_KEY") or os.environ.get("TAVILY_KEY") or ""
+    if not k:
+        return {"cards": []}
+    prods = _sa_products(body.a)
+    if prods:
+        def one(p):
+            try:
+                d = _sa_tavily(p["name"] + " price buy India", k, 5)
+            except Exception as e:
+                print("[cards] error: %r" % (e,))
+                return None
+            imgs = _sa_imgs(d)
+            if not imgs:
+                return None
+            shop, info = "", ""
+            for r in d.get("results", []) or []:
+                u = r.get("url", "") or ""
+                if not u:
+                    continue
+                if any(s in u for s in _SA_SHOP):
+                    shop = shop or u
+                else:
+                    info = info or u
+            return {"name": p["name"], "image": imgs[0], "points": [p["text"]] if p["text"] else [], "price": p["price"], "buy": shop, "url": info or shop}
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            res = [c for c in ex.map(one, prods) if c]
+        if res:
+            return {"cards": res}
+    q = (body.q or "").strip()[:200]
     if len(q) < 4 or len(q.split()) < 2:
-        return {"card": None}
+        return {"cards": []}
     try:
         from ichat_ai.response_engine import _is_feel_chat
         if _is_feel_chat(q):
-            return {"card": None}
+            return {"cards": []}
     except Exception:
         pass
-    k = os.environ.get("TAVILY_API_KEY") or os.environ.get("TAVILY_KEY") or ""
-    if not k:
-        return {"card": None}
     try:
-        req = urllib.request.Request(
-            "https://api.tavily.com/search",
-            data=json.dumps({"query": q, "max_results": 4, "search_depth": "basic", "include_images": True}).encode("utf-8"),
-            headers={"Content-Type": "application/json", "Authorization": "Bearer " + k},
-        )
-        d = json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8", "ignore"))
+        d = _sa_tavily(q, k, 4)
     except Exception as e:
         print("[cards] error: %r" % (e,))
-        return {"card": None}
-    imgs = []
-    for im in d.get("images", []) or []:
-        u = im.get("url") if isinstance(im, dict) else im
-        if isinstance(u, str) and u.startswith("http") and not u.lower().endswith(".svg"):
-            imgs.append(u)
+        return {"cards": []}
+    imgs = _sa_imgs(d)
     rs = d.get("results", []) or []
     if not imgs or not rs:
-        return {"card": None}
+        return {"cards": []}
     r0 = rs[0]
     name = re.split(r"\s[-|:]\s", (r0.get("title") or q))[0].strip()[:60] or q[:60]
     first = re.sub(r"\s+", " ", (r0.get("content") or "")).strip()
     pts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", first) if 25 <= len(s.strip()) <= 140][:2]
-    pat = re.compile(r"(?:Rs\.?|INR|\$)\s?\d[\d,]*(?:\.\d+)?|\u20b9\s?\d[\d,]*(?:\.\d+)?")
-    hits = [pat.search(x.get("content") or "") for x in rs[:3]]
-    hits = [m for m in hits if m]
-    price = hits[0].group(0) if len(hits) >= 2 else ""
-    buy = ("https://www.google.com/search?tbm=shop&q=" + urllib.parse.quote(name)) if price else ""
-    return {"card": {"name": name, "image": imgs[0], "images": imgs[:3], "points": pts, "price": price, "buy": buy, "url": r0.get("url", "")}}
+    return {"cards": [{"name": name, "image": imgs[0], "points": pts, "price": "", "buy": "", "url": r0.get("url", "")}]}
