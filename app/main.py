@@ -1857,3 +1857,53 @@ def _site_check_report(html):
         return out
     except Exception:
         return "\n\n(Chrome jaanch nahi ho paayi: Chrome server abhi jaag raha hai ya vyast hai.)"
+
+
+# --- SAATHI CARDS ---
+class _CardReq(BaseModel):
+    q: str = ""
+
+
+@app.post("/v1/cards")
+def saathi_cards(body: _CardReq, key=Depends(require_api_key)):
+    import os, re, json, urllib.request, urllib.parse
+    q = (body.q or "").strip()
+    if len(q) < 4 or len(q.split()) < 2:
+        return {"card": None}
+    try:
+        from ichat_ai.response_engine import _is_feel_chat
+        if _is_feel_chat(q):
+            return {"card": None}
+    except Exception:
+        pass
+    k = os.environ.get("TAVILY_API_KEY") or os.environ.get("TAVILY_KEY") or ""
+    if not k:
+        return {"card": None}
+    try:
+        req = urllib.request.Request(
+            "https://api.tavily.com/search",
+            data=json.dumps({"query": q, "max_results": 4, "search_depth": "basic", "include_images": True}).encode("utf-8"),
+            headers={"Content-Type": "application/json", "Authorization": "Bearer " + k},
+        )
+        d = json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8", "ignore"))
+    except Exception as e:
+        print("[cards] error: %r" % (e,))
+        return {"card": None}
+    imgs = []
+    for im in d.get("images", []) or []:
+        u = im.get("url") if isinstance(im, dict) else im
+        if isinstance(u, str) and u.startswith("http") and not u.lower().endswith(".svg"):
+            imgs.append(u)
+    rs = d.get("results", []) or []
+    if not imgs or not rs:
+        return {"card": None}
+    r0 = rs[0]
+    name = re.split(r"\s[-|:]\s", (r0.get("title") or q))[0].strip()[:60] or q[:60]
+    first = re.sub(r"\s+", " ", (r0.get("content") or "")).strip()
+    pts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", first) if 25 <= len(s.strip()) <= 140][:2]
+    pat = re.compile(r"(?:Rs\.?|INR|\$)\s?\d[\d,]*(?:\.\d+)?|\u20b9\s?\d[\d,]*(?:\.\d+)?")
+    hits = [pat.search(x.get("content") or "") for x in rs[:3]]
+    hits = [m for m in hits if m]
+    price = hits[0].group(0) if len(hits) >= 2 else ""
+    buy = ("https://www.google.com/search?tbm=shop&q=" + urllib.parse.quote(name)) if price else ""
+    return {"card": {"name": name, "image": imgs[0], "images": imgs[:3], "points": pts, "price": price, "buy": buy, "url": r0.get("url", "")}}
