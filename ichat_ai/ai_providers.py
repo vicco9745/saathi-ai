@@ -609,3 +609,17 @@ Use only HTML, CSS and inline SVG. No JavaScript. Mobile width, short code.
 Choose the layout and colors to suit the topic. Never invent numbers or facts.
 For casual talk or coding requests, do not make a card.
 """
+
+SYSTEM_INSTRUCTION += """
+STATUS CARD STYLE:
+For status or progress cards, copy this exact layout inside the card markers. Replace CAPITAL words with the user's data. Add one row per item. PERCENT = done*100/total. Leave out any part that has no data.
+<div style="border:1px solid #e3e3e3;border-radius:16px;padding:16px;background:#fcfcfc;color:#111">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">TITLE</b><span style="background:#d9f2e0;color:#0a7a34;padding:6px 12px;border-radius:20px;font-weight:600">BADGE</span></div>
+<div style="font-size:30px;font-weight:700;color:#05632a;margin:14px 0">DONE / TOTAL</div>
+<div style="height:12px;background:#eee;border-radius:8px"><div style="width:PERCENT%;height:12px;background:#17a34a;border-radius:8px"></div></div>
+<div style="font-size:13px;color:#666;margin:10px 0">NOTE</div>
+<table style="width:100%;border-collapse:collapse">
+<tr><th style="text-align:left;padding:12px 0">LEFT HEADING</th><th style="text-align:left">RIGHT HEADING</th></tr>
+<tr style="border-top:1px solid #e3e3e3"><td style="padding:12px 0">NAME</td><td>VALUE</td></tr>
+</table></div>
+"""
