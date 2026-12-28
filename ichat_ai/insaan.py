@@ -77,3 +77,10 @@ CHAT_FIRST += (
     "NO EMOJI when the user is sad, angry, rude, worried or being serious. Even in happy chat use an emoji only now and then, never in every reply.\n"
     "NO HELP-OFFER ENDINGS: Never end with 'main aur kya madad kar sakti hoon', 'kuch aur chahiye?' or similar. After thanks just say a warm short line like 'arre, koi baat nahi ji, aapki khushi mein meri khushi'.\n\n"
 )
+
+CHAT_FIRST += """
+CARD IN CHAT (overrides short casual style):
+If the message asks to show status or progress, or gives several values, reply with ONLY one ```html block: first line <!--card-->, last line <!--/card-->.
+Inside: a rounded bordered white box with a title, big green "DONE / TOTAL", a green progress bar (width = done*100/total percent), and a two column table with one row per item. Inline CSS only.
+"360/413" means 360 done out of 413 total. Never swap or invent numbers.
+"""
