@@ -14,7 +14,7 @@ js = r"""<script id="saCardHtml">
     var m = d.body.textContent.match(/(\d+)\s*\/\s*(\d+)/);
     var rows = Array.from(d.querySelectorAll("tr")).map(function(r){
       return Array.from(r.querySelectorAll("td")).map(function(c){ return c.textContent.trim(); });
-    }).filter(function(c){ return c.length === 2; });
+    }).filter(function(c){ return c.length === 2 && !/^progress$/i.test(c[0]); });
     if (!m || !rows.length || !+m[2]) return t;
     var h = hash(t), v = h % 3;
     var c = [["#083f4a","#0f766e"],["#1e1b4b","#4f46e5"],["#3b0a45","#a21caf"]][(h >> 3) % 3];
@@ -52,6 +52,30 @@ js = r"""<script id="saCardHtml">
     while (e) { if (!e.querySelector("button,svg,iframe") && e.textContent.trim() && !/^(html|code)$/i.test(e.textContent.trim())) out.push(e); e = e[way]; }
     return way === "previousElementSibling" ? out.reverse() : out;
   }
+  function words(t){
+    var d = new DOMParser().parseFromString(t, "text/html"), all = d.body.textContent;
+    var m = all.match(/(\d+)\s*\/\s*(\d+)/);
+    if (!m || !+m[2] || !/[\u0900-\u097F]/.test(all)) return null;
+    var rows = Array.from(d.querySelectorAll("tr")).map(function(r){ return Array.from(r.querySelectorAll("td")).map(function(c){ return c.textContent.trim(); }); }).filter(function(c){ return c.length === 2; });
+    function find(x){ return rows.filter(function(c){ return x.test(c[0]); })[0]; }
+    var ep = find(/^epoch$/i), loss = find(/loss/i), left = m[2] - m[1], pc = m[1] / m[2] * 100;
+    var name = ep ? "Epoch " + ep[1] : "यह काम";
+    var first = left <= 0 ? "बहुत बढ़िया! " + name + " पूरा हो गया है।" : pc >= 90 ? "बहुत बढ़िया! " + name + " अब लगभग पूरा होने वाला है।" : pc >= 50 ? "अच्छी प्रगति है! " + name + " आधे से ज़्यादा हो चुका है।" : name + " अभी चल रहा है। यह रही स्थिति।";
+    var bad = rows.filter(function(c){ return /^fail$/i.test(c[1]); }).map(function(c){ return c[0]; });
+    var pass = rows.filter(function(c){ return /^pass$/i.test(c[1]); }).length;
+    var last = left > 0 ? "अब सिर्फ़ " + left + " बाकी हैं। " : "";
+    if (bad.length) last += bad.join(", ") + " FAIL है, पहले इसे देखना होगा। ";
+    else if (pass) last += "जो जाँच आपने भेजीं, वे सब PASS हैं। ";
+    if (loss) last += "हाल का Loss " + loss[1] + " है। ";
+    return [first, last + "अगला आउटपुट आए तो भेजिए, मैं नई स्थिति दिखा दूँगी।"];
+  }
+  function para(node, where, text){
+    var e = document.createElement("div");
+    e.style.cssText = "padding:10px 4px;line-height:1.7";
+    e.textContent = text;
+    node[where](e);
+    return e;
+  }
   function show(box, t){
     var seen = sessionStorage.getItem("sa_card_" + hash(t));
     sessionStorage.setItem("sa_card_" + hash(t), "1");
@@ -65,8 +89,10 @@ js = r"""<script id="saCardHtml">
       + (seen ? "*{animation:none!important}" : "");
     var doc = "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data: https:\"><style>" + css + "</style>" + design(t);
     box.after(f);
+    var before = around(box, "previousElementSibling"), after = around(f, "nextElementSibling"), w = words(t);
+    if (w && !before.length) before = [para(box, "before", w[0])];
+    if (w && !after.length) after = [para(f, "after", w[1])];
     if (seen) { f.srcdoc = doc; return; }
-    var before = around(box, "previousElementSibling"), after = around(f, "nextElementSibling");
     before.concat(after).forEach(function(e){ e.style.display = "none"; });
     type(before, function(){
       f.srcdoc = doc;
