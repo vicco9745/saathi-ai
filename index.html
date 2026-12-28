@@ -7217,5 +7217,16 @@ document.addEventListener('click',function(e){if(!e.isTrusted)return;var el=e.ta
 </script>
 <style id="saEdge">html.sa-edge :has(> .composer){padding-bottom:14px!important}html.sa-edge :has(> #hamburgerBtn){transform:translateY(24px)}</style>
 <script id="saEdge">if(navigator.userAgent.indexOf("SaathiEdge")>-1){var f=function(){document.documentElement.classList.toggle("sa-edge",innerHeight>screen.height*0.75)};addEventListener("resize",f);f()}</script>
+<script id="saHead">
+if(navigator.userAgent.indexOf("SaathiEdge")>-1) setInterval(function(){
+  document.querySelectorAll("button").forEach(function(b){
+    var r = b.getBoundingClientRect();
+    if (r.width < 36 || r.top < 0 || r.top >= 24 || r.left < innerWidth * 0.6) return;
+    for (var e = b.parentElement; e && e !== document.body; e = e.parentElement)
+      if (/auto|scroll/.test(getComputedStyle(e).overflowY)) return;
+    b.style.translate = "0 24px";
+  });
+}, 300);
+</script>
 </body>
 </html>
