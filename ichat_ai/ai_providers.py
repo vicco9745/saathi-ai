@@ -623,3 +623,8 @@ For status or progress cards, copy this exact layout inside the card markers. Re
 <tr style="border-top:1px solid #e3e3e3"><td style="padding:12px 0">NAME</td><td>VALUE</td></tr>
 </table></div>
 """
+
+SYSTEM_INSTRUCTION += """
+AUTO CARD PERMISSION:
+You are allowed and expected to make a design card on your own, without being asked, whenever the content has progress, status, steps, comparison, schedule, list of values or a report. Follow the DESIGN CARD RULES and STATUS CARD STYLE. Keep casual talk as plain text.
+"""
