@@ -7202,21 +7202,25 @@ setInterval(function(){
   });
 }, 400);
 </script>
+<style id="saSmallRound">html #hamburgerBtn,html #allChatsBack,html #callMenuBtn,html body .sa-white,html body .sa-round{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important}</style>
 <script id="saCardHtml">
 (function(){
   var A = "<!--" + "card-->", B = "<!--" + "/card-->";
-  function has(el){
-    var t = el.textContent.trim();
-    return t.startsWith(A) && t.indexOf(B) > 0;
-  }
-  function draw(){
-    document.querySelectorAll("div,p,pre,code,span").forEach(function(el){
+  var skip = /^(SCRIPT|STYLE|IFRAME|TEXTAREA)$/;
+  function has(e){ return !skip.test(e.tagName) && e.textContent.indexOf(A) > -1; }
+  setInterval(function(){
+    document.querySelectorAll("body *").forEach(function(el){
       if (!has(el) || Array.from(el.children).some(has)) return;
-      var box = el.closest(".code-block,.codeblock,pre") || el;
+      while (el && el !== document.body && el.textContent.indexOf("</") < 0) el = el.parentElement;
+      if (!el || el === document.body) return;
+      var box = el.closest("pre,.code-block,.codeblock") || el;
+      while (box.parentElement && box.parentElement.textContent.trim().replace(/^(html|code)/i, "").trim() === box.textContent.trim()) box = box.parentElement;
       if (box.dataset.sc) return;
+      var t = el.textContent.slice(el.textContent.indexOf(A));
+      if (t.indexOf(B) > -1) t = t.slice(0, t.indexOf(B));
+      if (!/<(div|table|html)/i.test(t)) return;
+      if (box._t !== t) { box._t = t; return; }
       box.dataset.sc = "1";
-      var t = el.textContent.trim();
-      t = t.slice(0, t.indexOf(B) + B.length);
       var f = document.createElement("iframe");
       f.setAttribute("sandbox", "allow-same-origin");
       f.style.cssText = "width:100%;border:0;display:block;height:120px";
@@ -7225,14 +7229,8 @@ setInterval(function(){
         + "<style>*{box-sizing:border-box}body{margin:0;display:flow-root;font-family:sans-serif;overflow-wrap:anywhere}img,table,svg{max-width:100%}</style>" + t;
       box.style.display = "none";
       box.after(f);
-      var n = f.nextElementSibling;
-      if (n && n.textContent.trim() === "Code") n.style.display = "none";
     });
-  }
-  var timer;
-  new MutationObserver(function(){ clearTimeout(timer); timer = setTimeout(draw, 250); })
-    .observe(document.body, {childList:true, subtree:true, characterData:true});
-  draw();
+  }, 900);
 })();
 </script>
 <style id="saEdge">html.sa-edge :has(> .composer){padding-bottom:14px!important}html.sa-edge :has(> #hamburgerBtn){transform:translateY(24px)}</style>
@@ -7250,6 +7248,5 @@ setInterval(function(){
   put();
 })();
 </script>
-<style id="saSmallRound">html #hamburgerBtn,html #allChatsBack,html #callMenuBtn,html body .sa-white,html body .sa-round{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important}</style>
 </body>
 </html>
