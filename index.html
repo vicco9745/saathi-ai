@@ -7182,7 +7182,18 @@ o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.09);}catch(e){}}
 document.addEventListener('pointerdown',function(){ac();},{passive:true,capture:true});
 document.addEventListener('click',function(e){if(!e.isTrusted)return;var el=e.target&&e.target.closest?e.target.closest('button,[role="button"],a[href],.icon-btn,summary,input[type="button"],input[type="submit"]'):null;if(!el||el.disabled)return;var n=Date.now();if(n-last<60)return;last=n;try{if(navigator.vibrate)navigator.vibrate(35);}catch(e){}},true);
 })();
-</script><script id="saCardHtml">
+</script><script id="saHead">
+if(navigator.userAgent.indexOf("SaathiEdge")>-1) setInterval(function(){
+  document.querySelectorAll("button").forEach(function(b){
+    var r = b.getBoundingClientRect();
+    if (r.width < 36 || r.top < 0 || r.top >= 24 || r.left < innerWidth * 0.6) return;
+    for (var e = b.parentElement; e && e !== document.body; e = e.parentElement)
+      if (/auto|scroll/.test(getComputedStyle(e).overflowY)) return;
+    b.style.translate = "0 24px";
+  });
+}, 300);
+</script>
+<script id="saCardHtml">
 (function(){
   var A = "<!--" + "card-->", B = "<!--" + "/card-->";
   function has(el){
@@ -7217,16 +7228,11 @@ document.addEventListener('click',function(e){if(!e.isTrusted)return;var el=e.ta
 </script>
 <style id="saEdge">html.sa-edge :has(> .composer){padding-bottom:14px!important}html.sa-edge :has(> #hamburgerBtn){transform:translateY(24px)}</style>
 <script id="saEdge">if(navigator.userAgent.indexOf("SaathiEdge")>-1){var f=function(){document.documentElement.classList.toggle("sa-edge",innerHeight>screen.height*0.75)};addEventListener("resize",f);f()}</script>
-<script id="saHead">
-if(navigator.userAgent.indexOf("SaathiEdge")>-1) setInterval(function(){
-  document.querySelectorAll("button").forEach(function(b){
-    var r = b.getBoundingClientRect();
-    if (r.width < 36 || r.top < 0 || r.top >= 24 || r.left < innerWidth * 0.6) return;
-    for (var e = b.parentElement; e && e !== document.body; e = e.parentElement)
-      if (/auto|scroll/.test(getComputedStyle(e).overflowY)) return;
-    b.style.translate = "0 24px";
-  });
-}, 300);
+<script id="saMenuIcon">
+(function(){
+  var b = document.getElementById("hamburgerBtn");
+  if (b) b.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h11"/></svg>';
+})();
 </script>
 </body>
 </html>
