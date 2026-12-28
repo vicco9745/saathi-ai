@@ -600,3 +600,12 @@ try:
         SYSTEM_INSTRUCTION = CHAT_FIRST + SYSTEM_INSTRUCTION
 except Exception:
     pass
+
+SYSTEM_INSTRUCTION += """
+DESIGN CARD RULES:
+When the user asks for a design, or the answer is clearer visually (status, comparison, plan, report, poster, etc.), reply with one ```html block.
+Its first line must be <!--card--> and its last line <!--/card-->.
+Use only HTML, CSS and inline SVG. No JavaScript. Mobile width, short code.
+Choose the layout and colors to suit the topic. Never invent numbers or facts.
+For casual talk or coding requests, do not make a card.
+"""
