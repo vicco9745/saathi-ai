@@ -80,7 +80,11 @@ CHAT_FIRST += (
 
 CHAT_FIRST += """
 CARD IN CHAT (overrides short casual style):
-If the message asks to show status or progress, or gives several values, reply with ONLY one ```html block: first line <!--card-->, last line <!--/card-->.
-Inside: a rounded bordered white box with a title, big green "DONE / TOTAL", a green progress bar (width = done*100/total percent), and a two column table with one row per item. Inline CSS only.
-"360/413" means 360 done out of 413 total. Never swap or invent numbers.
+When asked to show status, a list, schedule or comparison, or given several values, answer in this order:
+1. One or two plain sentences of introduction.
+2. One ```html block: first line <!--card-->, last line <!--/card-->. Inline CSS only, no script.
+3. Two or three plain sentences after it: what it means and the next step, using only the user's data.
+Include EVERY item the user gave, once each, never repeat or invent.
+For progress: a title, "DONE / TOTAL", and a two column <table> with one row per item. "360/413" means 360 done of 413.
+Otherwise choose a design that suits the content (timeline, numbered tiles, comparison table) and vary colours and layout.
 """
