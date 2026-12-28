@@ -7278,27 +7278,41 @@ setInterval(function(){
     return e;
   }
   function show(box, t){
-    var seen = sessionStorage.getItem("sa_card_" + hash(t));
-    sessionStorage.setItem("sa_card_" + hash(t), "1");
+    var key = "sa_card_" + hash(t), seen = sessionStorage.getItem(key);
+    sessionStorage.setItem(key, "1");
+    var row = box.closest(".msg-row");
+    var own = !row || row.textContent.trim().length - box.textContent.trim().length < 40;
+    var w = own && words(t);
+    function line(x){ return "<p>" + esc(x) + "</p>"; }
     var f = document.createElement("iframe");
     f.setAttribute("sandbox", "allow-same-origin");
     f.style.cssText = "width:100%;border:0;display:block;height:0";
-    f.onload = function(){ f.style.height = f.contentDocument.body.scrollHeight + "px"; };
-    var css = "*{box-sizing:border-box}body{margin:0;display:flow-root;font-family:sans-serif;overflow-wrap:anywhere}img,table,svg{max-width:100%}"
+    f.onload = function(){
+      var d = f.contentDocument;
+      function fit(){ f.style.height = d.body.scrollHeight + "px"; }
+      var ps = d.querySelectorAll("body>p"), card = d.querySelector("body>div");
+      if (seen || ps.length < 2 || !card) { fit(); return; }
+      var a = ps[0].textContent, b = ps[1].textContent;
+      ps[0].textContent = ps[1].textContent = "";
+      card.style.display = "none";
+      function type(el, x, done){
+        var i = 0, tm = setInterval(function(){
+          i += 2; el.textContent = x.slice(0, i); fit();
+          if (i >= x.length) { clearInterval(tm); done(); }
+        }, 28);
+      }
+      type(ps[0], a, function(){
+        card.style.display = ""; fit();
+        setTimeout(function(){ type(ps[1], b, fit); }, 1800);
+      });
+    };
+    var css = "*{box-sizing:border-box}body{margin:0;display:flow-root;font-family:sans-serif;overflow-wrap:anywhere}img,table,svg{max-width:100%}p{margin:0;padding:10px 4px;line-height:1.7;font-size:16px;color:#16202a}"
       + "@keyframes u{from{opacity:0;transform:translateY(10px)}}@keyframes g{from{width:0}}@keyframes o{from{stroke-dasharray:0 100}}"
       + ".r,body>div>*{animation:u .5s both}body>div>*:nth-child(2){animation-delay:.4s}body>div>*:nth-child(3){animation-delay:.8s}body>div>*:nth-child(n+4){animation-delay:1.2s}.g{animation:g 1.2s both}.o{animation:o 1.2s both}"
       + (seen ? "*{animation:none!important}" : "");
-    var doc = "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data: https:\"><style>" + css + "</style>" + design(t);
+    f.srcdoc = "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data: https:\"><style>" + css + "</style>"
+      + (w ? line(w[0]) : "") + design(t) + (w ? line(w[1]) : "");
     box.after(f);
-    var before = around(box, "previousElementSibling"), after = around(f, "nextElementSibling"), w = words(t);
-    if (w && !before.length) before = [para(box, "before", w[0])];
-    if (w && !after.length) after = [para(f, "after", w[1])];
-    if (seen) { f.srcdoc = doc; return; }
-    before.concat(after).forEach(function(e){ e.style.display = "none"; });
-    type(before, function(){
-      f.srcdoc = doc;
-      setTimeout(function(){ type(after, function(){}); }, 1800);
-    });
   }
   function scan(){
     if (document.body.textContent.indexOf(A) < 0) return;
