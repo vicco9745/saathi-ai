@@ -7193,6 +7193,15 @@ if(navigator.userAgent.indexOf("SaathiEdge")>-1) setInterval(function(){
   });
 }, 300);
 </script>
+<style id="saWhiteCss">#hamburgerBtn,#allChatsBack,.sa-white{width:48px!important;height:48px!important;border-radius:50%!important;background:#fff!important;border:0!important;box-shadow:0 6px 20px rgba(60,80,160,.28)!important;color:#1a1a2e!important}</style>
+<script id="saWhite">
+setInterval(function(){
+  document.querySelectorAll("button").forEach(function(b){
+    var r = b.getBoundingClientRect(), c = getComputedStyle(b);
+    if (r.width >= 36 && r.width <= 70 && Math.abs(r.width - r.height) < 4 && r.top >= 0 && r.top < 70 && r.left > innerWidth * 0.6 && parseFloat(c.borderTopLeftRadius) > 0 && c.backgroundColor !== "rgba(0, 0, 0, 0)") b.classList.add("sa-white");
+  });
+}, 400);
+</script>
 <script id="saCardHtml">
 (function(){
   var A = "<!--" + "card-->", B = "<!--" + "/card-->";
@@ -7241,14 +7250,6 @@ if(navigator.userAgent.indexOf("SaathiEdge")>-1) setInterval(function(){
   put();
 })();
 </script>
-<style id="saWhiteCss">#hamburgerBtn,#allChatsBack,.sa-white{width:48px!important;height:48px!important;border-radius:50%!important;background:#fff!important;border:0!important;box-shadow:0 6px 20px rgba(60,80,160,.28)!important;color:#1a1a2e!important}</style>
-<script id="saWhite">
-setInterval(function(){
-  document.querySelectorAll("button").forEach(function(b){
-    var r = b.getBoundingClientRect(), c = getComputedStyle(b);
-    if (r.width >= 36 && r.width <= 70 && Math.abs(r.width - r.height) < 4 && r.top >= 0 && r.top < 70 && r.left > innerWidth * 0.6 && parseFloat(c.borderTopLeftRadius) > 0 && c.backgroundColor !== "rgba(0, 0, 0, 0)") b.classList.add("sa-white");
-  });
-}, 400);
-</script>
+<style id="saSmallRound">html #hamburgerBtn,html #allChatsBack,html #callMenuBtn,html body .sa-white,html body .sa-round{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important}</style>
 </body>
 </html>
