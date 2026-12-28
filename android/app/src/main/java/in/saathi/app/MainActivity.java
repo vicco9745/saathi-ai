@@ -57,6 +57,9 @@ public class MainActivity extends Activity {
                 stopService(new Intent(MainActivity.this, CallService.class));
             }
         }, "SaathiNative");
+        getWindow().getDecorView().setSystemUiVisibility(8976);
+        getWindow().setNavigationBarColor(0);
+        web.getSettings().setUserAgentString(web.getSettings().getUserAgentString() + " SaathiEdge");
         web.loadUrl("https://vicco9745.github.io/saathi-ai/?app=1");
     }
 
