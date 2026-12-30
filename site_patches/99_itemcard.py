@@ -6,7 +6,7 @@ s = p.read_text(encoding="utf-8")
 
 block = r'''<!--itemcard-start-->
 <style>
-#icTest{position:fixed;left:0;right:0;top:64px;bottom:90px;overflow:auto;background:#fff;color:#111;z-index:50;padding:16px 20px}
+#icTest{position:fixed;left:0;right:0;top:64px;bottom:90px;overflow:auto;background:#fff;color:#111;z-index:5;padding:16px 20px}
 .ic-row{display:flex;gap:16px;align-items:center;margin:8px 0 12px;color:inherit;text-decoration:none;max-width:640px}
 .ic-img{position:relative;flex:0 0 140px;height:140px;border-radius:20px;background:#f2f2f2;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .ic-img>img{width:100%;height:100%;object-fit:contain}
@@ -37,14 +37,14 @@ block = r'''<!--itemcard-start-->
     return wrap;
   };
   function test(){
-    var old=document.getElementById("icTest");if(old)old.remove();
-    if(location.hash!=="#cardtest")return;
+    var old=document.getElementById("icTest");
+    if(location.hash==="#cardtest")localStorage.setItem("ic_test","1");if(location.hash==="#cardoff")localStorage.removeItem("ic_test");if(localStorage.getItem("ic_test")!=="1"||document.querySelector(".msg-row")){if(old)old.remove();return}if(old)return;
     var t=el("div");t.id="icTest";
     t.appendChild(saItemCard({name:"Apple MacBook Neo",price:"₹73,508",old:"₹79,900",off:"8% off",store:"Imagine Online & more",rating:"4.8",reviews:"11k+",url:"https://www.apple.com/in/mac/",desc:"हल्के कामों के लिए बढ़िया laptop है। (नमूना)"}));
     t.appendChild(saItemCard({name:"जूते का नमूना, लंबा नाम भी box में fit हो जाता है",price:"₹1,999",url:"https://www.google.com/search?q=shoes",desc:"इसमें दुकान और rating नहीं दी, इसलिए वे lines नहीं दिखेंगी।"}));
     document.body.appendChild(t);
   }
-  window.addEventListener("hashchange",test);test();
+  window.addEventListener("hashchange",test);setInterval(test,700);test();
 })();
 </script>
 <!--itemcard-end-->'''
