@@ -14,6 +14,7 @@ block = r'''<!--itemcard-start-->
 .ic-box.on{background:#5b5bd6!important;border-color:#5b5bd6}#icChips{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-bottom:8px}.ic-chip{display:inline-flex;align-items:center;gap:8px;background:#eeeefc;border-radius:22px;padding:6px 8px 6px 12px;font-size:14px;max-width:100%}.ic-chip img{width:22px;height:22px;object-fit:contain}.ic-chip>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}.ic-x{width:24px;height:24px;border:0;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .ic-off{position:absolute;bottom:10px;left:18px;background:#fff;border-radius:12px;padding:0 10px;font-size:12px}
 .ic-name{font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.ic-view{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center}.ic-view img{width:100%;height:100%;object-fit:contain}
 .ic-price{color:#0b8457}.ic-price s,.ic-muted{color:#777;font-size:13px}
 .ic-desc{margin:0 0 24px;font-size:15px;line-height:1.7;max-width:640px}
 .ic-desc a{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}
@@ -35,25 +36,25 @@ block = r'''<!--itemcard-start-->
     box.innerHTML='<svg width="100%" height="100%" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 11l4 4 8-8"/></svg>';
   }
   window.saItemCard=function(d){
-    var wrap=el("div"),row=link("ic-row",d.url),img=el("div","ic-img"),info=el("div");
+    var wrap=el("div"),row=el("div","ic-row"),img=el("div","ic-img"),info=el("div");
     if(d.image){var m=el("img");m.src=d.image;m.alt=d.name;img.appendChild(m)}
     else img.insertAdjacentHTML("beforeend",'<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l6-5 4 3 3-3 4 4"/></svg>');
     var box=el("span","ic-box");box.onclick=function(e){e.stopPropagation();pick(box,d)};
-    img.appendChild(box);
+    img.appendChild(box);if(d.image)img.onclick=function(){var v=el("div","ic-view"),b=el("img");b.src=d.image;v.appendChild(b);v.onclick=function(){v.remove()};document.body.appendChild(v)};
     if(d.off)img.appendChild(el("span","ic-off",d.off));
     info.appendChild(el("div","ic-name",d.name));
     if(d.price){var pr=el("div","ic-price",d.price+" ");if(d.old)pr.appendChild(el("s","",d.old));info.appendChild(pr)}
     if(d.store)info.appendChild(el("div","ic-muted",d.store));
     if(d.rating)info.appendChild(el("div","ic-muted",d.rating+" ☆"+(d.reviews?" ("+d.reviews+")":"")));
     row.append(img,info);wrap.appendChild(row);
-    if(d.desc){var p=el("p","ic-desc"),a=link("",d.url);a.textContent=d.name;p.append(a," "+d.desc);wrap.appendChild(p)}
+    if(d.desc){var p=el("p","ic-desc"),a=el("span");a.textContent=d.name;p.append(a," "+d.desc);wrap.appendChild(p)}
     return wrap;
   };
   function test(){
     var old=document.getElementById("icTest");
     if(location.hash==="#cardtest")localStorage.setItem("ic_test","1");if(location.hash==="#cardoff")localStorage.removeItem("ic_test");if(localStorage.getItem("ic_test")!=="1"||document.querySelector(".msg-row")){if(old)old.remove();var w=document.getElementById("icChips");if(w)w.remove();return}if(old)return;
     var t=el("div");t.id="icTest";
-    t.appendChild(saItemCard({name:"Apple MacBook Neo",price:"₹73,508",old:"₹79,900",off:"8% off",store:"Imagine Online & more",rating:"4.8",reviews:"11k+",url:"https://www.apple.com/in/mac/",desc:"हल्के कामों के लिए बढ़िया laptop है। (नमूना)"}));
+    t.appendChild(saItemCard({name:"Apple MacBook Neo",image:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="30" y="50" width="140" height="90" fill="teal"/><rect x="10" y="142" width="180" height="10" fill="gray"/></svg>'),price:"₹73,508",old:"₹79,900",off:"8% off",store:"Imagine Online & more",rating:"4.8",reviews:"11k+",url:"https://www.apple.com/in/mac/",desc:"हल्के कामों के लिए बढ़िया laptop है। (नमूना)"}));
     t.appendChild(saItemCard({name:"जूते का नमूना, लंबा नाम भी box में fit हो जाता है",price:"₹1,999",url:"https://www.google.com/search?q=shoes",desc:"इसमें दुकान और rating नहीं दी, इसलिए वे lines नहीं दिखेंगी।"}));
     document.body.appendChild(t);
   }
