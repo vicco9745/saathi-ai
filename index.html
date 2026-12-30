@@ -7409,5 +7409,31 @@ setInterval(function(){
   put();
 })();
 </script>
+<!--itemsend-start-->
+<script>
+(function(){
+  var arrow="",shown=false;
+  function chips(){return document.querySelectorAll("#icChips .ic-chip")}
+  function busy(){return (typeof sendQueued!=="undefined"&&sendQueued)||(typeof isDictating!=="undefined"&&isDictating)||(typeof typingHere==="function"&&typingHere())}
+  setInterval(function(){
+    if(busy())return;
+    if(chips().length){
+      if(!arrow){var v=msgInput.value;msgInput.value="x";updateActionButton();arrow=actionIcon.innerHTML;msgInput.value=v;updateActionButton()}
+      if(actionIcon.innerHTML!==arrow){actionIcon.innerHTML=arrow;actionBtn.classList.add("has-text")}
+      shown=true;
+    }else if(shown){shown=false;updateActionButton()}
+  },200);
+  document.addEventListener("click",function(e){
+    if(!e.target.closest||!e.target.closest("#actionBtn")||busy())return;
+    var list=Array.prototype.slice.call(chips());
+    if(!list.length)return;
+    var names=list.map(function(c){return c.querySelector("span").textContent}).join(", ");
+    var t=msgInput.value.trim();
+    msgInput.value=t?t+"\n"+names:names;
+    list.forEach(function(c){c.querySelector(".ic-x").click()});
+  },true);
+})();
+</script>
+<!--itemsend-end-->
 </body>
 </html>
