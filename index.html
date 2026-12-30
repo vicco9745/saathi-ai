@@ -7336,21 +7336,6 @@ setInterval(function(){
   setInterval(scan, 300);
 })();
 </script>
-<style id="saEdge">html.sa-edge :has(> .composer){padding-bottom:14px!important}html.sa-edge :has(> #hamburgerBtn){transform:translateY(24px)}</style>
-<script id="saEdge">if(navigator.userAgent.indexOf("SaathiEdge")>-1){var f=function(){document.documentElement.classList.toggle("sa-edge",innerHeight>screen.height*0.75)};addEventListener("resize",f);f()}</script>
-<script id="saMenuIcon">
-(function(){
-  var svg = '<svg data-sa="m" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h11"/></svg>';
-  function put(){
-    ["hamburgerBtn","callMenuBtn","allChatsBack"].forEach(function(id){
-      var b = document.getElementById(id);
-      if (b && !b.querySelector('[data-sa="m"]')) b.innerHTML = svg;
-    });
-  }
-  new MutationObserver(put).observe(document.body, {childList:true, subtree:true});
-  put();
-})();
-</script>
 <!--itemcard-start-->
 <style>
 #icTest{position:fixed;left:0;right:0;top:64px;bottom:90px;overflow:auto;background:#fff;color:#111;z-index:50;padding:16px 20px}
@@ -7395,5 +7380,20 @@ setInterval(function(){
 })();
 </script>
 <!--itemcard-end-->
+<style id="saEdge">html.sa-edge :has(> .composer){padding-bottom:14px!important}html.sa-edge :has(> #hamburgerBtn){transform:translateY(24px)}</style>
+<script id="saEdge">if(navigator.userAgent.indexOf("SaathiEdge")>-1){var f=function(){document.documentElement.classList.toggle("sa-edge",innerHeight>screen.height*0.75)};addEventListener("resize",f);f()}</script>
+<script id="saMenuIcon">
+(function(){
+  var svg = '<svg data-sa="m" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h11"/></svg>';
+  function put(){
+    ["hamburgerBtn","callMenuBtn","allChatsBack"].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b && !b.querySelector('[data-sa="m"]')) b.innerHTML = svg;
+    });
+  }
+  new MutationObserver(put).observe(document.body, {childList:true, subtree:true});
+  put();
+})();
+</script>
 </body>
 </html>
