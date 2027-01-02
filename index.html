@@ -7309,7 +7309,7 @@ setInterval(function(){
   }
   function make(m,q){
     busy=true; tried.add(m);
-    var p='User ka sawal: '+q+'. Sirf JSON do, aur kuch nahi: {"items":[{"name":"poora model naam","price":"₹ mein","desc":"ek chhoti Hindi line"}]}. User ne jitne maange utne items do, sankhya na di ho to 6.';
+    var p='User ka sawal: '+q+'. Sirf JSON do, aur kuch nahi: {"items":[{"name":"poora model naam","price":"₹ mein","desc":"ek chhoti Hindi line"}]}. Kitne items dikhane hain yeh tum khud sawal dekhkar tay karo, koi tay ginti nahi hai. Jitne sach mein kaam ke hon utne do.';
     fetch(SAATHI_API_BASE+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':localStorage.getItem('saathi_api_key')},body:JSON.stringify({message:p,model:currentModel,memory:[],allow_web_search:true,think:false})})
     .then(function(r){if(!r.ok)throw new Error('server '+r.status);return r.json();})
     .then(function(d){
