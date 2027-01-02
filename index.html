@@ -7299,21 +7299,38 @@ setInterval(function(){
 </style>
 <script id="cardshow">
 (function(){
-  var ask=/laptop|लैपटॉप|लैपटाप|लेपटॉप|लेप्टाउप/i;
+  var ask=/laptop|लैपटॉप|लैपटाप|लेपटॉप|लेप्टाउप/i, busy=false, tried=new WeakSet();
+  function draw(row,items){
+    var w=document.createElement('div'); w.className='sacards';
+    items.forEach(function(d){
+      w.appendChild(saItemCard({name:String(d.name||''),price:d.price?'लगभग '+d.price:'',desc:String(d.desc||''),url:'https://www.google.com/search?q='+encodeURIComponent(d.name||'')}));
+    });
+    row.insertBefore(w,row.children.length>1?row.lastElementChild:null);
+  }
+  function make(m,q){
+    busy=true; tried.add(m);
+    var p='User ka sawal: '+q+'. Sirf JSON do, aur kuch nahi: {"items":[{"name":"poora model naam","price":"₹ mein","desc":"ek chhoti Hindi line"}]}. User ne jitne maange utne items do, sankhya na di ho to 6.';
+    fetch(SAATHI_API_BASE+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':localStorage.getItem('saathi_api_key')},body:JSON.stringify({message:p,model:currentModel,memory:[],allow_web_search:true,think:false})})
+    .then(function(r){if(!r.ok)throw new Error('server '+r.status);return r.json();})
+    .then(function(d){
+      var t=String(d.reply||'');
+      var list=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1)).items;
+      if(!list||!list.length)throw new Error('list khali');
+      m.items=list; saveChats(); renderMessages();
+    })
+    .catch(function(e){showToast('Card nahi ban paye: '+e.message);})
+    .then(function(){busy=false;});
+  }
   setInterval(function(){
     var c=getCurrentChat(); if(!c)return;
     c.messages.forEach(function(m,i){
       var q=c.messages[i-1];
       if(m.role!=='ai'||m.typing||!q||q.role!=='user'||!ask.test(q.text||''))return;
+      if(!m.items){if(!busy&&!tried.has(m)&&i===c.messages.length-1)make(m,q.text);return;}
       var row=messagesList.querySelector('.msg-row[data-mi="'+i+'"]');
-      if(!row||row.querySelector('.sacards'))return;
-      var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="35" y="45" width="130" height="90" rx="6" fill="#334"/><rect x="42" y="52" width="116" height="76" fill="#4a8fe8"/><path d="M20 140h160l-8 14H28z" fill="#889"/></svg>');
-      var w=document.createElement('div'); w.className='sacards';
-      w.appendChild(saItemCard({name:'Lenovo IdeaPad Slim 5',image:img,price:'₹1,18,990',store:'Croma',rating:'4.8',reviews:'26',desc:'में 14 इंच OLED display है। (नमूना)'}));
-      w.appendChild(saItemCard({name:'Asus Zenbook 14 UX3405CA',image:img,price:'₹1,43,990',store:'ASUS eshop IN & more',rating:'4.7',reviews:'25',desc:'हल्का और पतला laptop है। (नमूना)'}));
-      row.insertBefore(w,row.children.length>1?row.lastElementChild:null);
+      if(row&&!row.querySelector('.sacards'))draw(row,m.items);
     });
-  },300);
+  },400);
 })();
 </script>
 <script id="saCardHtml">
