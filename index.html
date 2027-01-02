@@ -7214,7 +7214,7 @@ window.__dtSend=function(blob,mime,sendAfter){
     msgInput.value=[old,t].filter(Boolean).join(' ');
     if(t) window.__voiceIn=true;
     autoResizeInput(); updateActionButton();
-    if(t&&w.send) sendMessage();
+    
   }
   var rd=new FileReader();
   rd.onerror=function(){end('');};
@@ -7246,7 +7246,7 @@ window.addEventListener('keydown',function(e){
 setInterval(function(){
   var i=document.getElementById('actionIcon'); if(!i)return;
   var b=i.closest('button')||i;
-  b.classList.toggle('dtload',!!(window.__dtWait&&window.__dtWait.send));
+  b.classList.toggle('dtload',!!window.__dtWait);
 },100);
 </script>
 <script id="saCardHtml">
