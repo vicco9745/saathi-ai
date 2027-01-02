@@ -7310,21 +7310,25 @@ setInterval(function(){
       row.insertBefore(w,row.children.length>1?row.lastElementChild:null);
     });
   },300);
-  if(!/[?&]card=/.test(location.search))return;
-  setTimeout(function(){
+  function add(){
     try{
-      var c=chats.find(function(x){return x.id==='sacardtest';});
-      if(!c){
-        var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="35" y="45" width="130" height="90" rx="6" fill="#334"/><rect x="42" y="52" width="116" height="76" fill="#4a8fe8"/><path d="M20 140h160l-8 14H28z" fill="#889"/></svg>');
-        c={id:'sacardtest',title:'Card test',messages:[{role:'user',text:'मुझे अच्छे laptop दिखाओ'},{role:'ai',text:'ये कुछ नमूने हैं:',cards:[
-          {name:'Lenovo IdeaPad Slim 5',image:img,price:'₹1,18,990',store:'Croma',rating:'4.8',reviews:'26',desc:'में 14 इंच OLED display है। (नमूना)'},
-          {name:'Asus Zenbook 14 UX3405CA',image:img,price:'₹1,43,990',store:'ASUS eshop IN & more',rating:'4.7',reviews:'25',desc:'हल्का और पतला laptop है। (नमूना)'}
-        ]}]};
-        chats.unshift(c);
-      }
-      currentChatId=c.id; saveChats(); renderChatList(); renderMessages();
+      var c=getCurrentChat();
+      if(!c){c={id:genId(),title:'Card test',messages:[]};chats.unshift(c);currentChatId=c.id;}
+      var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="35" y="45" width="130" height="90" rx="6" fill="#334"/><rect x="42" y="52" width="116" height="76" fill="#4a8fe8"/><path d="M20 140h160l-8 14H28z" fill="#889"/></svg>');
+      c.messages.push({role:'user',text:'card'},{role:'ai',text:'ये कुछ नमूने हैं:',cards:[
+        {name:'Lenovo IdeaPad Slim 5',image:img,price:'₹1,18,990',store:'Croma',rating:'4.8',reviews:'26',desc:'में 14 इंच OLED display है। (नमूना)'},
+        {name:'Asus Zenbook 14 UX3405CA',image:img,price:'₹1,43,990',store:'ASUS eshop IN & more',rating:'4.7',reviews:'25',desc:'हल्का और पतला laptop है। (नमूना)'}
+      ]});
+      saveChats(); renderChatList(); renderMessages();
     }catch(e){alert('Card error: '+e.message);}
-  },1500);
+  }
+  function hit(e){
+    if(msgInput.value.trim().toLowerCase()!=='card')return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    msgInput.value=''; autoResizeInput(); updateActionButton(); add();
+  }
+  window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#actionBtn'))hit(e);},true);
+  window.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target===msgInput)hit(e);},true);
 })();
 </script>
 <script id="saCardHtml">
