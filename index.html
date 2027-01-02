@@ -4309,24 +4309,21 @@ function __cvSpeak(text){
   for(var __k=1;__k<Math.min(parts.length,3);__k++)load(__k);
 }
 function __cvPhoto(att){
-  var chat=getCurrentChat(),n=chat?chat.messages.length:0;
-  var keep=pendingAttachments,old=msgInput.value;
   delete att.loadUntil;
-  pendingAttachments=[att];msgInput.value='इस photo को ध्यान से देखकर उसी के हिसाब से जवाब दीजिए। उसमें कोई सवाल या बात लिखी हो तो उसका जवाब दीजिए, वरना जो दिख रहा है वह छोटे में बताइए।';
-  callBusy=true;try{if(recognition)recognition.abort();}catch(_){}
-  sendMessage();
-  pendingAttachments=keep;msgInput.value=old;renderPendingAttachments();updateActionButton();
-  chat=getCurrentChat();
-  if(!chat||chat.messages.length<=n){callBusy=false;return;}
-  var m=chat.messages[chat.messages.length-1],t0=Date.now();
-  var iv=setInterval(function(){
-    var done=!m.typing&&m.text;
-    if(!done&&Date.now()-t0<90000)return;
-    clearInterval(iv);
+  addLiveUserMessage('',[att]);
+  var chat=getCurrentChat();if(!chat)return;
+  var m={role:'ai',text:'',typing:true};chat.messages.push(m);
+  function show(){saveChats();renderMessages();if(callOverlay.classList.contains('chat-open'))renderCallChatMessages();}
+  function done(ok){
+    m.typing=false;show();
     var f=document.getElementById('saFloat');if(f)f.remove();
-    if(callOverlay.classList.contains('chat-open'))renderCallChatMessages();
-    if(done&&callActive)__cvSpeak(m.text);else callBusy=false;
-  },200);
+    if(ok&&callActive)__cvSpeak(m.text);else callBusy=false;
+  }
+  show();callBusy=true;try{if(recognition)recognition.abort();}catch(_){}
+  fetch(SAATHI_API_BASE+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':localStorage.getItem('saathi_api_key')},body:JSON.stringify({message:'इस photo को ध्यान से देखकर उसी के हिसाब से जवाब दीजिए। उसमें कोई सवाल या बात लिखी हो तो उसका जवाब दीजिए, वरना जो दिख रहा है वह छोटे में बताइए।',model:currentModel,memory:[],allow_web_search:false,think:false,attachments:[att]})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(JSON.stringify(d.detail||d.error||r.status));return d;});})
+  .then(function(d){m.text=d.reply||'Saathi se jawab nahi mila.';done(true);})
+  .catch(function(e){m.text='Saathi connection error: '+e.message;done(false);});
 }
 function __cvAsk(t){__cvPend=(__cvPend+' '+t).trim();clearTimeout(__cvT);__cvT=setTimeout(__cvSend,300);}
 function __cvSend(){
