@@ -4308,6 +4308,26 @@ function __cvSpeak(text){
   play(0);
   for(var __k=1;__k<Math.min(parts.length,3);__k++)load(__k);
 }
+function __cvPhoto(att){
+  var chat=getCurrentChat(),n=chat?chat.messages.length:0;
+  var keep=pendingAttachments,old=msgInput.value;
+  delete att.loadUntil;
+  pendingAttachments=[att];msgInput.value='इस photo में क्या है? छोटे में बताइए।';
+  callBusy=true;try{if(recognition)recognition.abort();}catch(_){}
+  sendMessage();
+  pendingAttachments=keep;msgInput.value=old;renderPendingAttachments();updateActionButton();
+  chat=getCurrentChat();
+  if(!chat||chat.messages.length<=n){callBusy=false;return;}
+  var m=chat.messages[chat.messages.length-1],t0=Date.now();
+  var iv=setInterval(function(){
+    var done=!m.typing&&m.text;
+    if(!done&&Date.now()-t0<90000)return;
+    clearInterval(iv);
+    var f=document.getElementById('saFloat');if(f)f.remove();
+    if(callOverlay.classList.contains('chat-open'))renderCallChatMessages();
+    if(done&&callActive)__cvSpeak(m.text);else callBusy=false;
+  },200);
+}
 function __cvAsk(t){__cvPend=(__cvPend+' '+t).trim();clearTimeout(__cvT);__cvT=setTimeout(__cvSend,300);}
 function __cvSend(){
   var q=__cvPend;__cvPend='';
@@ -4550,9 +4570,9 @@ document.getElementById('callAttachPhotoOption').addEventListener('click',()=>{c
 document.getElementById('callAttachVideoOption').addEventListener('click',()=>{callAttachMenu.classList.remove('open');callVideoInput.click();});
 document.getElementById('callAttachCameraOption').addEventListener('click',()=>{callAttachMenu.classList.remove('open');callCameraInput.click();});
 callFileInput.addEventListener('change',(e)=>{handleAttachment(e.target.files,'file',(att)=>{addLiveUserMessage('', [att]);});e.target.value='';});
-callPhotoInput.addEventListener('change',(e)=>{handleAttachment(e.target.files,'photo',(att)=>{addLiveUserMessage('', [att]);});e.target.value='';});
+callPhotoInput.addEventListener('change',(e)=>{handleAttachment(e.target.files,'photo',(att)=>{__cvPhoto(att);});e.target.value='';});
 callVideoInput.addEventListener('change',(e)=>{handleAttachment(e.target.files,'video',(att)=>{addLiveUserMessage('', [att]);});e.target.value='';});
-callCameraInput.addEventListener('change',(e)=>{handleAttachment(e.target.files,'photo',(att)=>{addLiveUserMessage('', [att]);});e.target.value='';});
+callCameraInput.addEventListener('change',(e)=>{handleAttachment(e.target.files,'photo',(att)=>{__cvPhoto(att);});e.target.value='';});
 callDictateBtn.addEventListener('click',()=>{callMuted=!callMuted;__snd(callMuted?'mute':'unmute');if(callMuted){if(recognition){try{recognition.abort();}catch(_){}}}else{listenOnce();}renderCallMicIcon();/*micquiet67*/});
 callMsgInput.addEventListener('input', updateCallActionButton);
 callCancelBtn.addEventListener('click',()=>{const text = callMsgInput.value.trim();if (text) {callMsgInput.value='';addLiveUserMessage(text,[]);updateCallActionButton();if(callOverlay.classList.contains('chat-open'))renderCallChatMessages();}else {stopCall();}});
