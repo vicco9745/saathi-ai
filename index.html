@@ -7247,7 +7247,7 @@ setInterval(function(){
     if(!o||!w)return;
     if(!document.getElementById("saFloat")||o.classList.contains("chat-open")||t===null){w.style.translate='';dy=0;return;}
     var r=w.getBoundingClientRect();
-    dy=Math.round(t-130-(r.bottom-dy));
+    dy=Math.round(t-160-(r.bottom-dy));
     w.style.translate='0 '+dy+'px';
     var f=document.getElementById('saFloat');
     if(f)f.style.bottom=(innerHeight-t+270)+'px';
