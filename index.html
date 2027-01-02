@@ -4625,14 +4625,14 @@ function __dtStart(){
     showToast('Mic ki ijazat nahi mili. Browser mein Allow karein');
   });
 }
-function __dtFinish(sendAfter){try{msgInput.value='[DEBUG] stop dabaya, recorder: '+(__dtRec?'hai':'nahi')+', chunks: '+__dtChunks.length;}catch(_){}
+function __dtFinish(sendAfter){try{void 0;}catch(_){}
   var r=__dtRec;__dtRec=null;
   var mime=(r&&r.mimeType)||'audio/webm';
   var done=function(){
     isDictating=false;updateDictateButton();updateActionButton();
     var blob=new Blob(__dtChunks,{type:mime});__dtChunks=[];__dtRelease();
-    if(blob.size<1500){msgInput.value='[DEBUG] recording khali: '+blob.size+' bytes';return;}
-    msgInput.value='[DEBUG] bhej raha hoon: '+blob.size+' bytes, '+mime;
+    if(blob.size<1500){void 0;return;}
+    void 0;
     __dtSend(blob,mime,sendAfter);
   };
   if(!r){done();return;}
@@ -4647,13 +4647,13 @@ function __dtSend(blob,mime,sendAfter){
     .then(function(r){if(!r.ok){var e=new Error('stt '+r.status);e.status=r.status;throw e;}return r.json();})
     .then(function(d){
       var text=String((d&&d.text)||'').trim();
-      if(!text){msgInput.value='[DEBUG] server ne khali text diya';return;}
+      if(!text){void 0;return;}
       var base=msgInput.value?msgInput.value.trim()+' ':'';
       msgInput.value=base+text;window.__voiceIn=true;autoResizeInput();msgInput.focus();updateActionButton();
       if(sendAfter&&msgInput.value.trim().length>0)sendMessage();
     }).catch(function(e){
       if(e&&(e.status===404||e.status===405||e.status===503))window.__dtMic=false;
-      msgInput.value='[DEBUG] error: '+((e&&(e.status||e.message))||'?');
+      void 0;
     });
   };
   rd.readAsDataURL(blob);
