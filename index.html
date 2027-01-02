@@ -7300,7 +7300,7 @@ setInterval(function(){
     });
   };
   setTimeout(function(){
-    if(location.hash!=='#cardchat')return;
+    if(location.hash!=='#cardchat'&&localStorage.getItem('ic_test')!=='1')return;localStorage.removeItem('ic_test');
     var c=getCurrentChat();
     if(!c){c={id:genId(),title:'Card test',messages:[]};chats.unshift(c);currentChatId=c.id;}
     if(!c.messages.some(function(m){return m.cards;})){
@@ -7549,5 +7549,6 @@ setInterval(function(){
   put();
 })();
 </script>
+<style id="ichide1">#icTest{display:none!important}</style>
 </body>
 </html>
