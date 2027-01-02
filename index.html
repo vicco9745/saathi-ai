@@ -4312,7 +4312,7 @@ function __cvPhoto(att){
   var chat=getCurrentChat(),n=chat?chat.messages.length:0;
   var keep=pendingAttachments,old=msgInput.value;
   delete att.loadUntil;
-  pendingAttachments=[att];msgInput.value='इस photo में क्या है? छोटे में बताइए।';
+  pendingAttachments=[att];msgInput.value='इस photo को ध्यान से देखकर उसी के हिसाब से जवाब दीजिए। उसमें कोई सवाल या बात लिखी हो तो उसका जवाब दीजिए, वरना जो दिख रहा है वह छोटे में बताइए।';
   callBusy=true;try{if(recognition)recognition.abort();}catch(_){}
   sendMessage();
   pendingAttachments=keep;msgInput.value=old;renderPendingAttachments();updateActionButton();
