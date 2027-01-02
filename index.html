@@ -7463,5 +7463,45 @@ setInterval(function(){
   put();
 })();
 </script>
+<style id="saorb-style">
+#callOverlay:not(.chat-open) #callWavesWrap{--S:96px;width:96px;height:96px;overflow:visible;background:transparent;box-shadow:none}
+#callOverlay:not(.chat-open) #callWavesWrap>*{visibility:hidden}
+#callOverlay:not(.chat-open) #callWavesWrap::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 30% 62%,#fff 0,transparent 38%),radial-gradient(ellipse at 72% 70%,#eef5ff 0,transparent 42%),linear-gradient(#3b82e8,#6fa8f5 40%,#b7cdf5);background-size:150% 150%,150% 150%,100% 100%;animation:saCloud 6s ease-in-out infinite alternate}
+@keyframes saCloud{to{background-position:100% 40%,0 60%,0 0;transform:scale(1.05)}}
+#saFloat{position:fixed;left:50%;translate:-50% 0;z-index:50;width:232px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18);animation:saFloat 3.5s ease-in-out infinite}
+#saFloat img{display:block;width:100%;max-height:min(40vh,300px);object-fit:cover}
+#saFloat div{padding:24px 16px;color:#111;text-align:center;word-break:break-word}
+#callOverlay.chat-open #saFloat{display:none}
+@keyframes saFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(-2deg)}}
+</style>
+<script id="saorb-js">
+(function(){
+  var dy=0;
+  function gap(){var c=document.querySelector('#callOverlay .call-composer-wrap');if(!c)return null;var r=c.getBoundingClientRect();return r.height?r.top:null;}
+  setInterval(function(){
+    var o=document.getElementById('callOverlay'),w=document.getElementById('callWavesWrap'),t=gap();
+    if(!o||!w)return;
+    if(o.classList.contains('chat-open')||t===null){w.style.translate='';dy=0;return;}
+    var r=w.getBoundingClientRect();
+    dy=Math.round(t-44-(r.bottom-dy));
+    w.style.translate='0 '+dy+'px';
+    var f=document.getElementById('saFloat');
+    if(f)f.style.bottom=(innerHeight-t+220)+'px';
+  },200);
+  function close(){var f=document.getElementById('saFloat');if(f)f.remove();}
+  document.addEventListener('change',function(e){
+    var i=e.target;
+    if(!/^call(Photo|Camera|File|Video)Input$/.test(i.id)||!i.files[0])return;
+    var file=i.files[0],f=document.createElement('div'),el;
+    close();f.id='saFloat';
+    if(/^image\//.test(file.type)){el=document.createElement('img');el.src=URL.createObjectURL(file);}
+    else{el=document.createElement('div');el.textContent=file.name;}
+    f.appendChild(el);f.onclick=close;
+    var t=gap();f.style.bottom=(t===null?320:innerHeight-t+220)+'px';
+    document.getElementById('callOverlay').appendChild(f);
+  },true);
+  document.addEventListener('click',function(e){if(e.target.closest('#callCancelBtn,#cv2End'))close();},true);
+})();
+</script>
 </body>
 </html>
