@@ -7437,5 +7437,40 @@ setInterval(function(){
   put();
 })();
 </script>
+<script id="dtwait1">
+window.__dtSend=function(blob,mime,sendAfter){
+  var old=msgInput.value.trim(), w={send:!!sendAfter};
+  window.__dtWait=w;
+  msgInput.value=(old?old+' ':'')+'Likh raha hoon…';
+  msgInput.readOnly=true; autoResizeInput(); updateActionButton();
+  function end(t){
+    window.__dtWait=null; msgInput.readOnly=false;
+    msgInput.value=[old,t].filter(Boolean).join(' ');
+    if(t) window.__voiceIn=true;
+    autoResizeInput(); updateActionButton();
+    if(t&&w.send) sendMessage();
+  }
+  var rd=new FileReader();
+  rd.onerror=function(){end('');};
+  rd.onload=function(){
+    fetch(SAATHI_API_BASE+'/v1/stt',{method:'POST',signal:AbortSignal.timeout(45000),headers:{'Content-Type':'application/json','X-API-Key':localStorage.getItem('saathi_api_key')},body:JSON.stringify({audio:String(rd.result).split(',')[1]||'',mime:mime,lang:'hi'})})
+    .then(function(r){if(!r.ok)throw new Error('stt '+r.status);return r.json();})
+    .then(function(d){end(String((d&&d.text)||'').trim());})
+    .catch(function(){end('');});
+  };
+  rd.readAsDataURL(blob);
+};
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');
+  if(window.__dtWait&&b&&(b.id==='actionIcon'||b.querySelector('#actionIcon'))){
+    e.preventDefault();e.stopImmediatePropagation();window.__dtWait.send=true;
+  }
+},true);
+window.addEventListener('keydown',function(e){
+  if(window.__dtWait&&e.key==='Enter'&&e.target===msgInput){
+    e.preventDefault();e.stopImmediatePropagation();window.__dtWait.send=true;
+  }
+},true);
+</script>
 </body>
 </html>
