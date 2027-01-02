@@ -7297,6 +7297,23 @@ setInterval(function(){
 .sacards .ic-box{width:24px;height:24px;border-radius:8px}
 .sacards .ic-desc{font-size:16px;margin:0}
 </style>
+<script id="cardshow">
+(function(){
+  var told=false;
+  setInterval(function(){
+    try{
+      var list=messagesList;
+      if(list.querySelector('#sademo'))return;
+      var empty=list.querySelector('.empty-state'); if(empty)empty.style.display='none';
+      var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="35" y="45" width="130" height="90" rx="6" fill="#334"/><rect x="42" y="52" width="116" height="76" fill="#4a8fe8"/><path d="M20 140h160l-8 14H28z" fill="#889"/></svg>');
+      var w=document.createElement('div'); w.id='sademo'; w.className='sacards';
+      w.appendChild(saItemCard({name:'Lenovo IdeaPad Slim 5',image:img,price:'₹1,18,990',store:'Croma',rating:'4.8',reviews:'26',desc:'में 14 इंच OLED display है। (नमूना)'}));
+      w.appendChild(saItemCard({name:'Asus Zenbook 14 UX3405CA',image:img,price:'₹1,43,990',store:'ASUS eshop IN & more',rating:'4.7',reviews:'25',desc:'हल्का और पतला laptop है। (नमूना)'}));
+      list.appendChild(w);
+    }catch(e){if(!told){told=true;alert('Card error: '+e.message);}}
+  },500);
+})();
+</script>
 <script id="saCardHtml">
 (function(){
   var A = "<!--" + "card-->", B = "<!--" + "/card-->";
@@ -7529,23 +7546,6 @@ setInterval(function(){
   }
   new MutationObserver(put).observe(document.body, {childList:true, subtree:true});
   put();
-})();
-</script>
-<script id="cardshow">
-(function(){
-  var told=false;
-  setInterval(function(){
-    try{
-      var list=messagesList;
-      if(list.querySelector('#sademo'))return;
-      var empty=list.querySelector('.empty-state'); if(empty)empty.style.display='none';
-      var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="35" y="45" width="130" height="90" rx="6" fill="#334"/><rect x="42" y="52" width="116" height="76" fill="#4a8fe8"/><path d="M20 140h160l-8 14H28z" fill="#889"/></svg>');
-      var w=document.createElement('div'); w.id='sademo'; w.className='sacards';
-      w.appendChild(saItemCard({name:'Lenovo IdeaPad Slim 5',image:img,price:'₹1,18,990',store:'Croma',rating:'4.8',reviews:'26',desc:'में 14 इंच OLED display है। (नमूना)'}));
-      w.appendChild(saItemCard({name:'Asus Zenbook 14 UX3405CA',image:img,price:'₹1,43,990',store:'ASUS eshop IN & more',rating:'4.7',reviews:'25',desc:'हल्का और पतला laptop है। (नमूना)'}));
-      list.appendChild(w);
-    }catch(e){if(!told){told=true;alert('Card error: '+e.message);}}
-  },500);
 })();
 </script>
 </body>
