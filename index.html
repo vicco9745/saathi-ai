@@ -7567,5 +7567,30 @@ setInterval(function(){
   put();
 })();
 </script>
+<script id="carddemo">
+(function(){
+  var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="35" y="45" width="130" height="90" rx="6" fill="#334"/><rect x="42" y="52" width="116" height="76" fill="#4a8fe8"/><path d="M20 140h160l-8 14H28z" fill="#889"/></svg>');
+  var items=[
+    ['Lenovo IdeaPad Slim 5','₹1,18,990','Croma','4.8','26','में 14 इंच OLED display है।'],
+    ['Asus Zenbook 14 UX3405CA','₹1,43,990','ASUS eshop IN & more','4.7','25','हल्का और पतला laptop है।'],
+    ['HP Pavilion 14','₹68,990','HP World','4.5','112','पढ़ाई और office के काम के लिए अच्छा है।'],
+    ['Dell Inspiron 15','₹57,490','Dell Store','4.3','89','बड़ी screen वाला रोज़ के काम का laptop है।'],
+    ['Acer Aspire Lite','₹38,990','Amazon & more','4.1','340','कम budget के लिए ठीक है।']
+  ];
+  setInterval(function(){
+    var old=document.getElementById('sademo');
+    var c=getCurrentChat();
+    if(c&&c.messages.length){if(old)old.remove();return;}
+    if(old)return;
+    var empty=messagesList.querySelector('.empty-state'); if(empty)empty.style.display='none';
+    var w=document.createElement('div'); w.id='sademo'; w.className='sacards';
+    w.style.cssText='align-self:flex-start;margin-top:0;padding-top:12px';
+    items.forEach(function(x){
+      w.appendChild(saItemCard({name:x[0],image:img,price:x[1],store:x[2],rating:x[3],reviews:x[4],desc:x[5]+' (नमूना)'}));
+    });
+    messagesList.appendChild(w);
+  },300);
+})();
+</script>
 </body>
 </html>
