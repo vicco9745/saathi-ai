@@ -7285,36 +7285,6 @@ setInterval(function(){
   document.addEventListener('click',function(e){if(e.target.closest('#callCancelBtn,#cv2End'))close();},true);
 })();
 </script>
-<script id="cardchat1">
-(function(){
-  var base=window.renderMessages;
-  window.renderMessages=function(){
-    base.apply(this,arguments);
-    var c=getCurrentChat(); if(!c)return;
-    c.messages.forEach(function(m,i){
-      if(!m.cards)return;
-      var row=messagesList.querySelector('.msg-row[data-mi="'+i+'"]'); if(!row)return;
-      var w=document.createElement('div'); w.style.cssText='width:100%;align-self:stretch';
-      m.cards.forEach(function(d){w.appendChild(saItemCard(d));});
-      row.insertBefore(w,row.children.length>1?row.lastElementChild:null);
-    });
-  };
-  setTimeout(function(){
-    if(location.hash!=='#cardchat'&&localStorage.getItem('ic_test')!=='1')return;localStorage.removeItem('ic_test');
-    var c=getCurrentChat();
-    if(!c){c={id:genId(),title:'Card test',messages:[]};chats.unshift(c);currentChatId=c.id;}
-    if(!c.messages.some(function(m){return m.cards;})){
-      var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="30" y="50" width="140" height="90" fill="teal"/><rect x="10" y="142" width="180" height="10" fill="gray"/></svg>');
-      c.messages.push({role:'ai',text:'ये दो नमूने हैं:',cards:[
-        {name:'Apple MacBook Neo',image:img,price:'₹73,508',old:'₹79,900',off:'8% off',store:'Imagine Online & more',rating:'4.8',reviews:'11k+',desc:'हल्के कामों के लिए बढ़िया laptop है। (नमूना)'},
-        {name:'जूते का नमूना',price:'₹1,999',desc:'(नमूना)'}
-      ]});
-      saveChats(); renderChatList();
-    }
-    renderMessages();
-  },800);
-})();
-</script>
 <style id="ichide1">#icTest{display:none!important}</style>
 <script id="saCardHtml">
 (function(){
@@ -7548,6 +7518,47 @@ setInterval(function(){
   }
   new MutationObserver(put).observe(document.body, {childList:true, subtree:true});
   put();
+})();
+</script>
+<style id="cardchat2-style">
+#icTest{display:none!important}
+.sacards{width:100%;align-self:stretch;margin:12px 0}
+.sacards>div{margin-bottom:28px}
+.sacards .ic-row{gap:24px;margin-bottom:16px}
+.sacards .ic-name{font-size:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sacards .ic-price{color:inherit;font-size:14px;margin-top:6px}
+.sacards .ic-muted{font-size:14px;margin-top:2px}
+.sacards .ic-box{width:24px;height:24px;border-radius:8px}
+.sacards .ic-desc{font-size:16px;margin:0}
+</style>
+<script id="cardchat2">
+(function(){
+  setInterval(function(){
+    var c=getCurrentChat(); if(!c)return;
+    c.messages.forEach(function(m,i){
+      if(!m.cards)return;
+      var row=messagesList.querySelector('.msg-row[data-mi="'+i+'"]');
+      if(!row||row.querySelector('.sacards'))return;
+      var w=document.createElement('div'); w.className='sacards';
+      m.cards.forEach(function(d){w.appendChild(saItemCard(d));});
+      row.insertBefore(w,row.children.length>1?row.lastElementChild:null);
+    });
+  },300);
+  if(!/[?&]card=/.test(location.search))return;
+  setTimeout(function(){
+    try{
+      var c=chats.find(function(x){return x.id==='sacardtest';});
+      if(!c){
+        var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="35" y="45" width="130" height="90" rx="6" fill="#334"/><rect x="42" y="52" width="116" height="76" fill="#4a8fe8"/><path d="M20 140h160l-8 14H28z" fill="#889"/></svg>');
+        c={id:'sacardtest',title:'Card test',messages:[{role:'user',text:'मुझे अच्छे laptop दिखाओ'},{role:'ai',text:'ये कुछ नमूने हैं:',cards:[
+          {name:'Lenovo IdeaPad Slim 5',image:img,price:'₹1,18,990',store:'Croma',rating:'4.8',reviews:'26',desc:'में 14 इंच OLED display है। (नमूना)'},
+          {name:'Asus Zenbook 14 UX3405CA',image:img,price:'₹1,43,990',store:'ASUS eshop IN & more',rating:'4.7',reviews:'25',desc:'हल्का और पतला laptop है। (नमूना)'}
+        ]}]};
+        chats.unshift(c);
+      }
+      currentChatId=c.id; saveChats(); renderChatList(); renderMessages();
+    }catch(e){alert('Card error: '+e.message);}
+  },1500);
 })();
 </script>
 </body>
