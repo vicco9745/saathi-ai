@@ -7299,23 +7299,23 @@ setInterval(function(){
 </style>
 <script id="cardshow">
 (function(){
-  var ask=/laptop|लैपटॉप|लैपटाप|लेपटॉप|लेप्टाउप/i, busy=false, tried=new WeakSet();
+  var ask=/laptop|लैपटॉप|लैपटाप|लेपटॉप|लेप्टाउप|mobile|phone|मोबाइल|फोन|फ़ोन|जूते|shoes|watch|घड़ी|earbuds|headphone|tablet|camera|fridge|cooler|खरीद|kharid|दिखा|dikha/i, busy=false, tried=new WeakSet();
   function draw(row,items){
     var w=document.createElement('div'); w.className='sacards';
     items.forEach(function(d){
-      w.appendChild(saItemCard({name:String(d.name||''),price:d.price?'लगभग '+d.price:'',desc:String(d.desc||''),url:'https://www.google.com/search?q='+encodeURIComponent(d.name||'')}));
+      w.appendChild(saItemCard({name:String(d.product_name||d.name||''),price:d.price?String(d.price):'',desc:String(d.desc||''),url:/^https?:/.test(d.link||'')?d.link:'https://www.google.com/search?q='+encodeURIComponent(d.product_name||d.name||'')}));
     });
     row.insertBefore(w,row.children.length>1?row.lastElementChild:null);
   }
   function make(m,q){
     busy=true; tried.add(m);
-    var p='User ka sawal: '+q+'. Sirf JSON do, aur kuch nahi: {"items":[{"name":"poora model naam","price":"₹ mein","desc":"ek chhoti Hindi line"}]}. Kitne items dikhane hain yeh tum khud sawal dekhkar tay karo, koi tay ginti nahi hai. Jitne sach mein kaam ke hon utne do.';
+    var p='Aap web data extractor hain. Web search ke results se, user ke sawal ke mutabik product ka naam, keemat aur link nikalein. Koi jaankari maujood na ho to use null rakhein, andaza na lagayein aur link khud na banayein. Output hamesha sirf JSON mein dein: {"items":[{"product_name":"","price":"","link":"","desc":"ek chhoti Hindi line"}]}. Kitne items dikhane hain, khud tay karein. Agar sawal kharidne wale saaman ka nahin hai to items khali [] dein. User ka sawal: '+q;
     fetch(SAATHI_API_BASE+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':localStorage.getItem('saathi_api_key')},body:JSON.stringify({message:p,model:currentModel,memory:[],allow_web_search:true,think:false})})
     .then(function(r){if(!r.ok)throw new Error('server '+r.status);return r.json();})
     .then(function(d){
       var t=String(d.reply||'');
       var list=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1)).items;
-      if(!list||!list.length)throw new Error('list khali');
+      if(!list)throw new Error('list khali');
       m.items=list; saveChats(); renderMessages();
     })
     .catch(function(e){showToast('Card nahi ban paye: '+e.message);})
@@ -7331,31 +7331,6 @@ setInterval(function(){
       if(row&&!row.querySelector('.sacards'))draw(row,m.items);
     });
   },400);
-})();
-</script>
-<script id="carddemo">
-(function(){
-  var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="35" y="45" width="130" height="90" rx="6" fill="#334"/><rect x="42" y="52" width="116" height="76" fill="#4a8fe8"/><path d="M20 140h160l-8 14H28z" fill="#889"/></svg>');
-  var items=[
-    ['Lenovo IdeaPad Slim 5','₹1,18,990','Croma','4.8','26','में 14 इंच OLED display है।'],
-    ['Asus Zenbook 14 UX3405CA','₹1,43,990','ASUS eshop IN & more','4.7','25','हल्का और पतला laptop है।'],
-    ['HP Pavilion 14','₹68,990','HP World','4.5','112','पढ़ाई और office के काम के लिए अच्छा है।'],
-    ['Dell Inspiron 15','₹57,490','Dell Store','4.3','89','बड़ी screen वाला रोज़ के काम का laptop है।'],
-    ['Acer Aspire Lite','₹38,990','Amazon & more','4.1','340','कम budget के लिए ठीक है।']
-  ];
-  setInterval(function(){
-    var old=document.getElementById('sademo');
-    var c=getCurrentChat();
-    if(c&&c.messages.length){if(old)old.remove();return;}
-    if(old)return;
-    var empty=messagesList.querySelector('.empty-state'); if(empty)empty.style.display='none';
-    var w=document.createElement('div'); w.id='sademo'; w.className='sacards';
-    w.style.cssText='align-self:flex-start;margin-top:0;padding-top:12px';
-    items.forEach(function(x){
-      w.appendChild(saItemCard({name:x[0],image:img,price:x[1],store:x[2],rating:x[3],reviews:x[4],desc:x[5]+' (नमूना)'}));
-    });
-    messagesList.appendChild(w);
-  },300);
 })();
 </script>
 <script id="saCardHtml">
