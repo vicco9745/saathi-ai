@@ -7285,6 +7285,36 @@ setInterval(function(){
   document.addEventListener('click',function(e){if(e.target.closest('#callCancelBtn,#cv2End'))close();},true);
 })();
 </script>
+<script id="cardchat1">
+(function(){
+  var base=window.renderMessages;
+  window.renderMessages=function(){
+    base.apply(this,arguments);
+    var c=getCurrentChat(); if(!c)return;
+    c.messages.forEach(function(m,i){
+      if(!m.cards)return;
+      var row=messagesList.querySelector('.msg-row[data-mi="'+i+'"]'); if(!row)return;
+      var w=document.createElement('div'); w.style.cssText='width:100%;align-self:stretch';
+      m.cards.forEach(function(d){w.appendChild(saItemCard(d));});
+      row.insertBefore(w,row.children.length>1?row.lastElementChild:null);
+    });
+  };
+  setTimeout(function(){
+    if(location.hash!=='#cardchat')return;
+    var c=getCurrentChat();
+    if(!c){c={id:genId(),title:'Card test',messages:[]};chats.unshift(c);currentChatId=c.id;}
+    if(!c.messages.some(function(m){return m.cards;})){
+      var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="30" y="50" width="140" height="90" fill="teal"/><rect x="10" y="142" width="180" height="10" fill="gray"/></svg>');
+      c.messages.push({role:'ai',text:'ये दो नमूने हैं:',cards:[
+        {name:'Apple MacBook Neo',image:img,price:'₹73,508',old:'₹79,900',off:'8% off',store:'Imagine Online & more',rating:'4.8',reviews:'11k+',desc:'हल्के कामों के लिए बढ़िया laptop है। (नमूना)'},
+        {name:'जूते का नमूना',price:'₹1,999',desc:'(नमूना)'}
+      ]});
+      saveChats(); renderChatList();
+    }
+    renderMessages();
+  },800);
+})();
+</script>
 <script id="saCardHtml">
 (function(){
   var A = "<!--" + "card-->", B = "<!--" + "/card-->";
@@ -7470,7 +7500,7 @@ setInterval(function(){
     var t=el("div");t.id="icTest";
     t.appendChild(saItemCard({name:"Apple MacBook Neo",image:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="30" y="50" width="140" height="90" fill="teal"/><rect x="10" y="142" width="180" height="10" fill="gray"/></svg>'),price:"₹73,508",old:"₹79,900",off:"8% off",store:"Imagine Online & more",rating:"4.8",reviews:"11k+",url:"https://www.apple.com/in/mac/",desc:"हल्के कामों के लिए बढ़िया laptop है। (नमूना)"}));
     t.appendChild(saItemCard({name:"जूते का नमूना, लंबा नाम भी box में fit हो जाता है",price:"₹1,999",url:"https://www.google.com/search?q=shoes",desc:"इसमें दुकान और rating नहीं दी, इसलिए वे lines नहीं दिखेंगी।"}));
-    return;
+    document.body.appendChild(t);
   }
   setInterval(function(){var t=document.getElementById("icTest"),c=document.querySelector(".composer");if(t&&c)t.style.bottom=(innerHeight-c.getBoundingClientRect().top)+"px"},300);window.addEventListener("hashchange",test);setInterval(test,700);test();
 })();
@@ -7517,36 +7547,6 @@ setInterval(function(){
   }
   new MutationObserver(put).observe(document.body, {childList:true, subtree:true});
   put();
-})();
-</script>
-<script id="cardchat1">
-(function(){
-  var base=window.renderMessages;
-  window.renderMessages=function(){
-    base.apply(this,arguments);
-    var c=getCurrentChat(); if(!c)return;
-    c.messages.forEach(function(m,i){
-      if(!m.cards)return;
-      var row=messagesList.querySelector('.msg-row[data-mi="'+i+'"]'); if(!row)return;
-      var w=document.createElement('div'); w.style.cssText='width:100%;align-self:stretch';
-      m.cards.forEach(function(d){w.appendChild(saItemCard(d));});
-      row.insertBefore(w,row.children.length>1?row.lastElementChild:null);
-    });
-  };
-  setTimeout(function(){
-    if(location.hash!=='#cardchat')return;
-    var c=getCurrentChat();
-    if(!c){c={id:genId(),title:'Card test',messages:[]};chats.unshift(c);currentChatId=c.id;}
-    if(!c.messages.some(function(m){return m.cards;})){
-      var img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="30" y="50" width="140" height="90" fill="teal"/><rect x="10" y="142" width="180" height="10" fill="gray"/></svg>');
-      c.messages.push({role:'ai',text:'ये दो नमूने हैं:',cards:[
-        {name:'Apple MacBook Neo',image:img,price:'₹73,508',old:'₹79,900',off:'8% off',store:'Imagine Online & more',rating:'4.8',reviews:'11k+',desc:'हल्के कामों के लिए बढ़िया laptop है। (नमूना)'},
-        {name:'जूते का नमूना',price:'₹1,999',desc:'(नमूना)'}
-      ]});
-      saveChats(); renderChatList();
-    }
-    renderMessages();
-  },800);
 })();
 </script>
 </body>
