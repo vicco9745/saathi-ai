@@ -7253,6 +7253,7 @@ setInterval(function(){
     if(f)f.style.bottom=(innerHeight-t+270)+'px';
   },200);
   function close(){var f=document.getElementById('saFloat');if(f)f.remove();}
+  setInterval(function(){var f=document.getElementById("saFloat");if(!f)return;var s=typeof __saathiSpeaking!=="undefined"&&__saathiSpeaking;if(typeof s==="function")s=s();if(!s)f.dataset.ready="1";else if(f.dataset.ready)f.remove();},100);
   document.addEventListener('change',function(e){
     var i=e.target;
     if(!/^call(Photo|Camera|File|Video)Input$/.test(i.id)||!i.files[0])return;
