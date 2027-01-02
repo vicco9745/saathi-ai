@@ -7303,21 +7303,21 @@ setInterval(function(){
   function draw(row,items){
     var w=document.createElement('div'); w.className='sacards';
     items.forEach(function(d){
-      w.appendChild(saItemCard({name:String(d.product_name||d.name||''),price:d.price?String(d.price):'',desc:String(d.desc||''),url:/^https?:/.test(d.link||'')?d.link:'https://www.google.com/search?q='+encodeURIComponent(d.product_name||d.name||'')}));
+      var name=String(d.product_name||d.name||'');
+      var url=/^https?:/.test(d.link||'')?d.link:'https://www.google.com/search?q='+encodeURIComponent(name);
+      var card=saItemCard({name:name,image:d.image,price:d.price||'',store:d.store,rating:d.rating,reviews:d.reviews});
+      var line=card.querySelector('.ic-row'), pic=card.querySelector('.ic-img'); pic.onclick=null;
+      line.style.cursor='pointer';
+      line.onclick=function(){window.open(url,'_blank','noopener');};
+      w.appendChild(card);
     });
     row.insertBefore(w,row.children.length>1?row.lastElementChild:null);
   }
   function make(m,q){
     busy=true; tried.add(m);
-    var p='Aap web data extractor hain. Web search ke results se, user ke sawal ke mutabik product ka naam, keemat aur link nikalein. Koi jaankari maujood na ho to use null rakhein, andaza na lagayein aur link khud na banayein. Output hamesha sirf JSON mein dein: {"items":[{"product_name":"","price":"","link":"","desc":"ek chhoti Hindi line"}]}. Kitne items dikhane hain, khud tay karein. Agar sawal kharidne wale saaman ka nahin hai to items khali [] dein. User ka sawal: '+q;
-    fetch(SAATHI_API_BASE+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':localStorage.getItem('saathi_api_key')},body:JSON.stringify({message:p,model:currentModel,memory:[],allow_web_search:true,think:false})})
-    .then(function(r){if(!r.ok)throw new Error('server '+r.status);return r.json();})
-    .then(function(d){
-      var t=String(d.reply||'');
-      var list=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1)).items;
-      if(!list)throw new Error('list khali');
-      m.items=list; saveChats(); renderMessages();
-    })
+    fetch(SAATHI_API_BASE+'/v1/shop',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':localStorage.getItem('saathi_api_key')},body:JSON.stringify({q:q})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.detail||r.status);return d;});})
+    .then(function(d){m.items=d.items||[]; saveChats(); renderMessages();})
     .catch(function(e){showToast('Card nahi ban paye: '+e.message);})
     .then(function(){busy=false;});
   }

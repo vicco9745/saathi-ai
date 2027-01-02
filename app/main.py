@@ -1993,3 +1993,19 @@ def saathi_cards(body: _CardReq, key=Depends(require_api_key)):
     first = re.sub(r"\s+", " ", (r0.get("content") or "")).strip()
     pts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", first) if 25 <= len(s.strip()) <= 140][:2]
     return {"cards": [{"name": name, "image": imgs[0], "points": pts, "price": "", "buy": "", "url": r0.get("url", "")}]}
+
+
+class ShopRequest(BaseModel):
+    q: str
+
+@app.post("/v1/shop")
+def shop(body: ShopRequest, key=Depends(require_api_key)):
+    import requests, re
+    skey = os.environ.get("SERPER_API_KEY")
+    if not skey:
+        raise HTTPException(503, "SERPER_API_KEY nahi hai")
+    q = re.sub(r"(मुझे|दिखाओ|दिखाइए|दिखा|अच्छे|अच्छा|बताओ|चाहिए|\b(mujhe|dikhao|dikha|dikhaiye|acche|achhe|ache|batao|chahiye)\b)", " ", body.q, flags=re.I).strip() or body.q
+    r = requests.post("https://google.serper.dev/shopping", headers={"X-API-KEY": skey}, json={"q": q[:200], "gl": "in", "hl": "en", "num": 20}, timeout=20)
+    if r.status_code != 200:
+        raise HTTPException(502, "shopping search fail " + str(r.status_code))
+    return {"items": [{"product_name": x.get("title"), "price": x.get("price"), "link": x.get("link"), "image": x.get("imageUrl"), "store": x.get("source"), "rating": x.get("rating"), "reviews": x.get("ratingCount")} for x in r.json().get("shopping", []) if x.get("link")]}
